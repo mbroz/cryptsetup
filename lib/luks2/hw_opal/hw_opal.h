@@ -89,4 +89,6 @@ int opal_change_pin(struct crypt_device *cd,
 		    const struct volume_key *user_pin,
 		    const struct volume_key *new_user_pin);
 
+int opal_check_pin_size(struct crypt_device *cd, size_t pin_size);
+
 #endif

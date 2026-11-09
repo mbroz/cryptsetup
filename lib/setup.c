@@ -2392,6 +2392,14 @@ int crypt_format_luks2_opal(struct crypt_device *cd,
 	    !opal_params->admin_key || !opal_params->admin_key_size || !opal_params->user_key_size)
 		return -EINVAL;
 
+	r = opal_check_pin_size(cd, opal_params->admin_key_size);
+	if (r < 0)
+		return r;
+
+	r = opal_check_pin_size(cd, opal_params->user_key_size);
+	if (r < 0)
+		return r;
+
 	if (cd->type) {
 		log_dbg(cd, "Context already formatted as %s.", cd->type);
 		return -EINVAL;
@@ -4605,6 +4613,13 @@ static int resume_luks2_by_volume_key(struct crypt_device *cd,
 		if (r < 0)
 			return r;
 
+		r = opal_check_pin_size(cd, crypt_volume_key_length(opal_key ?: vk));
+		if (r < 0) {
+			crypt_free_volume_key(opal_key);
+			crypt_free_volume_key(crypt_key);
+			return r;
+		}
+
 		p_crypt = crypt_key;
 		p_opal = opal_key ?: vk;
 	}
@@ -6438,8 +6453,14 @@ int crypt_get_hw_opal_locking_ranges(struct crypt_device *cd,
 				struct crypt_hw_opal_range *opal_ranges,
 				size_t opal_ranges_count)
 {
+	int r;
+
 	if (!cd || !crypt_data_device(cd) || !opal_ranges || !opal_ranges_count)
 		return -EINVAL;
+
+	r = opal_check_pin_size(cd, opal_pin_size);
+	if (r < 0)
+		return r;
 
 	return opal_get_ranges_params(cd, crypt_data_device(cd), 0 /* OPAL_ADMIN1 */,
 				 opal_pin, opal_pin_size, opal_ranges, opal_ranges_count);
@@ -6475,6 +6496,10 @@ int crypt_get_hw_opal_locking_ranges_by_keyslot_context(struct crypt_device *cd,
 		goto out;
 
 	p_opal_key = opal_key ?: vk;
+
+	r = opal_check_pin_size(cd, crypt_volume_key_length(p_opal_key));
+	if (r < 0)
+		goto out;
 
 	r = opal_get_single_range_params(cd, crypt_data_device(cd), opal_segment_number + 1,
 				 opal_segment_number,
