@@ -70,4 +70,6 @@ void luks_check_keyslots(struct crypt_device *cd, const char *device);
 
 void luks_remove_header_file(const char *header_file);
 
+bool verify_keys_from_stdin_sizes(const char *list_of_integers);
+
 #endif /* UTILS_LUKS_H */
