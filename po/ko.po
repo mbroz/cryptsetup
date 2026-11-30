@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: cryptsetup 2.8.8-rc0\n"
+"Project-Id-Version: cryptsetup 2.8.9\n"
 "Report-Msgid-Bugs-To: cryptsetup@lists.linux.dev\n"
-"POT-Creation-Date: 2026-09-02 13:18+0200\n"
-"PO-Revision-Date: 2026-09-02 23:13+0900\n"
+"POT-Creation-Date: 2026-11-23 15:08+0100\n"
+"PO-Revision-Date: 2026-11-25 11:11+0900\n"
 "Last-Translator: Seong-ho Cho <darkcircle.0426@gmail.com>\n"
 "Language-Team: Korean <translation-team-ko@googlegroups.com>\n"
 "Language: ko_KR\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
-"X-Generator: Poedit 3.7\n"
+"X-Generator: Poedit 3.10\n"
 
 #: lib/libdevmapper.c:422
 msgid "Cannot initialize device-mapper, running as non-root user."
@@ -27,70 +27,70 @@ msgstr "device-mapper를 초기화할 수 없어, 일반 사용자로 실행합�
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?"
 msgstr "device-mapper를 초기화할 수 없습니다. dm_mod 커널 모듈을 불러왔습니까?"
 
-#: lib/libdevmapper.c:1129
+#: lib/libdevmapper.c:1135
 msgid "Requested deferred flag is not supported."
 msgstr "요청한 유예 플래그는 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1198
+#: lib/libdevmapper.c:1204
 #, c-format
 msgid "DM-UUID for device %s was truncated."
 msgstr "%s 장치의 DM-UUID가 잘렸습니다."
 
-#: lib/libdevmapper.c:1602
+#: lib/libdevmapper.c:1608
 msgid "Unknown dm target type."
 msgstr "알 수 없는 dm 대상 형식입니다."
 
-#: lib/libdevmapper.c:1729 lib/libdevmapper.c:1735 lib/libdevmapper.c:1854
-#: lib/libdevmapper.c:1857
+#: lib/libdevmapper.c:1735 lib/libdevmapper.c:1741 lib/libdevmapper.c:1860
+#: lib/libdevmapper.c:1863
 msgid "Requested dm-crypt performance options are not supported."
 msgstr "요청한 dm-crypt 성능 옵션을 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1744 lib/libdevmapper.c:1750 lib/libdevmapper.c:1762
+#: lib/libdevmapper.c:1750 lib/libdevmapper.c:1756 lib/libdevmapper.c:1768
 msgid "Requested dm-verity data corruption handling options are not supported."
 msgstr "요청한 dm-verity 데이터 손상 처리 옵션을 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1756
+#: lib/libdevmapper.c:1762
 msgid "Requested dm-verity tasklets option is not supported."
 msgstr "요청한 dm-verity 작업 처리 옵션을 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1768
+#: lib/libdevmapper.c:1774
 msgid "Requested dm-verity FEC options are not supported."
 msgstr "요청한 dm-verity FEC 옵션을 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1774
+#: lib/libdevmapper.c:1780
 msgid "Requested data integrity options are not supported."
 msgstr "요청한 데이터 무결성 옵션을 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1778
+#: lib/libdevmapper.c:1784
 msgid "Requested sector_size option is not supported."
 msgstr "요청한 sector_size 옵션을 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1783
+#: lib/libdevmapper.c:1789
 msgid "The device size is not multiple of the requested sector size."
 msgstr "장치 용량은 요청한 섹터 용량의 배수가 아닙니다."
 
-#: lib/libdevmapper.c:1787
+#: lib/libdevmapper.c:1793
 msgid "Requested integrity_key_size option is not supported."
 msgstr "요청한 integrity_key_size 옵션을 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1794 lib/libdevmapper.c:1800
+#: lib/libdevmapper.c:1800 lib/libdevmapper.c:1806
 msgid "Requested automatic recalculation of integrity tags is not supported."
 msgstr "요청한 무결성 태그 자동 재계산을 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1806 lib/libdevmapper.c:1860 lib/libdevmapper.c:1863
-#: lib/luks2/luks2_json_metadata.c:2791
+#: lib/libdevmapper.c:1812 lib/libdevmapper.c:1866 lib/libdevmapper.c:1869
+#: lib/luks2/luks2_json_metadata.c:2931
 msgid "Discard/TRIM is not supported."
 msgstr "버림/TRIM을 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1812
+#: lib/libdevmapper.c:1818
 msgid "Requested dm-integrity bitmap mode is not supported."
 msgstr "요청한 dm-integrity 비트맵 모드를 지원하지 않습니다."
 
-#: lib/libdevmapper.c:1818
+#: lib/libdevmapper.c:1824
 msgid "Requested dm-integrity inline mode is not supported."
 msgstr "요청한 dm-integrity 인라인 모드를 지원하지 않습니다."
 
-#: lib/libdevmapper.c:2877
+#: lib/libdevmapper.c:2888
 #, c-format
 msgid "Failed to query dm-%s segment."
 msgstr "dm-%s 세그먼트 요청 실패."
@@ -141,7 +141,7 @@ msgstr "암호화 RNG 백엔드를 초기화할 수 없습니다."
 msgid "Cannot initialize crypto backend."
 msgstr "암호화 백엔드를 초기화할 수 없습니다."
 
-#: lib/setup.c:308 lib/setup.c:2779 lib/verity/verity.c:109
+#: lib/setup.c:308 lib/setup.c:2827 lib/verity/verity.c:109
 #, c-format
 msgid "Hash algorithm %s not supported."
 msgstr "%s 해싱 알고리즘을 지원하지 않습니다."
@@ -155,7 +155,7 @@ msgstr "키 처리 오류 (%s 해시 사용)."
 msgid "Cannot determine device type. Incompatible activation of device?"
 msgstr "장치 형식을 확인할 수 없습니다. 장치 활성 방식에 호환성이 없습니까?"
 
-#: lib/setup.c:398 lib/setup.c:4193
+#: lib/setup.c:398 lib/setup.c:4306
 msgid "This operation is supported only for LUKS device."
 msgstr "이 동작은 LUKS 장치에서만 지원합니다."
 
@@ -163,7 +163,7 @@ msgstr "이 동작은 LUKS 장치에서만 지원합니다."
 msgid "This operation is supported only for LUKS2 device."
 msgstr "이 동작은 LUKS2 장치에서만 지원합니다."
 
-#: lib/setup.c:492 lib/luks2/luks2_reencrypt.c:3102
+#: lib/setup.c:492 lib/luks2/luks2_reencrypt.c:3125
 msgid "All key slots full."
 msgstr "모든 키 슬롯이 가득찼습니다."
 
@@ -177,7 +177,7 @@ msgstr "키 슬롯 번호 %d번이 적절하지 않습니다. 0과 %d 사이의 
 msgid "Key slot %d is full, please select another one."
 msgstr "키 슬롯 %d번이 가득 찼습니다. 다른 번호를 선택하십시오."
 
-#: lib/setup.c:534 lib/setup.c:3888
+#: lib/setup.c:534 lib/setup.c:3996
 msgid "Device size is not aligned to device logical block size."
 msgstr "장치 용량이 장치 논리 블록 용량에 맞지 않습니다."
 
@@ -186,8 +186,8 @@ msgstr "장치 용량이 장치 논리 블록 용량에 맞지 않습니다."
 msgid "Header detected but device %s is too small."
 msgstr "헤더를 확인했지만 %s 장치 용량이 너무 작습니다."
 
-#: lib/setup.c:672 lib/setup.c:3773 lib/setup.c:5288
-#: lib/luks2/luks2_reencrypt.c:3949 lib/luks2/luks2_reencrypt.c:4438
+#: lib/setup.c:672 lib/setup.c:3881 lib/setup.c:5401
+#: lib/luks2/luks2_reencrypt.c:3977 lib/luks2/luks2_reencrypt.c:4496
 msgid "This operation is not supported for this device type."
 msgstr "이 동작은 이 장치 형식에서 지원하지 않습니다."
 
@@ -195,561 +195,575 @@ msgstr "이 동작은 이 장치 형식에서 지원하지 않습니다."
 msgid "Illegal operation with reencryption in-progress."
 msgstr "재 암호화 처리 과정에서 부적절한 동작을 확인했습니다."
 
-#: lib/setup.c:809
+#: lib/setup.c:811
 msgid "Failed to rollback LUKS2 metadata in memory."
 msgstr "메모리에서 LUKS2 메타데이터 되돌리기 실패."
 
-#: lib/setup.c:896 lib/luks1/keymanage.c:241 lib/luks1/keymanage.c:519
-#: lib/luks2/luks2_json_metadata.c:1365 src/cryptsetup.c:1780
-#: src/cryptsetup.c:1964 src/cryptsetup.c:2019 src/cryptsetup.c:2217
-#: src/cryptsetup.c:2362 src/cryptsetup.c:2640 src/cryptsetup.c:2954
-#: src/cryptsetup.c:3022 src/utils_reencrypt.c:2310
-#: src/utils_reencrypt_luks1.c:1137 tokens/ssh/cryptsetup-ssh.c:72
+#: lib/setup.c:898 lib/luks1/keymanage.c:241 lib/luks1/keymanage.c:520
+#: lib/luks2/luks2_json_metadata.c:1477 src/cryptsetup.c:1834
+#: src/cryptsetup.c:2019 src/cryptsetup.c:2076 src/cryptsetup.c:2276
+#: src/cryptsetup.c:2421 src/cryptsetup.c:2699 src/cryptsetup.c:3017
+#: src/cryptsetup.c:3085 src/utils_reencrypt.c:2310
+#: src/utils_reencrypt_luks1.c:1150 tokens/ssh/cryptsetup-ssh.c:72
 #, c-format
 msgid "Device %s is not a valid LUKS device."
 msgstr "%s 장치는 올바른 LUKS 장치가 아닙니다."
 
-#: lib/setup.c:899 lib/luks1/keymanage.c:522
+#: lib/setup.c:901 lib/luks1/keymanage.c:523
 #, c-format
 msgid "Unsupported LUKS version %d."
 msgstr "지원하지 않는 %d 버전의 LUKS입니다."
 
-#: lib/setup.c:1279
+#: lib/setup.c:1303
 #, c-format
 msgid "No known cipher specification pattern detected for active device %s."
 msgstr "%s 활성 장치에서 알려진 암호화 명세 패턴이 없습니다."
 
-#: lib/setup.c:1528 lib/setup.c:3520 lib/setup.c:3612 lib/setup.c:3624
-#: lib/setup.c:3796 lib/setup.c:5866
+#: lib/setup.c:1558 lib/setup.c:3628 lib/setup.c:3720 lib/setup.c:3732
+#: lib/setup.c:3904 lib/setup.c:5979
 #, c-format
 msgid "Device %s is not active."
 msgstr "%s 장치는 동작 중이 아닙니다."
 
-#: lib/setup.c:1545
+#: lib/setup.c:1575
 #, c-format
 msgid "Underlying device for crypt device %s disappeared."
 msgstr "%s 암호화 장치의 기반 장치가 사라졌습니다."
 
-#: lib/setup.c:1627
+#: lib/setup.c:1657
 msgid "Invalid plain crypt parameters."
 msgstr "부적절한 평문 암호화 매개변수입니다."
 
-#: lib/setup.c:1632 lib/setup.c:2682
+#: lib/setup.c:1662 lib/setup.c:2723
 msgid "Invalid key size."
 msgstr "부적절한 키 크기입니다."
 
-#: lib/setup.c:1637 lib/setup.c:2687 lib/setup.c:2892
+#: lib/setup.c:1667 lib/setup.c:2728 lib/setup.c:2940
 msgid "UUID is not supported for this crypt type."
 msgstr "이 암호화 형식에서 UUID를 지원하지 않습니다."
 
-#: lib/setup.c:1642 lib/setup.c:2692
+#: lib/setup.c:1672 lib/setup.c:2733
 msgid "Detached metadata device is not supported for this crypt type."
 msgstr "이 암호화 형식에서 분리한 메타데이터 장치를 지원하지 않습니다."
 
-#: lib/setup.c:1652 lib/setup.c:1900 lib/luks2/luks2_reencrypt.c:3035
-#: src/cryptsetup.c:1492 src/cryptsetup.c:3761
+#: lib/setup.c:1682 lib/setup.c:1936 lib/luks2/luks2_reencrypt.c:3058
+#: src/cryptsetup.c:1546 src/cryptsetup.c:3824
 msgid "Unsupported encryption sector size."
 msgstr "지원하지 않는 암호화 섹터 크기입니다."
 
-#: lib/setup.c:1660 lib/setup.c:1929 lib/setup.c:3882
+#: lib/setup.c:1690 lib/setup.c:1965 lib/setup.c:3990
 msgid "Device size is not aligned to requested sector size."
 msgstr "장치 용량이 요청한 섹터 용량과 맞지 않습니다."
 
-#: lib/setup.c:1712 lib/setup.c:1964 lib/setup.c:2341
+#: lib/setup.c:1742 lib/setup.c:2000 lib/setup.c:2377
 msgid "Can't format LUKS without device."
 msgstr "장치가 없는 상황에서 LUKS를 포매팅할 수 없습니다."
 
-#: lib/setup.c:1717 lib/setup.c:1969
+#: lib/setup.c:1747 lib/setup.c:2005
 #, c-format
 msgid "Zoned device %s cannot be used for LUKS header."
 msgstr "%s 구역 지정 장치를 LUKS 헤더에 사용할 수 없습니다."
 
-#: lib/setup.c:1724 lib/setup.c:1976 lib/setup.c:2347
+#: lib/setup.c:1754 lib/setup.c:2012 lib/setup.c:2383
 msgid "Requested data alignment is not compatible with data offset."
 msgstr "요청한 데이터 정렬 동작은 데이터 오프셋과 호환성이 없습니다."
 
-#: lib/setup.c:1764 lib/setup.c:1994
+#: lib/setup.c:1759 lib/luks1/keymanage.c:766
+msgid "Data offset is too large for LUKS1 header."
+msgstr "데이터 오프셋 값이 LUKS1 헤더 공간에 비해 너무 큽니다."
+
+#: lib/setup.c:1799 lib/setup.c:2030
 msgid "WARNING: DAX device can corrupt data as it does not guarantee atomic sector updates.\n"
 msgstr "경고: DAX 장치는 최소 단위 섹터 갱신을 보증할 수 없으므로 데이터를 파괴할 수 있습니다.\n"
 
-#: lib/setup.c:1802 lib/setup.c:2101 lib/setup.c:2122 lib/setup.c:2530
-#: lib/setup.c:2577 lib/setup.c:2909
+#: lib/setup.c:1837 lib/setup.c:2137 lib/setup.c:2158 lib/setup.c:2561
+#: lib/setup.c:2618 lib/setup.c:2957
 #, c-format
 msgid "Cannot wipe header on device %s."
 msgstr "%s 장치의 헤더를 소거할 수 없습니다."
 
-#: lib/setup.c:1815 lib/setup.c:2174
+#: lib/setup.c:1850 lib/setup.c:2210
 #, c-format
 msgid "Device %s is too small for activation, there is no remaining space for data.\n"
 msgstr "%s 장치를 활성화하기에 너무 작습니다. 데이터를 둘 만한 여분 공간이 없습니다.\n"
 
-#: lib/setup.c:1856
+#: lib/setup.c:1874
+#, c-format
+msgid "Cipher %s-%s requires authenticated integrity mode."
+msgstr "암호화 알고리즘 %s-%s(에)서 인증 무결성 모드가 필요합니다."
+
+#: lib/setup.c:1898 lib/luks2/luks2_json_metadata.c:2824
 msgid "Volume key is too small for encryption with integrity extensions."
 msgstr "볼륨 키 크기가 무결성 확장을 동반한 암호화를 처리하기에 너무 작습니다."
 
-#: lib/setup.c:1860
+#: lib/setup.c:1902
 msgid "Integrity key size is too small."
 msgstr "무결성 키 크기가 너무 작습니다."
 
-#: lib/setup.c:1869
+#: lib/setup.c:1907
 #, c-format
-msgid "Cipher %s-%s (key size %zd bits) is not available."
-msgstr "암호화 알고리즘 %s-%s(%zd비트 키 크기)을(를) 사용할 수 없습니다."
+msgid "Cipher %s-%s (key size %zd bits) is not recognized as a known authenticated cipher, activation could fail."
+msgstr "암호화 알고리즘 %s-%s(%zd비트 키 크기)을(를) 알려진 인증 암호화로 인지하지 않아, 활성에 실패할 수 있습니다."
 
-#: lib/setup.c:1910
+#: lib/setup.c:1946
 msgid "WARNING: The device activation will fail, dm-crypt is missing support for requested encryption sector size.\n"
 msgstr "경고: 장치 활성에 실패합니다. dm-crypt에 요청한 암호화 섹터 크기 지원이 빠졌습니다.\n"
 
-#: lib/setup.c:2104 lib/setup.c:2471 lib/setup.c:2533 lib/utils_device.c:906
-#: lib/luks1/keyencryption.c:245 lib/luks2/luks2_reencrypt.c:3074
-#: lib/luks2/luks2_reencrypt.c:4498
+#: lib/setup.c:2140 lib/setup.c:2507 lib/setup.c:2564 lib/utils_device.c:939
+#: lib/luks1/keyencryption.c:245 lib/luks2/luks2_reencrypt.c:3097
+#: lib/luks2/luks2_reencrypt.c:4556
 #, c-format
 msgid "Device %s is too small."
 msgstr "%s 장치 용량이 너무 작습니다."
 
-#: lib/setup.c:2115 lib/setup.c:2154 lib/setup.c:2570 lib/setup.c:2628
+#: lib/setup.c:2151 lib/setup.c:2190 lib/setup.c:2611 lib/setup.c:2669
 #, c-format
 msgid "Cannot format device %s in use."
 msgstr "사용 중인 %s 장치를 포매팅할 수 없습니다."
 
-#: lib/setup.c:2118 lib/setup.c:2157 lib/setup.c:2573 lib/setup.c:2631
+#: lib/setup.c:2154 lib/setup.c:2193 lib/setup.c:2614 lib/setup.c:2672
 #, c-format
 msgid "Cannot format device %s, permission denied."
 msgstr "%s 장치를 포매팅할 수 없습니다. 권한 거부함."
 
-#: lib/setup.c:2142 lib/setup.c:2600 lib/setup.c:2982
+#: lib/setup.c:2178 lib/setup.c:2641 lib/setup.c:3030
 #, c-format
 msgid "Cannot format integrity for device %s."
 msgstr "%s 장치의 무결성을 포매팅할 수 없습니다."
 
-#: lib/setup.c:2161 lib/setup.c:2639
+#: lib/setup.c:2197 lib/setup.c:2680
 #, c-format
 msgid "Cannot format device %s."
 msgstr "%s 장치를 포매팅할 수 없습니다."
 
-#: lib/setup.c:2204
+#: lib/setup.c:2240
 msgid "Cannot get OPAL alignment parameters."
 msgstr "OPAL 정렬 매개변수를 가져올 수 없습니다."
 
-#: lib/setup.c:2216
+#: lib/setup.c:2252
 msgid "Bogus OPAL logical block size."
 msgstr "위조한 OPAL 논리 블록 크기입니다."
 
-#: lib/setup.c:2221 lib/luks2/hw_opal/hw_opal.c:305
+#: lib/setup.c:2257 lib/luks2/hw_opal/hw_opal.c:315
 msgid "Bogus OPAL logical block size differs from device block size."
 msgstr "위조한 OPAL 논리 블록 크기가 장치 블록 크기와 다릅니다."
 
-#: lib/setup.c:2227
+#: lib/setup.c:2263
 msgid "Requested data offset is not compatible with OPAL block size."
 msgstr "요청한 데이터 오프셋의 호환성이 OPAL 블록 크기와 맞지 않습니다."
 
-#: lib/setup.c:2234
+#: lib/setup.c:2270
 msgid "Requested data alignment is not compatible with OPAL alignment."
 msgstr "요청한 데이터 정렬 호환성이 OPAL 정렬과 맞지 않습니다."
 
-#: lib/setup.c:2254
+#: lib/setup.c:2290
 msgid "Data offset does not satisfy OPAL alignment requirements."
 msgstr "데이터 오프셋이 OPAL 정렬 요구 사항을 만족하지 않습니다."
 
-#: lib/setup.c:2267
+#: lib/setup.c:2303
 msgid "Requested data alignment does not satisfy locking range alignment requirements."
 msgstr "요청한 데이터 정렬이 잠금 범위 정렬 요구 사항을 만족하지 않습니다."
 
-#: lib/setup.c:2481
+#: lib/setup.c:2517
 #, c-format
 msgid "Compensating device size by %<PRIu64> sectors to align it with OPAL alignment granularity."
 msgstr "OPAL 정렬 분할성에 맞추기 위해 장치 용량을 %<PRIu64> 섹터 보정합니다."
 
-#: lib/setup.c:2541 lib/setup.c:4276 lib/setup.c:4482 lib/utils_wipe.c:356
-#: lib/luks2/luks2_json_metadata.c:2734 lib/luks2/luks2_json_metadata.c:3009
+#: lib/setup.c:2572 lib/setup.c:4389 lib/setup.c:4595 lib/utils_wipe.c:371
+#: lib/luks2/luks2_json_metadata.c:2865 lib/luks2/luks2_json_metadata.c:3149
 #, c-format
 msgid "Failed to acquire OPAL lock on device %s."
 msgstr "%s 장치에서 OPAL 잠금 획득 실패."
 
-#: lib/setup.c:2551
+#: lib/setup.c:2582
 msgid "Incorrect OPAL Admin key."
 msgstr "올바르지 않은 OPAL 관리자 키입니다."
 
-#: lib/setup.c:2553
+#: lib/setup.c:2584
 msgid "Cannot setup OPAL segment."
 msgstr "OPAL 세그먼트를 설정할 수 없습니다."
 
-#: lib/setup.c:2635
+#: lib/setup.c:2676
 #, c-format
 msgid "Cannot format device %s, OPAL device seems to be fully write-protected now."
 msgstr "%s 장치를 포매팅할 수 없습니다. OPAL 장치가 완전히 쓰기 방지 상태인 것 같습니다."
 
-#: lib/setup.c:2637
+#: lib/setup.c:2678
 msgid "This is perhaps a bug in firmware. Run OPAL PSID reset and reconnect for recovery."
 msgstr "펌웨어 버그인 것 같습니다. 복원하려면 OPAL PSID를 초기화하고 다시 연결하십시오."
 
-#: lib/setup.c:2657
+#: lib/setup.c:2698
 #, c-format
 msgid "Locking range %d reset on device %s failed."
 msgstr "%2$s 장치 초기화 중 %1$d 범위 잠금 실패."
 
-#: lib/setup.c:2677
+#: lib/setup.c:2718
 msgid "Can't format LOOPAES without device."
 msgstr "장치 없이 LOOPAES를 포매팅할 수 없습니다."
 
-#: lib/setup.c:2722
+#: lib/setup.c:2763
 msgid "Can't format VERITY without device."
 msgstr "장치 없이 VERITY를 포매팅할 수 없습니다."
 
-#: lib/setup.c:2733 lib/verity/verity.c:88
+#: lib/setup.c:2774 lib/verity/verity.c:88
 #, c-format
 msgid "Unsupported VERITY hash type %d."
 msgstr "지원하지 않는 %d번 VERITY 해시 형식입니다."
 
-#: lib/setup.c:2739 lib/verity/verity.c:96
+#: lib/setup.c:2780 lib/verity/verity.c:96
 msgid "Unsupported VERITY block size."
 msgstr "지원하지 않는 VERITY 블록 크기입니다."
 
-#: lib/setup.c:2744 lib/verity/verity.c:61
+#: lib/setup.c:2785 lib/verity/verity.c:61
 msgid "Unsupported VERITY hash offset."
 msgstr "지원하지 않는 VERITY 해시 오프셋입니다."
 
-#: lib/setup.c:2749
+#: lib/setup.c:2790
 msgid "Unsupported VERITY FEC offset."
 msgstr "지원하지 않는 VERITY FEC 오프셋입니다."
 
-#: lib/setup.c:2773
+#: lib/setup.c:2797
+msgid "Unsupported VERITY salt size."
+msgstr "지원하지 않는 VERITY 솔트 크기입니다."
+
+#: lib/setup.c:2821
 msgid "Data area overlaps with hash area."
 msgstr "데이터 영역이 해시 영역과 겹칩니다."
 
-#: lib/setup.c:2798
+#: lib/setup.c:2846
 msgid "Hash area overlaps with FEC area."
 msgstr "해시 영역이 FEC 영역과 겹칩니다."
 
-#: lib/setup.c:2805
+#: lib/setup.c:2853
 msgid "Data area overlaps with FEC area."
 msgstr "데이터 영역이 FEC 영역과 겹칩니다."
 
-#: lib/setup.c:2897
+#: lib/setup.c:2945
 msgid "Integrity key size mismatch."
 msgstr "무결성 키 크기가 일치하지 않습니다."
 
-#: lib/setup.c:2948
+#: lib/setup.c:2996
 #, c-format
 msgid "WARNING: Requested tag size %d bytes differs from %s size output (%d bytes).\n"
 msgstr "경고: 요청한 태그 크기 %d바이트가 %s의 크기 출력 (%d바이트)과 다릅니다.\n"
 
-#: lib/setup.c:3061 lib/setup.c:3163
+#: lib/setup.c:3109 lib/setup.c:3211
 #, c-format
 msgid "Unknown or unsupported device type %s requested."
 msgstr "알 수 없는 또는 지원하지 않는 %s 장치 형식을 요청했습니다."
 
-#: lib/setup.c:3077
+#: lib/setup.c:3125
 #, c-format
 msgid "Device %s does not provide inline integrity data fields."
 msgstr "%s 장치에서 인라인 무결성 데이터 필드를 제공하지 않습니다."
 
-#: lib/setup.c:3083
+#: lib/setup.c:3131
 #, c-format
 msgid "Inline tag size %<PRIu32> [bytes] is larger than %<PRIu32> provided by device %s."
 msgstr "%1$<PRIu32> [바이트] 인라인 태그 크기가 %3$s 장치에서 지정한 %2$<PRIu32> 값보다 큽니다."
 
-#: lib/setup.c:3098
+#: lib/setup.c:3146
 #, c-format
 msgid "Sector must be the same as device hardware sector (%zu bytes)."
 msgstr "섹터 값은 장치 하드웨어 섹터 값(%zu 바이트)과 같아야 합니다."
 
-#: lib/setup.c:3528 lib/setup.c:3617 lib/setup.c:3630
+#: lib/setup.c:3636 lib/setup.c:3725 lib/setup.c:3738
 #, c-format
 msgid "Unsupported parameters on device %s."
 msgstr "%s 장치에서 지원하지 않는 매개변수입니다."
 
-#: lib/setup.c:3534 lib/setup.c:3637 lib/luks2/luks2_reencrypt.c:2929
-#: lib/luks2/luks2_reencrypt.c:3198 lib/luks2/luks2_reencrypt.c:3595
+#: lib/setup.c:3642 lib/setup.c:3745 lib/luks2/luks2_reencrypt.c:2952
+#: lib/luks2/luks2_reencrypt.c:3221 lib/luks2/luks2_reencrypt.c:3618
 #, c-format
 msgid "Mismatching parameters on device %s."
 msgstr "%s 장치에서 일치하지 않는 매개변수입니다."
 
-#: lib/setup.c:3660
+#: lib/setup.c:3768
 msgid "Crypt devices mismatch."
 msgstr "암호화 장치가 일치하지 않습니다."
 
-#: lib/setup.c:3692 lib/setup.c:3697 lib/luks2/luks2_reencrypt.c:2413
-#: lib/luks2/luks2_reencrypt.c:2945 lib/luks2/luks2_reencrypt.c:4237
+#: lib/setup.c:3800 lib/setup.c:3805 lib/luks2/luks2_reencrypt.c:2436
+#: lib/luks2/luks2_reencrypt.c:2968 lib/luks2/luks2_reencrypt.c:4286
 #, c-format
 msgid "Failed to reload device %s."
 msgstr "%s 장치 다시 불러오기 실패."
 
-#: lib/setup.c:3703 lib/setup.c:3709 lib/luks2/luks2_reencrypt.c:2383
-#: lib/luks2/luks2_reencrypt.c:2390 lib/luks2/luks2_reencrypt.c:2959
+#: lib/setup.c:3811 lib/setup.c:3817 lib/luks2/luks2_reencrypt.c:2406
+#: lib/luks2/luks2_reencrypt.c:2413 lib/luks2/luks2_reencrypt.c:2982
 #, c-format
 msgid "Failed to suspend device %s."
 msgstr "%s 장치 대기 상태 전환 실패."
 
-#: lib/setup.c:3715 lib/luks2/luks2_reencrypt.c:2397
-#: lib/luks2/luks2_reencrypt.c:2980 lib/luks2/luks2_reencrypt.c:4150
-#: lib/luks2/luks2_reencrypt.c:4241
+#: lib/setup.c:3823 lib/luks2/luks2_reencrypt.c:2420
+#: lib/luks2/luks2_reencrypt.c:3003 lib/luks2/luks2_reencrypt.c:4179
+#: lib/luks2/luks2_reencrypt.c:4290
 #, c-format
 msgid "Failed to resume device %s."
 msgstr "%s 장치 상태 복귀 실패."
 
-#: lib/setup.c:3730
+#: lib/setup.c:3838
 #, c-format
 msgid "Fatal error while reloading device %s (on top of device %s)."
 msgstr "%s 장치(%s 장치 위)를 다시 불러오는 동안 치명적 오류가 있습니다."
 
-#: lib/setup.c:3733 lib/setup.c:3735
+#: lib/setup.c:3841 lib/setup.c:3843
 #, c-format
 msgid "Failed to switch device %s to dm-error."
 msgstr "%s 장치의 dm-error 전환 실패."
 
-#: lib/setup.c:3778
+#: lib/setup.c:3886
 msgid "Can not resize LUKS2 device with static size."
 msgstr "LUKS2 장치 크기를 정적 크기로 바꿀 수 없습니다."
 
-#: lib/setup.c:3783
+#: lib/setup.c:3891
 msgid "Resize of LUKS2 device with integrity protection is not supported."
 msgstr "무결성 보호 기능이 있는 LUKS2 장치의 크기 변경을 지원하지 않습니다."
 
-#: lib/setup.c:3829
+#: lib/setup.c:3937
 msgid "Cannot resize loop device."
 msgstr "루프 장치의 크기를 바꿀 수 없습니다."
 
-#: lib/setup.c:3873
+#: lib/setup.c:3981
 msgid "WARNING: Maximum size already set or kernel doesn't support resize.\n"
 msgstr "경고: 최대 크기를 이미 설정했거나 커널에서 크기 변경을 지원하지 않습니다.\n"
 
-#: lib/setup.c:3939
+#: lib/setup.c:4052
 msgid "Resize failed, the kernel doesn't support it."
 msgstr "크기 변경 실패. 커널에서 지원하지 않습니다."
 
-#: lib/setup.c:3971
+#: lib/setup.c:4084
 msgid "Do you really want to change UUID of device?"
 msgstr "정말로 장치 UUID를 바꾸시겠습니까?"
 
-#: lib/setup.c:4061 lib/setup.c:4069
+#: lib/setup.c:4174 lib/setup.c:4182
 msgid "Header backup file does not contain compatible LUKS header."
 msgstr "헤더 백업 파일에 호환 LUKS 헤더가 없습니다."
 
-#: lib/setup.c:4176
+#: lib/setup.c:4289
 #, c-format
 msgid "Volume %s is not active."
 msgstr "%s 볼륨이 동작 중이 아닙니다."
 
-#: lib/setup.c:4231
+#: lib/setup.c:4344
 #, c-format
 msgid "Volume %s is already suspended."
 msgstr "%s 볼륨이 이미 대기 상태에 있습니다."
 
-#: lib/setup.c:4257
+#: lib/setup.c:4370
 #, c-format
 msgid "Suspend is not supported for device %s."
 msgstr "%s 장치에서 대기 상태 전환을 지원하지 않습니다."
 
-#: lib/setup.c:4259 lib/setup.c:4267
+#: lib/setup.c:4372 lib/setup.c:4380
 #, c-format
 msgid "Error during suspending device %s."
 msgstr "%s 장치 대기 상태 전환 중 오류가 있습니다."
 
-#: lib/setup.c:4282
+#: lib/setup.c:4395
 #, c-format
 msgid "Device %s was suspended but hardware OPAL device cannot be locked."
 msgstr "%s 장치를 대기 상태로 전환했으나 하드웨어 OPAL 장치를 잠글 수 없습니다."
 
-#: lib/setup.c:4313 lib/setup.c:4507
+#: lib/setup.c:4426 lib/setup.c:4620
 #, c-format
 msgid "Resume is not supported for device %s."
 msgstr "%s 장치에서 상태 복귀를 지원하지 않습니다."
 
-#: lib/setup.c:4315 lib/setup.c:4497 lib/setup.c:4509
+#: lib/setup.c:4428 lib/setup.c:4610 lib/setup.c:4622
 #, c-format
 msgid "Error during resuming device %s."
 msgstr "%s 장치 상태 복귀 중 오류가 있습니다."
 
-#: lib/setup.c:4351
+#: lib/setup.c:4464
 msgid "Failed to unlink volume key from user specified keyring."
 msgstr "사용자 지정 키 모음으로의 볼륨 키 연결 해제 실패."
 
-#: lib/setup.c:4473 lib/setup.c:5653
+#: lib/setup.c:4586 lib/setup.c:5766
 msgid "Failed to link volume key in user defined keyring."
 msgstr "사용자 지정 키 모음으로의 볼륨 키 연결 실패."
 
-#: lib/setup.c:4572 src/cryptsetup.c:2722
+#: lib/setup.c:4685 src/cryptsetup.c:2781
 #, c-format
 msgid "Volume %s is not suspended."
 msgstr "%s 볼륨은 대기 상태가 아닙니다."
 
-#: lib/setup.c:4683 lib/setup.c:7326 lib/setup.c:7348 src/cryptsetup.c:1856
-#: src/cryptsetup.c:2260 src/cryptsetup.c:2278 src/utils_reencrypt.c:306
+#: lib/setup.c:4796 lib/setup.c:7443 lib/setup.c:7465 src/cryptsetup.c:1910
+#: src/cryptsetup.c:2319 src/cryptsetup.c:2337 src/utils_reencrypt.c:306
 #: src/utils_reencrypt.c:1995
 msgid "Volume key does not match the volume."
 msgstr "볼륨 키가 볼륨과 맞지 않습니다."
 
-#: lib/setup.c:4837
+#: lib/setup.c:4950
 msgid "Failed to swap new key slot."
 msgstr "새 키 슬롯 교환 실패."
 
-#: lib/setup.c:4935
+#: lib/setup.c:5048
 #, c-format
 msgid "Key slot %d is invalid."
 msgstr "%d번 키 슬롯이 적절하지 않습니다."
 
-#: lib/setup.c:4941 src/cryptsetup.c:1977 src/cryptsetup.c:2437
-#: src/cryptsetup.c:3122 src/cryptsetup.c:3182
+#: lib/setup.c:5054 src/cryptsetup.c:2032 src/cryptsetup.c:2496
+#: src/cryptsetup.c:3185 src/cryptsetup.c:3245
 #, c-format
 msgid "Keyslot %d is not active."
 msgstr "%d번 키 슬롯은 동작 중이 아닙니다."
 
-#: lib/setup.c:4960
+#: lib/setup.c:5073
 msgid "Device header overlaps with data area."
 msgstr "장치 헤더가 데이터 영역과 겹칩니다."
 
-#: lib/setup.c:5181
+#: lib/setup.c:5294
 msgid "Reencryption in-progress. Cannot activate device."
 msgstr "재암호화를 진행 중입니다. 장치를 동작하게 할 수 없습니다."
 
-#: lib/setup.c:5183 lib/luks2/luks2_json_metadata.c:2905
-#: lib/luks2/luks2_reencrypt.c:3726
+#: lib/setup.c:5296 lib/luks2/luks2_json_metadata.c:3045
+#: lib/luks2/luks2_reencrypt.c:3749
 msgid "Failed to get reencryption lock."
 msgstr "재 암호화 잠금 가져오기 실패."
 
-#: lib/setup.c:5205
+#: lib/setup.c:5318
 msgid "LUKS2 reencryption recovery using volume key(s) failed."
 msgstr "볼륨 키를 활용한 LUKS2 재 암호화 복원 실패."
 
-#: lib/setup.c:5341
+#: lib/setup.c:5454
 #, c-format
 msgid "Device %s already exists."
 msgstr "%s 장치가 이미 있습니다."
 
-#: lib/setup.c:5348
+#: lib/setup.c:5461
 #, c-format
 msgid "Cannot use device %s, name is invalid or still in use."
 msgstr "%s 장치를 사용할 수 없습니다. 명칭이 부적절하거나 여전히 사용중입니다."
 
-#: lib/setup.c:5360
+#: lib/setup.c:5473
 msgid "Reencryption volume keys do not match the volume."
 msgstr "재암호화 볼륨 키가 볼륨과 일치하지 않습니다."
 
-#: lib/setup.c:5377
+#: lib/setup.c:5490
 msgid "Incorrect volume key specified for plain device."
 msgstr "원시 장치에 올바르지 않은 볼륨 키를 지정했습니다."
 
-#: lib/setup.c:5403 lib/setup.c:5464
+#: lib/setup.c:5516 lib/setup.c:5577
 msgid "Device type is not properly initialized."
 msgstr "장치 형식을 제대로 초기화하지 않았습니다."
 
-#: lib/setup.c:5502
+#: lib/setup.c:5615
 msgid "Kernel keyring is not supported by the kernel."
 msgstr "커널 키 모음은 커널에서 지원하지 않습니다."
 
-#: lib/setup.c:5506
+#: lib/setup.c:5619
 msgid "Kernel keyring missing: required for passing signature to kernel."
 msgstr "커널 키 모음 빠짐: 커널에 시그니처 전달에 필요합니다."
 
-#: lib/setup.c:5561
+#: lib/setup.c:5674
 #, c-format
 msgid "Cannot use keyring key %s."
 msgstr "%s 키 모음 키를 사용할 수 없습니다."
 
-#: lib/setup.c:5774
+#: lib/setup.c:5887
 msgid "Incorrect root hash specified for verity device."
 msgstr "검증 장치에 올바르지 않은 루트 해시를 지정했습니다."
 
-#: lib/setup.c:5815 lib/setup.c:5840
+#: lib/setup.c:5928 lib/setup.c:5953
 msgid "OPAL does not support deferred deactivation."
 msgstr "OPAL은 지연된 동작 상태 해제를 지원하지 않습니다."
 
-#: lib/setup.c:5830 lib/setup.c:5861 lib/luks2/luks2_json_metadata.c:2970
+#: lib/setup.c:5943 lib/setup.c:5974 lib/luks2/luks2_json_metadata.c:3110
 #: src/utils_reencrypt.c:89
 #, c-format
 msgid "Device %s is still in use."
 msgstr "%s 장치를 여전히 사용중입니다."
 
-#: lib/setup.c:5848
+#: lib/setup.c:5961
 #, c-format
 msgid "Could not cancel deferred remove from device %s."
 msgstr "%s 장치에서 지연된 제거 동작을 취소할 수 없습니다."
 
-#: lib/setup.c:5870
+#: lib/setup.c:5983
 #, c-format
 msgid "Invalid device %s."
 msgstr "부적절한 %s 장치입니다."
 
-#: lib/setup.c:6017
+#: lib/setup.c:6130 lib/setup.c:6199
 msgid "Volume key buffer too small."
 msgstr "볼륨 키 버퍼가 너무 작습니다."
 
-#: lib/setup.c:6028
+#: lib/setup.c:6141
 msgid "Cannot retrieve volume key for LUKS2 device."
 msgstr "LUKS2 장치에 볼륨 키를 넣을 수 없습니다."
 
-#: lib/setup.c:6037
+#: lib/setup.c:6150
 msgid "Cannot retrieve volume key for LUKS1 device."
 msgstr "LUKS1 장치에 볼륨 키를 넣을 수 없습니다."
 
-#: lib/setup.c:6051
+#: lib/setup.c:6164
 msgid "Cannot retrieve volume key for plain device."
 msgstr "원시 장치에 볼륨 키를 넣을 수 없습니다."
 
-#: lib/setup.c:6059
+#: lib/setup.c:6172
 msgid "Cannot retrieve root hash for verity device."
 msgstr "검증 장치에 루트 해시를 넣을 수 없습니다."
 
-#: lib/setup.c:6068
+#: lib/setup.c:6181
 msgid "Cannot retrieve volume key for BITLK device."
 msgstr "BITLK 장치에 볼륨 키를 넣을 수 없습니다."
 
-#: lib/setup.c:6073
+#: lib/setup.c:6186
 msgid "Cannot retrieve volume key for FVAULT2 device."
 msgstr "FVAULT2 장치에 볼륨 키를 넣을 수 없습니다."
 
-#: lib/setup.c:6075
+#: lib/setup.c:6188
 #, c-format
 msgid "This operation is not supported for %s crypt device."
 msgstr "이 동작은 %s 암호화 장치에서 지원하지 않습니다."
 
-#: lib/setup.c:6260 lib/setup.c:6271
+#: lib/setup.c:6379 lib/setup.c:6390
 msgid "Dump operation is not supported for this device type."
 msgstr "덤프 동작은 이 장치 형식에서 지원하지 않습니다."
 
-#: lib/setup.c:6651
+#: lib/setup.c:6768
 #, c-format
 msgid "Data offset is not multiple of %u bytes."
 msgstr "데이터 오프셋은 %u바이트의 배수가 아닙니다."
 
-#: lib/setup.c:6959
+#: lib/setup.c:7076
 #, c-format
 msgid "Cannot convert device %s which is still in use."
 msgstr "여전히 사용중인 %s 장치를 변환할 수 없습니다."
 
-#: lib/setup.c:7267 lib/setup.c:7422
+#: lib/setup.c:7384 lib/setup.c:7539
 #, c-format
 msgid "Failed to assign keyslot %u as the new volume key."
 msgstr "새 볼륨 키 %u번 키 슬롯 할당 실패."
 
-#: lib/setup.c:7291
+#: lib/setup.c:7408
 msgid "Failed to initialize default LUKS2 keyslot parameters."
 msgstr "기본 LUKS2 키 슬롯 매개변수 초기화 실패."
 
-#: lib/setup.c:7297
+#: lib/setup.c:7414
 #, c-format
 msgid "Failed to assign keyslot %d to digest."
 msgstr "키 슬롯 %d번 다이제스트 할당 실패."
 
-#: lib/setup.c:7539
+#: lib/setup.c:7656
 msgid "Cannot add key slot, all slots disabled and no volume key provided."
 msgstr "키 슬롯을 추가할 수 없습니다. 모든 슬롯을 사용할 수 없으며, 볼륨 키를 지정하지 않았습니다."
 
-#: lib/setup.c:7627 lib/setup.c:7642 lib/verity/verity.c:333
+#: lib/setup.c:7780 lib/setup.c:7802 lib/setup.c:7818 lib/setup.c:7823
+#: lib/verity/verity.c:327
 msgid "Failed to load key in kernel keyring."
 msgstr "커널 키 모음에서 키 불러오기 실패."
 
-#: lib/setup.c:7823
+#: lib/setup.c:8048
 #, c-format
 msgid "Could not find keyring described by \"%s\"."
 msgstr "\"%s\"에서 설명하는 키 모음을 찾을 수 없습니다."
 
-#: lib/setup.c:7888
+#: lib/setup.c:8113
 msgid "Failed to acquire global memory-hard access serialization lock."
 msgstr "전역 메모리-하드 액세스 직렬화 잠금 취득 실패."
 
-#: lib/utils.c:205 lib/tcrypt/tcrypt.c:488
+#: lib/utils.c:205 lib/tcrypt/tcrypt.c:492
 msgid "Failed to open key file."
 msgstr "키 파일 열기 실패."
 
@@ -797,50 +811,50 @@ msgstr "%s 장치가 없거나 접근이 막혔습니다."
 msgid "Device %s is not compatible."
 msgstr "%s 장치의 호환성이 없습니다."
 
-#: lib/utils_device.c:546
+#: lib/utils_device.c:578
 #, c-format
 msgid "Ignoring bogus optimal-io size for data device (%u bytes)."
 msgstr "데이터 장치에 대한 최적 입출력 크기 위조값(%u 바이트)을 무시합니다."
 
-#: lib/utils_device.c:711
+#: lib/utils_device.c:744
 #, c-format
 msgid "Cannot grow %s to %<PRIu64> bytes (%s)."
 msgstr "%s의 용량을 %<PRIu64> 바이트로 늘릴 수 없습니다 (%s)."
 
-#: lib/utils_device.c:717
+#: lib/utils_device.c:750
 #, c-format
 msgid "Device %s is too small. Need at least %<PRIu64> bytes."
 msgstr "%s 장치의 크기가 너무 작습니다. 최소한 %<PRIu64> 바이트가 필요합니다."
 
-#: lib/utils_device.c:798
+#: lib/utils_device.c:831
 #, c-format
 msgid "Cannot use device %s which is in use (already mapped or mounted)."
 msgstr "사용중인 %s 장치를 사용할 수 없습니다 (이미 매핑했거나 마운트함)."
 
-#: lib/utils_device.c:802
+#: lib/utils_device.c:835
 #, c-format
 msgid "Cannot use device %s, permission denied."
 msgstr "%s 장치를 사용할 수 없습니다. 권한 거절."
 
-#: lib/utils_device.c:805
+#: lib/utils_device.c:838
 #, c-format
 msgid "Cannot get info about device %s."
 msgstr "%s 장치의 정보를 가져올 수 없습니다."
 
-#: lib/utils_device.c:828
+#: lib/utils_device.c:861
 msgid "Cannot use a loopback device, running as non-root user."
 msgstr "루프백 장치를 사용할 수 없어, 일반 사용자로 실행합니다."
 
-#: lib/utils_device.c:839
+#: lib/utils_device.c:872
 msgid "Attaching loopback device failed (loop device with autoclear flag is required)."
 msgstr "루프백 장치 연결 실패 (자동 정리 플래그를 루프 장치와 함께 사용해야 합니다)."
 
-#: lib/utils_device.c:887
+#: lib/utils_device.c:920
 #, c-format
 msgid "Requested offset is beyond real size of device %s."
 msgstr "필요한 오프셋이 %s 장치의 실제 크기 앞부분에 있습니다."
 
-#: lib/utils_device.c:895
+#: lib/utils_device.c:928
 #, c-format
 msgid "Device %s has zero size."
 msgstr "%s 장치의 크기가 0입니다."
@@ -926,21 +940,21 @@ msgstr "잠금 동작을 멈추었습니다 %s/%s 잠금 경로를 사용할 수
 msgid "Locking aborted. The locking path %s/%s is unusable (%s is not a directory)."
 msgstr "잠금 동작을 멈추었습니다. %s/%s 잠금 경로를 사용할 수 없습니다 (%s은(는) 디렉터리가 아님)."
 
-#: lib/utils_wipe.c:143 lib/utils_wipe.c:218 src/utils_reencrypt_luks1.c:700
-#: src/utils_reencrypt_luks1.c:793
+#: lib/utils_wipe.c:143 lib/utils_wipe.c:219 src/utils_reencrypt_luks1.c:713
+#: src/utils_reencrypt_luks1.c:806
 msgid "Cannot seek to device offset."
 msgstr "장치 오프셋을 탐색할 수 없습니다."
 
-#: lib/utils_wipe.c:240
+#: lib/utils_wipe.c:242
 #, c-format
 msgid "Device wipe error, offset %<PRIu64>."
 msgstr "장치 소거 오류, 오프셋 %<PRIu64>."
 
-#: lib/utils_wipe.c:332
+#: lib/utils_wipe.c:335
 msgid "Incorrect OPAL PSID."
 msgstr "올바르지 않은 OPAL PSID."
 
-#: lib/utils_wipe.c:334
+#: lib/utils_wipe.c:337
 msgid "Cannot erase OPAL device."
 msgstr "OPAL 장치를 지울 수 없습니다."
 
@@ -962,8 +976,8 @@ msgid "Cipher specification should be in [cipher]-[mode]-[iv] format."
 msgstr "암호화 방식 명세는 [cipher]-[mode]-[iv] 형식이어야 합니다."
 
 #: lib/luks1/keyencryption.c:85 lib/luks1/keymanage.c:358
-#: lib/luks1/keymanage.c:665 lib/luks1/keymanage.c:1133
-#: lib/luks2/luks2_json_metadata.c:1510 lib/luks2/luks2_keyslot.c:711
+#: lib/luks1/keymanage.c:674 lib/luks1/keymanage.c:1158
+#: lib/luks2/luks2_json_metadata.c:1622 lib/luks2/luks2_keyslot.c:719
 #, c-format
 msgid "Cannot write to device %s, permission denied."
 msgstr "%s 장치에 기록할 수 없습니다. 권한 거부."
@@ -982,12 +996,12 @@ msgid "IO error while encrypting keyslot."
 msgstr "키 슬롯 암호화 중 입출력 오류."
 
 #: lib/luks1/keyencryption.c:236 lib/luks1/keymanage.c:361
-#: lib/luks1/keymanage.c:619 lib/luks1/keymanage.c:668 lib/tcrypt/tcrypt.c:659
+#: lib/luks1/keymanage.c:628 lib/luks1/keymanage.c:677 lib/tcrypt/tcrypt.c:664
 #: lib/fvault2/fvault2.c:872 lib/verity/verity.c:67 lib/verity/verity.c:183
 #: lib/verity/verity_hash.c:312 lib/verity/verity_hash.c:321
 #: lib/verity/verity_hash.c:350 lib/verity/verity_fec.c:247
 #: lib/verity/verity_fec.c:259 lib/verity/verity_fec.c:264
-#: lib/luks2/luks2_json_metadata.c:1513 src/utils_reencrypt_luks1.c:108
+#: lib/luks2/luks2_json_metadata.c:1625 src/utils_reencrypt_luks1.c:108
 #: src/utils_reencrypt_luks1.c:120
 #, c-format
 msgid "Cannot open device %s."
@@ -1009,32 +1023,32 @@ msgstr "%s 장치 크기가 너무 작습니다 (LUKS1 은 최소 %<PRIu64> 바�
 msgid "LUKS keyslot %u is invalid."
 msgstr "LUKS 키 슬롯 %u번이 적절하지 않습니다."
 
-#: lib/luks1/keymanage.c:259 lib/luks2/luks2_json_metadata.c:1382
+#: lib/luks1/keymanage.c:259 lib/luks2/luks2_json_metadata.c:1494
 #, c-format
 msgid "Requested header backup file %s already exists."
 msgstr "요청한 %s 헤더 백업 파일이 이미 있습니다."
 
-#: lib/luks1/keymanage.c:261 lib/luks2/luks2_json_metadata.c:1384
+#: lib/luks1/keymanage.c:261 lib/luks2/luks2_json_metadata.c:1496
 #, c-format
 msgid "Cannot create header backup file %s."
 msgstr "%s 헤더 백업 파일을 만들 수 없습니다."
 
-#: lib/luks1/keymanage.c:268 lib/luks2/luks2_json_metadata.c:1391
+#: lib/luks1/keymanage.c:268 lib/luks2/luks2_json_metadata.c:1503
 #, c-format
 msgid "Cannot write header backup file %s."
 msgstr "%s 헤더 백업 파일을 기록할 수 없습니다."
 
-#: lib/luks1/keymanage.c:300 lib/luks2/luks2_json_metadata.c:1420
+#: lib/luks1/keymanage.c:300 lib/luks2/luks2_json_metadata.c:1532
 msgid "Backup file does not contain valid LUKS header."
 msgstr "백업 파일에 적절한 LUKS 헤더가 없습니다."
 
-#: lib/luks1/keymanage.c:313 lib/luks1/keymanage.c:585
-#: lib/luks2/luks2_json_metadata.c:1442
+#: lib/luks1/keymanage.c:313 lib/luks1/keymanage.c:594
+#: lib/luks2/luks2_json_metadata.c:1554
 #, c-format
 msgid "Cannot open header backup file %s."
 msgstr "%s 헤더 백업 파일을 열 수 없습니다."
 
-#: lib/luks1/keymanage.c:321 lib/luks2/luks2_json_metadata.c:1450
+#: lib/luks1/keymanage.c:321 lib/luks2/luks2_json_metadata.c:1562
 #, c-format
 msgid "Cannot read header backup file %s."
 msgstr "%s 헤더 백업 파일을 읽을 수 없습니다."
@@ -1056,7 +1070,7 @@ msgstr "LUKS 헤더가 없습니다. 헤더를 교체하면 장치 데이터가 
 msgid "already contains LUKS header. Replacing header will destroy existing keyslots."
 msgstr "LUKS 헤더가 이미 있습니다. 헤더를 교체하면 기존 키 슬롯이 깨질 수 있습니다."
 
-#: lib/luks1/keymanage.c:342 lib/luks2/luks2_json_metadata.c:1482
+#: lib/luks1/keymanage.c:342 lib/luks2/luks2_json_metadata.c:1594
 msgid ""
 "\n"
 "WARNING: real device header has different UUID than backup!"
@@ -1082,8 +1096,8 @@ msgstr "암호화 방식 모드를 복구했습니다 (%s -> %s)."
 msgid "Cipher hash repaired to lowercase (%s)."
 msgstr "암호화 방식 해시를 소문자로 복구했습니다 (%s)."
 
-#: lib/luks1/keymanage.c:422 lib/luks1/keymanage.c:528
-#: lib/luks1/keymanage.c:757
+#: lib/luks1/keymanage.c:422 lib/luks1/keymanage.c:529
+#: lib/luks1/keymanage.c:778
 #, c-format
 msgid "Requested LUKS hash %s is not supported."
 msgstr "요청한 %s LUKS 해시는 지원하지 않습니다."
@@ -1120,74 +1134,74 @@ msgstr "LUKS 헤더를 디스크에 기록합니다."
 msgid "Repair failed."
 msgstr "복구 실패."
 
-#: lib/luks1/keymanage.c:554
+#: lib/luks1/keymanage.c:557 lib/luks1/keymanage.c:563
 #, c-format
 msgid "LUKS cipher mode %s is invalid."
 msgstr "LUKS 암호화 방식 모드 %s이(가) 적절하지 않습니다."
 
-#: lib/luks1/keymanage.c:559
+#: lib/luks1/keymanage.c:568
 #, c-format
 msgid "LUKS hash %s is invalid."
 msgstr "%s LUKS 해시가 적절하지 않습니다."
 
-#: lib/luks1/keymanage.c:566 src/cryptsetup.c:1367
+#: lib/luks1/keymanage.c:575 src/cryptsetup.c:1416
 msgid "No known problems detected for LUKS header."
 msgstr "LUKS 헤더에 알려진 문제가 없습니다."
 
-#: lib/luks1/keymanage.c:690
+#: lib/luks1/keymanage.c:699
 #, c-format
 msgid "Error during update of LUKS header on device %s."
 msgstr "%s 장치의 LUKS 헤더 업데이트 중 오류가 있습니다."
 
-#: lib/luks1/keymanage.c:698
+#: lib/luks1/keymanage.c:707
 #, c-format
 msgid "Error re-reading LUKS header after update on device %s."
 msgstr "%s 장치 업데이트 후 LUKS 헤더 다시 읽기 오류"
 
-#: lib/luks1/keymanage.c:751
+#: lib/luks1/keymanage.c:772
 msgid "Data offset for LUKS header must be either 0 or higher than header size."
 msgstr "LUKS 헤더용 데이터 오프셋은 0 또는 헤더 길이보다 더 큰 값이어야 합니다."
 
-#: lib/luks1/keymanage.c:762 lib/luks1/keymanage.c:833
-#: lib/luks2/luks2_json_format.c:240 lib/luks2/luks2_json_metadata.c:1261
+#: lib/luks1/keymanage.c:783 lib/luks1/keymanage.c:854
+#: lib/luks2/luks2_json_format.c:240 lib/luks2/luks2_json_metadata.c:1371
 #: src/utils_reencrypt.c:703
 msgid "Wrong LUKS UUID format provided."
 msgstr "잘못된 LUKS UUID 형식을 지정했습니다."
 
-#: lib/luks1/keymanage.c:784
+#: lib/luks1/keymanage.c:805
 msgid "Cannot create LUKS header: reading random salt failed."
 msgstr "LUKS 헤더를 만들 수 없음: 임의 솔트 값 읽기 실패."
 
-#: lib/luks1/keymanage.c:812
+#: lib/luks1/keymanage.c:833
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s)."
 msgstr "LUKS 헤더를 만들 수 없음: 헤더 다이제스트 실패 (%s 해시 사용)."
 
-#: lib/luks1/keymanage.c:857
+#: lib/luks1/keymanage.c:878
 #, c-format
 msgid "Key slot %d active, purge first."
 msgstr "%d번 키 슬롯이 동작 중입니다. 우선 제거하십시오."
 
-#: lib/luks1/keymanage.c:863
+#: lib/luks1/keymanage.c:884
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?"
 msgstr "%d번 키 슬롯의 스트라이프가 너무 적습니다. 헤더를 조작했습니까?"
 
-#: lib/luks1/keymanage.c:901 lib/luks2/luks2_keyslot_luks2.c:217
+#: lib/luks1/keymanage.c:926 lib/luks2/luks2_keyslot_luks2.c:217
 msgid "PBKDF2 iteration value overflow."
 msgstr "PBKDF2 반복 값이 지정 범위를 넘었습니다."
 
-#: lib/luks1/keymanage.c:1023
+#: lib/luks1/keymanage.c:1048
 #, c-format
 msgid "Cannot open keyslot (using hash %s)."
 msgstr "키 슬롯을 열 수 없습니다 (%s 해시 사용)."
 
-#: lib/luks1/keymanage.c:1119
+#: lib/luks1/keymanage.c:1144
 #, c-format
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d."
 msgstr "키 슬롯 번호 %d번이 적절하지 않습니다. 0에서 %d 사이 값 중 하나로 키 슬롯을 선택하십시오."
 
-#: lib/luks1/keymanage.c:1137 lib/luks2/luks2_keyslot.c:715
+#: lib/luks1/keymanage.c:1162 lib/luks2/luks2_keyslot.c:723
 #, c-format
 msgid "Cannot wipe device %s."
 msgstr "%s 장치를 소거할 수 없습니다."
@@ -1208,48 +1222,48 @@ msgstr "loop-AES 키 파일 비호환 요소를 확인했습니다."
 msgid "Kernel does not support loop-AES compatible mapping."
 msgstr "커널에서 loop-AES 호환 매핑을 지원하지 않습니다."
 
-#: lib/tcrypt/tcrypt.c:495
+#: lib/tcrypt/tcrypt.c:499
 #, c-format
 msgid "Error reading keyfile %s."
 msgstr "%s 키 파일 읽는 중 오류가 있습니다."
 
-#: lib/tcrypt/tcrypt.c:549
+#: lib/tcrypt/tcrypt.c:553
 #, c-format
 msgid "Maximum TCRYPT passphrase length (%zu) exceeded."
 msgstr "TCRYPT 최대 암호 길이(%zu)를 초과했습니다."
 
-#: lib/tcrypt/tcrypt.c:591
+#: lib/tcrypt/tcrypt.c:596
 #, c-format
 msgid "PBKDF2 hash algorithm %s not available, skipping."
 msgstr "%s PBKDF2 해시 알고리즘을 사용할 수 없습니다. 건너뜀."
 
-#: lib/tcrypt/tcrypt.c:743
+#: lib/tcrypt/tcrypt.c:748
 #, c-format
 msgid "Activation is not supported for %d sector size."
 msgstr "%d 섹터 크기의 장치 동작 개시를 지원하지 않습니다."
 
-#: lib/tcrypt/tcrypt.c:749
+#: lib/tcrypt/tcrypt.c:754
 msgid "Kernel does not support activation for this TCRYPT legacy mode."
 msgstr "커널에서 TCRYPT 레거시 모드의 동작 시작을 지원하지 않습니다."
 
-#: lib/tcrypt/tcrypt.c:804
+#: lib/tcrypt/tcrypt.c:809
 #, c-format
 msgid "Activating TCRYPT system encryption for partition %s."
 msgstr "%s 분할 영역에 대한 TCRYPT 시스템 암호화 동작을 시작합니다."
 
-#: lib/tcrypt/tcrypt.c:819
+#: lib/tcrypt/tcrypt.c:824
 msgid "Cannot determine TCRYPT system partition offset, activating whole encrypted area."
 msgstr "TCRYPT 시스템 분할 영역 오프셋을 확인할 수 없어, 전체 암호화 영역의 동작을 시작합니다."
 
-#: lib/tcrypt/tcrypt.c:828
+#: lib/tcrypt/tcrypt.c:833
 msgid "Cannot determine TCRYPT system partition offset, activating device as a system partition."
 msgstr "TCRYPT 시스템 분할 영역 오프셋을 확인할 수 없어, 시스템 분할 영역 장치 동작을 시작합니다."
 
-#: lib/tcrypt/tcrypt.c:908
+#: lib/tcrypt/tcrypt.c:913
 msgid "Kernel does not support TCRYPT compatible mapping."
 msgstr "커널에서 TCRYPT 호환 매핑을 지원하지 않습니다."
 
-#: lib/tcrypt/tcrypt.c:1137
+#: lib/tcrypt/tcrypt.c:1142
 msgid "This function is not supported without TCRYPT header load."
 msgstr "이 함수는 TCRYPT 헤더를 불러오지 않으면 동작을 지원하지 않습니다."
 
@@ -1258,140 +1272,145 @@ msgstr "이 함수는 TCRYPT 헤더를 불러오지 않으면 동작을 지원�
 msgid "Unexpected metadata entry type '%u' found when parsing supported Volume Master Key."
 msgstr "지원하는 볼륨 마스터 키를 해석하는 동안 예기치 못한 '%u' 메타데이터 요소 형식을 찾았습니다."
 
-#: lib/bitlk/bitlk.c:351
+#: lib/bitlk/bitlk.c:353
 msgid "Invalid string found when parsing Volume Master Key."
 msgstr "볼륨 마스터 키를 해석하는 동안 부적절한 문자열을 찾았습니다."
 
-#: lib/bitlk/bitlk.c:355
+#: lib/bitlk/bitlk.c:357
 #, c-format
 msgid "Unexpected string ('%s') found when parsing supported Volume Master Key."
 msgstr "지원하는 볼륨 마스터 키를 해석하는 동안 예기치 못한 문자열('%s')을 찾았습니다."
 
-#: lib/bitlk/bitlk.c:375
+#: lib/bitlk/bitlk.c:377
 #, c-format
 msgid "Unexpected metadata entry value '%u' found when parsing supported Volume Master Key."
 msgstr "지원하는 볼륨 마스터 키를 해석하는 동안 예기치 못한 '%u' 메타데이터 요소 값을 찾았습니다."
 
-#: lib/bitlk/bitlk.c:528
+#: lib/bitlk/bitlk.c:530
 msgid "BITLK version 1 is currently not supported."
 msgstr "BITLK 버전 1은 현재 지원하지 않습니다."
 
-#: lib/bitlk/bitlk.c:534
+#: lib/bitlk/bitlk.c:536
 msgid "Invalid or unknown boot signature for BITLK device."
 msgstr "부적절하거나 알 수 없는 BITLK 장치의 부팅 시그니처입니다."
 
-#: lib/bitlk/bitlk.c:546
+#: lib/bitlk/bitlk.c:548
 #, c-format
 msgid "Unsupported sector size %<PRIu16>."
 msgstr "지원하지 않는 섹터 크기 값 %<PRIu16>."
 
-#: lib/bitlk/bitlk.c:554
+#: lib/bitlk/bitlk.c:556
 #, c-format
 msgid "Failed to read BITLK header from %s."
 msgstr "%s에서 BITLK 헤더 읽기 실패."
 
-#: lib/bitlk/bitlk.c:603
+#: lib/bitlk/bitlk.c:605
 #, c-format
 msgid "Failed to read and validate BITLK FVE metadata from %s."
 msgstr "%s에서 BITLK FVE 메타데이터 읽기 및 검증 실패."
 
-#: lib/bitlk/bitlk.c:610
+#: lib/bitlk/bitlk.c:612
 #, c-format
 msgid "Failed to validate the location of BITLK FVE metadata from %s."
 msgstr "%s에서 BITLK FVE 메타데이터 위치 검증 실패."
 
-#: lib/bitlk/bitlk.c:621
+#: lib/bitlk/bitlk.c:623
 #, c-format
 msgid "BITLK FVE metadata changed between reads from %s."
 msgstr "%s에서 읽은 내용 대비 BITLK FVE 메타데이터가 바뀌었습니다."
 
-#: lib/bitlk/bitlk.c:628
+#: lib/bitlk/bitlk.c:630
 #, c-format
 msgid "Failed to hash BITLK FVE metadata read from %s."
 msgstr "%s에서 읽은 BITLK FVE 메타데이터 해싱 실패."
 
-#: lib/bitlk/bitlk.c:644
+#: lib/bitlk/bitlk.c:646
 #, c-format
 msgid "Failed to parse BITLK FVE validation metadata from %s."
 msgstr "%s에서 BITLK FVE 유효성 메타데이터 해석 실패."
 
-#: lib/bitlk/bitlk.c:695
+#: lib/bitlk/bitlk.c:697
 msgid "Unknown or unsupported encryption type."
 msgstr "알 수 없거나 지원하지 않는 암호화 형식."
 
-#: lib/bitlk/bitlk.c:733
+#: lib/bitlk/bitlk.c:735
 #, c-format
 msgid "Failed to check BITLK metadata entries previously read from %s."
 msgstr "%s에서 앞서 읽은 BITLK 메타데이터 항목 확인 실패."
 
-#: lib/bitlk/bitlk.c:853
+#: lib/bitlk/bitlk.c:855
 msgid "Failed to convert BITLK volume description"
 msgstr "BITLK 볼륨 설명 변환 실패"
 
-#: lib/bitlk/bitlk.c:1018
+#: lib/bitlk/bitlk.c:865
+#, c-format
+msgid "Failed to find FVEK entry in BITLK FVE metadata from %s."
+msgstr "%s에서 BITLK FVE 메타데이터의 FVEK 항목 탐색에 실패했습니다."
+
+#: lib/bitlk/bitlk.c:1030
 #, c-format
 msgid "Unexpected metadata entry type '%u' found when parsing external key."
 msgstr "외부 키를 해석하는 동안 예기치 못한 '%u' 메타데이터 요소 형식을 찾았습니다."
 
-#: lib/bitlk/bitlk.c:1041
+#: lib/bitlk/bitlk.c:1053
 #, c-format
 msgid "BEK file GUID '%s' does not match GUID of the volume."
 msgstr "BEK 파일 GUID '%s'는 볼륨의 GUID와 일치하지 않습니다."
 
-#: lib/bitlk/bitlk.c:1045
+#: lib/bitlk/bitlk.c:1057
 #, c-format
 msgid "Unexpected metadata entry value '%u' found when parsing external key."
 msgstr "외부 키를 해석하는 동안 예기치 못한 '%u' 메타데이터 항목 값을 찾았습니다."
 
-#: lib/bitlk/bitlk.c:1084
+#: lib/bitlk/bitlk.c:1096
 #, c-format
 msgid "Unsupported BEK metadata version %<PRIu32>"
 msgstr "지원하지 않는 BEK 메타데이터 버전 %<PRIu32>"
 
-#: lib/bitlk/bitlk.c:1089
+#: lib/bitlk/bitlk.c:1101
 #, c-format
 msgid "Unexpected BEK metadata size %<PRIu32> does not match BEK file length"
 msgstr "예기치 못한 %<PRIu32> BEK 메타데이터 크기가 BEK 파일 길이와 일치하지 않습니다"
 
-#: lib/bitlk/bitlk.c:1115
+#: lib/bitlk/bitlk.c:1127
 msgid "Unexpected metadata entry found when parsing startup key."
 msgstr "시작 키를 해석하는 동안 예기치 못한 메타데이터 요소를 찾았습니다."
 
-#: lib/bitlk/bitlk.c:1218
+#: lib/bitlk/bitlk.c:1230
 msgid "This operation is not supported."
 msgstr "이 동작은 지원하지 않습니다."
 
-#: lib/bitlk/bitlk.c:1226
+#: lib/bitlk/bitlk.c:1238
 msgid "Unexpected key data size."
 msgstr "예기치 않은 키 데이터 크기."
 
-#: lib/bitlk/bitlk.c:1448
+#: lib/bitlk/bitlk.c:1473
 msgid "This BITLK device is in an unsupported state and cannot be activated."
 msgstr "이 BITLK 장치는 지원하지 않는 상태이며, 동작을 시작할 수 없습니다."
 
-#: lib/bitlk/bitlk.c:1453
+#: lib/bitlk/bitlk.c:1478
 #, c-format
 msgid "BITLK devices with type '%s' cannot be activated."
 msgstr "'%s' 형식의 BITLK 장치의 동작을 시작할 수 없습니다."
 
-#: lib/bitlk/bitlk.c:1492
+#: lib/bitlk/bitlk.c:1517
 #, c-format
 msgid "WARNING: BitLocker volume size %<PRIu64> does not match the underlying device size %<PRIu64>"
 msgstr "경고: 비트로커 볼륨 크기 %<PRIu64>가 하부 장치 크기 %<PRIu64>와 일치하지 않습니다"
 
-#: lib/bitlk/bitlk.c:1634
+#: lib/bitlk/bitlk.c:1659
 msgid "Cannot activate device, kernel dm-crypt is missing support for BITLK IV."
 msgstr "장치 동작을 개시할 수 없습니다. 커널 dm-crypt 에 BITLK IV 지원이 빠졌습니다."
 
-#: lib/bitlk/bitlk.c:1638
+#: lib/bitlk/bitlk.c:1663
 msgid "Cannot activate device, kernel dm-crypt is missing support for BITLK Elephant diffuser."
 msgstr "장치 동작을 개시할 수 없습니다. 커널 dm-crypt에 BITLK 엘레펀트 diffuser 지원이 빠졌습니다."
 
-#: lib/bitlk/bitlk.c:1642
+#: lib/bitlk/bitlk.c:1667
 msgid "Cannot activate device, kernel dm-crypt is missing support for large sector size."
 msgstr "장치 동작을 개시할 수 없습니다. 커널 dm-crypt 에 거대 섹터 크기 지원이 빠졌습니다."
 
-#: lib/bitlk/bitlk.c:1646
+#: lib/bitlk/bitlk.c:1671
 msgid "Cannot activate device, kernel dm-zero module is missing."
 msgstr "장치 동작을 개시할 수 없습니다. 커널 dm-zero 모듈이 빠졌습니다."
 
@@ -1437,24 +1456,24 @@ msgstr "루트 해시 시그니처 검증을 지원하지 않습니다."
 msgid "Root hash signature required."
 msgstr "루트 해시 시그니처가 필요합니다."
 
-#: lib/verity/verity.c:282
+#: lib/verity/verity.c:280
 msgid "Errors cannot be repaired with FEC device."
 msgstr "FEC 장치로 오류를 복원할 수 없습니다"
 
-#: lib/verity/verity.c:284
+#: lib/verity/verity.c:282
 #, c-format
 msgid "Found %u repairable errors with FEC device."
 msgstr "FEC 장치로 복원할 수 있는 오류  %u건을 찾았습니다."
 
-#: lib/verity/verity.c:368
+#: lib/verity/verity.c:362
 msgid "Kernel does not support dm-verity mapping."
 msgstr "커널에서 dm-verity 매핑을 지원하지 않습니다."
 
-#: lib/verity/verity.c:372
+#: lib/verity/verity.c:366
 msgid "Kernel does not support dm-verity signature option."
 msgstr "커널에서 dm-verity 시그니처 옵션을 지원하지 않습니다."
 
-#: lib/verity/verity.c:383
+#: lib/verity/verity.c:377
 msgid "Verity device detected corruption after activation."
 msgstr "동작 개시 후 검증 장치의 손상을 찾았습니다."
 
@@ -1564,8 +1583,8 @@ msgstr "커널에서 안전하지 않은 재계산 옵션 동작 개시를 거�
 msgid "Kernel does not support dm-integrity inline mode."
 msgstr "커널에서 dm-integrity 인라인 모드를 지원하지 않습니다."
 
-#: lib/luks2/luks2_disk_metadata.c:382 lib/luks2/luks2_json_metadata.c:1184
-#: lib/luks2/luks2_json_metadata.c:1502
+#: lib/luks2/luks2_disk_metadata.c:382 lib/luks2/luks2_json_metadata.c:1294
+#: lib/luks2/luks2_json_metadata.c:1614
 #, c-format
 msgid "Failed to acquire write lock on device %s."
 msgstr "%s 장치의 쓰기 잠금 획득 실패."
@@ -1574,7 +1593,7 @@ msgstr "%s 장치의 쓰기 잠금 획득 실패."
 msgid "Detected attempt for concurrent LUKS2 metadata update. Aborting operation."
 msgstr "LUKS2 메타데이터의 동시 업데이트 시도를 확인했습니다. 동작 멈춤."
 
-#: lib/luks2/luks2_disk_metadata.c:726 lib/luks2/luks2_disk_metadata.c:747
+#: lib/luks2/luks2_disk_metadata.c:726 lib/luks2/luks2_disk_metadata.c:751
 msgid ""
 "Device contains ambiguous signatures, cannot auto-recover LUKS2.\n"
 "Please run \"cryptsetup repair\" for recovery."
@@ -1601,43 +1620,43 @@ msgstr "경고: LUKS2 메타데이터 크기가 %<PRIu64> 바이트로 바뀌었
 msgid "WARNING: LUKS2 keyslots area size changed to %<PRIu64> bytes.\n"
 msgstr "경고: LUKS2 키 슬롯 영역 크기가 %<PRIu64> 바이트로 바뀌었습니다.\n"
 
-#: lib/luks2/luks2_json_metadata.c:1171 lib/luks2/luks2_json_metadata.c:1357
-#: lib/luks2/luks2_json_metadata.c:1412 lib/luks2/luks2_keyslot_luks2.c:71
+#: lib/luks2/luks2_json_metadata.c:1281 lib/luks2/luks2_json_metadata.c:1469
+#: lib/luks2/luks2_json_metadata.c:1524 lib/luks2/luks2_keyslot_luks2.c:71
 #, c-format
 msgid "Failed to acquire read lock on device %s."
 msgstr "%s 장치의 잠금 읽기 획득 실패."
 
-#: lib/luks2/luks2_json_metadata.c:1277
+#: lib/luks2/luks2_json_metadata.c:1389
 msgid "Label is too long."
 msgstr "레이블이 너무 깁니다."
 
-#: lib/luks2/luks2_json_metadata.c:1427
+#: lib/luks2/luks2_json_metadata.c:1539
 #, c-format
 msgid "Forbidden LUKS2 requirements detected in backup %s."
 msgstr "%s 백업에서 금지하고 있는 LUKS2 요구 사항을 확인했습니다."
 
-#: lib/luks2/luks2_json_metadata.c:1466
+#: lib/luks2/luks2_json_metadata.c:1578
 msgid "Data offset differ on device and backup, restore failed."
 msgstr "장치와 백업 간 데이터 오프셋이 다릅니다. 복원 실패."
 
-#: lib/luks2/luks2_json_metadata.c:1472
+#: lib/luks2/luks2_json_metadata.c:1584
 msgid "Binary header with keyslot areas size differ on device and backup, restore failed."
 msgstr "장치와 백업간 키 슬롯 영역이 들어간 바이너리 헤더 크기가 다릅니다. 복구 실패."
 
-#: lib/luks2/luks2_json_metadata.c:1479
+#: lib/luks2/luks2_json_metadata.c:1591
 #, c-format
 msgid "Device %s %s%s%s%s"
 msgstr "%s 장치 %s%s%s%s"
 
-#: lib/luks2/luks2_json_metadata.c:1480
+#: lib/luks2/luks2_json_metadata.c:1592
 msgid "does not contain LUKS2 header. Replacing header can destroy data on that device."
 msgstr "LUKS2 헤더가 없습니다. 헤더 내용을 바꾸면 장치의 데이터가 깨질 수 있습니다."
 
-#: lib/luks2/luks2_json_metadata.c:1481
+#: lib/luks2/luks2_json_metadata.c:1593
 msgid "already contains LUKS2 header. Replacing header will destroy existing keyslots."
 msgstr "이미 LUKS2 헤더가 있습니다. 헤더 내용을 바꾸면 기존 키 슬롯이 깨집니다."
 
-#: lib/luks2/luks2_json_metadata.c:1483
+#: lib/luks2/luks2_json_metadata.c:1595
 msgid ""
 "\n"
 "WARNING: unknown LUKS2 requirements detected in real device header!\n"
@@ -1647,7 +1666,7 @@ msgstr ""
 "경고: 알 수 없는 LUKS2 요구사항을 실제 장치 헤더에서 찾았습니다!\n"
 "헤더 내용을 바꾸면 해당 장치의 데이터가 깨질 수도 있습니다!"
 
-#: lib/luks2/luks2_json_metadata.c:1485
+#: lib/luks2/luks2_json_metadata.c:1597
 msgid ""
 "\n"
 "WARNING: Unfinished offline reencryption detected on the device!\n"
@@ -1657,92 +1676,108 @@ msgstr ""
 "경고: 끝내지 않은 오프라인 재암호화를 장치에서 확인했습니다!\n"
 "헤더를 백업 내용으로 바뀌면 데이터가 깨잘 수도 있습니다."
 
-#: lib/luks2/luks2_json_metadata.c:1583
+#: lib/luks2/luks2_json_metadata.c:1695
 #, c-format
 msgid "Ignored unknown flag %s."
 msgstr "알 수 없는 %s 플래그를 무시했습니다."
 
-#: lib/luks2/luks2_json_metadata.c:2555 lib/luks2/luks2_reencrypt.c:2110
+#: lib/luks2/luks2_json_metadata.c:2679 lib/luks2/luks2_reencrypt.c:2133
 #, c-format
 msgid "Missing key for dm-crypt segment %u"
 msgstr "dm-crypt 세그먼트 %u번에 키 빠짐"
 
-#: lib/luks2/luks2_json_metadata.c:2567 lib/luks2/luks2_reencrypt.c:2123
+#: lib/luks2/luks2_json_metadata.c:2691 lib/luks2/luks2_reencrypt.c:2146
 msgid "Failed to set dm-crypt segment."
 msgstr "dm-crypt 세그먼트 설정 실패."
 
-#: lib/luks2/luks2_json_metadata.c:2573 lib/luks2/luks2_reencrypt.c:2129
+#: lib/luks2/luks2_json_metadata.c:2697 lib/luks2/luks2_reencrypt.c:2152
 msgid "Failed to set dm-linear segment."
 msgstr "dm-linear 세그먼트 설정 실패."
 
-#: lib/luks2/luks2_json_metadata.c:2693 src/utils_reencrypt.c:580
+#: lib/luks2/luks2_json_metadata.c:2818 src/utils_reencrypt.c:580
 msgid "No known cipher specification pattern detected in LUKS2 header."
 msgstr "LUKS2 헤더에서 찾은 알려진 암호화 방식 명세 패턴이 없습니다."
 
-#: lib/luks2/luks2_json_metadata.c:2701
+#: lib/luks2/luks2_json_metadata.c:2832
 msgid "OPAL device must have static device size."
 msgstr "OPAL 장치에 정적 장치 크기 정보가 들어가야 합니다."
 
-#: lib/luks2/luks2_json_metadata.c:2721
+#: lib/luks2/luks2_json_metadata.c:2852
 msgid "Encrypted OPAL device with integrity must be smaller than locking range."
 msgstr "무결성 정보를 지닌 암호화한 OPAL 장치는 잠금 범위보다 작아야 합니다."
 
-#: lib/luks2/luks2_json_metadata.c:2726
+#: lib/luks2/luks2_json_metadata.c:2857
 msgid "OPAL device must have same size as locking range."
 msgstr "OPAL 장치는 잠금 범위와 같은 크기를 지녀야 합니다."
 
-#: lib/luks2/luks2_json_metadata.c:2746
+#: lib/luks2/luks2_json_metadata.c:2877
 #, c-format
 msgid "OPAL device is %s already unlocked.\n"
 msgstr "OPAN 장치는 %s(이)며, 이미 잠금을 해제했습니다.\n"
 
-#: lib/luks2/luks2_json_metadata.c:2785
+#: lib/luks2/luks2_json_metadata.c:2904
+msgid "Unsupported data segment type for LUKS2 device activation."
+msgstr "LUKS2 장치 활성에 지원하지 않는 데이터 세그먼트 형식입니다."
+
+#: lib/luks2/luks2_json_metadata.c:2925
 msgid "Unsupported device integrity configuration."
 msgstr "지원하지 않는 장치 무결성 설정."
 
-#: lib/luks2/luks2_json_metadata.c:2801
+#: lib/luks2/luks2_json_metadata.c:2941
 msgid "Underlying dm-integrity device with unexpected provided data sectors."
 msgstr "dm-integrity 장치 기저에 예기치 못한 지정 데이터 섹터가 있습니다."
 
-#: lib/luks2/luks2_json_metadata.c:2903
+#: lib/luks2/luks2_json_metadata.c:3043
 msgid "Reencryption in-progress. Cannot deactivate device."
 msgstr "재암호화 진행 중입니다. 장치 동작 상태를 해제할 수 없습니다."
 
-#: lib/luks2/luks2_json_metadata.c:2914 lib/luks2/luks2_reencrypt.c:4287
+#: lib/luks2/luks2_json_metadata.c:3054 lib/luks2/luks2_reencrypt.c:4336
 #, c-format
 msgid "Failed to replace suspended device %s with dm-error target."
 msgstr "대기 상태에 있는 %s 장치의 dm-error 타겟 전환 실패."
 
-#: lib/luks2/luks2_json_metadata.c:2993 lib/luks2/luks2_json_metadata.c:3015
+#: lib/luks2/luks2_json_metadata.c:3133 lib/luks2/luks2_json_metadata.c:3155
 #, c-format
 msgid "Device %s was deactivated but hardware OPAL device cannot be locked."
 msgstr "%s 장치의 동작 상태를 해제했지만 OPAL 장치 하드웨어를 잠글 수는 없습니다."
 
-#: lib/luks2/luks2_json_metadata.c:3037
+#: lib/luks2/luks2_json_metadata.c:3177
 msgid "Unmet LUKS2 requirements detected."
 msgstr "LUKS2 요구 사항의 불만족 요소를 확인했습니다."
 
-#: lib/luks2/luks2_json_metadata.c:3045
+#: lib/luks2/luks2_json_metadata.c:3185
 msgid "Operation incompatible with device marked for legacy reencryption. Aborting."
 msgstr "이전 재암호화 마킹한 장치의 동작 호환성이 없습니다. 멈춤."
 
-#: lib/luks2/luks2_json_metadata.c:3047
+#: lib/luks2/luks2_json_metadata.c:3187
 msgid "Operation incompatible with device marked for LUKS2 reencryption. Aborting."
 msgstr "LUKS2 재암호화 마킹한 장치의 동작 호환성이 없습니다. 멈춤."
 
-#: lib/luks2/luks2_json_metadata.c:3049
+#: lib/luks2/luks2_json_metadata.c:3189
 msgid "Operation incompatible with device using OPAL. Aborting."
 msgstr "OPAL을 활용하는 장치의 동작 호환성이 없습니다. 멈춤."
 
-#: lib/luks2/luks2_json_metadata.c:3051
+#: lib/luks2/luks2_json_metadata.c:3191
 msgid "Operation incompatible with device using inline HW tags. Aborting."
 msgstr "인라인 하드웨어 태그를 사용하는 장치의 동작 호환성이 없습니다. 멈춤."
 
-#: lib/luks2/luks2_keyslot.c:543 lib/luks2/luks2_keyslot.c:601
+#: lib/luks2/luks2_json_metadata.c:3295
+msgid "LUKS2 OPAL segment metadata is not protected by digest."
+msgstr "LUKS2 OPAL 세그먼트 메타데이터를 다이제스트로 보호하지 않았습니다."
+
+#: lib/luks2/luks2_json_metadata.c:3296
+msgid "Run \"cryptsetup repair\" to upgrade the metadata."
+msgstr "메타데이터를 업그레이드하려면 \"cryptsetup repair\" 명령을 실행하십시오."
+
+#: lib/luks2/luks2_json_metadata.c:3300
+msgid "WARNING: OPAL segment digest verification not enforced, continuing."
+msgstr "경고: OPAL 세그먼트 다이제스트 검증을 강제하지 않았습니다. 계속합니다."
+
+#: lib/luks2/luks2_keyslot.c:551 lib/luks2/luks2_keyslot.c:609
 msgid "Not enough available memory to open a keyslot."
 msgstr "키 슬롯을 열 충분한 가용 메모리 공간이 없습니다."
 
-#: lib/luks2/luks2_keyslot.c:545 lib/luks2/luks2_keyslot.c:603
+#: lib/luks2/luks2_keyslot.c:553 lib/luks2/luks2_keyslot.c:611
 msgid "Keyslot open failed."
 msgstr "키 슬롯 열기 실패."
 
@@ -1756,7 +1791,7 @@ msgid "Not enough memory for keyslot key derivation."
 msgstr "키 슬롯 키를 가져올 충분한 메모리 공간이 없습니다."
 
 #: lib/luks2/luks2_keyslot_luks2.c:233 lib/luks2/luks2_keyslot_luks2.c:358
-#: lib/luks2/luks2_keyslot_reenc.c:434 lib/luks2/luks2_reencrypt.c:2734
+#: lib/luks2/luks2_keyslot_reenc.c:446 lib/luks2/luks2_reencrypt.c:2757
 #, c-format
 msgid "Hash algorithm %s is not available."
 msgstr "%s 해싱 알고리즘은 사용할 수 없습니다."
@@ -1765,16 +1800,16 @@ msgstr "%s 해싱 알고리즘은 사용할 수 없습니다."
 msgid "No space for new keyslot."
 msgstr "새 키 슬롯을 저장할 공간이 없습니다."
 
-#: lib/luks2/luks2_keyslot_reenc.c:583
+#: lib/luks2/luks2_keyslot_reenc.c:595
 msgid "Invalid reencryption resilience mode change requested."
 msgstr "부적절한 재암호화 복원 모드 변경을 요청했습니다."
 
-#: lib/luks2/luks2_keyslot_reenc.c:704
+#: lib/luks2/luks2_keyslot_reenc.c:716
 #, c-format
 msgid "Can not update resilience type. New type only provides %<PRIu64> bytes, required space is: %<PRIu64> bytes."
 msgstr "복원 형식을 업데이트할 수 없습니다. 새 형식은 %<PRIu64> 바이트만 제공하는데, 요구 공간 영역은 %<PRIu64> 바이트입니다."
 
-#: lib/luks2/luks2_keyslot_reenc.c:714
+#: lib/luks2/luks2_keyslot_reenc.c:726
 msgid "Failed to refresh reencryption verification digest."
 msgstr "재암호화 검증 다이제스트 상태 새로 고침 실패."
 
@@ -1787,7 +1822,7 @@ msgstr "UUID로 장치 상태를 검사할 수 없습니다: %s."
 msgid "Unable to convert header with LUKSMETA additional metadata."
 msgstr "LUKSMETA 추가 메타데이터로 헤더를 변환할 수 없습니다."
 
-#: lib/luks2/luks2_luks1_convert.c:556 lib/luks2/luks2_reencrypt.c:3894
+#: lib/luks2/luks2_luks1_convert.c:556 lib/luks2/luks2_reencrypt.c:3922
 #, c-format
 msgid "Unable to use cipher specification %s-%s for LUKS2."
 msgstr "LUKS2에 %s-%s 암호화 방식 명세를 활용할 수 없습니다."
@@ -1809,300 +1844,308 @@ msgstr "LUKS2 형식으로 변환할 수 없습니다 - 부적절한 메타데�
 msgid "Unable to move keyslot area. LUKS2 keyslots area too small."
 msgstr "키 슬롯 영역을 이동할 수 없습니다. LUKS2 키 슬롯 영역이 너무 작습니다."
 
-#: lib/luks2/luks2_luks1_convert.c:650 lib/luks2/luks2_luks1_convert.c:980
+#: lib/luks2/luks2_luks1_convert.c:650 lib/luks2/luks2_luks1_convert.c:996
 msgid "Unable to move keyslot area."
 msgstr "키 슬롯 영역을 옮길 수 없습니다."
 
-#: lib/luks2/luks2_luks1_convert.c:765
+#: lib/luks2/luks2_luks1_convert.c:779
 msgid "Cannot convert to LUKS1 format - default segment encryption sector size is not 512 bytes."
 msgstr "LUKS1 형식으로 변환할 수 없음 - 기본 세그먼트 암호화 섹터 크기가 512바이트가 아닙니다."
 
-#: lib/luks2/luks2_luks1_convert.c:773
+#: lib/luks2/luks2_luks1_convert.c:784
+msgid "Cannot convert to LUKS1 format - device uses integrity protection."
+msgstr "LUKS1 형식으로 변환할 수 없음 - 장치에서 무결성 보호 기능을 사용합니다."
+
+#: lib/luks2/luks2_luks1_convert.c:792
 msgid "Cannot convert to LUKS1 format - key slot digests are not LUKS1 compatible."
 msgstr "LUKS1 형식으로 변환할 수 없음 - 키 슬롯 다이제스트가 LUKS1과 호환성이 없습니다."
 
-#: lib/luks2/luks2_luks1_convert.c:787
+#: lib/luks2/luks2_luks1_convert.c:806
 #, c-format
 msgid "Cannot convert to LUKS1 format - device uses wrapped key cipher %s."
 msgstr "LUKS1 형식으로 변환할 수 없음 - 장치에서 래핑 키 암호화 방식 %s을(를) 사용하고 있습니다."
 
-#: lib/luks2/luks2_luks1_convert.c:792
+#: lib/luks2/luks2_luks1_convert.c:811
 msgid "Cannot convert to LUKS1 format - device uses more segments."
 msgstr "LUKS1 형식으로 변환할 수 없음 - 장치에서 더 많은 세그먼트가 있습니다."
 
-#: lib/luks2/luks2_luks1_convert.c:800
+#: lib/luks2/luks2_luks1_convert.c:819
 #, c-format
 msgid "Cannot convert to LUKS1 format - LUKS2 header contains %u token(s)."
 msgstr "LUKS1 형식으로 변환할 수 없음 - LUKS2 헤더에 토근 %u개가 있습니다."
 
-#: lib/luks2/luks2_luks1_convert.c:806
+#: lib/luks2/luks2_luks1_convert.c:825
 msgid "Cannot convert to LUKS1 format - there are no active keyslots."
 msgstr "LUKS1 형식으로 변환할 수 없음 - 동작 중인 키 슬롯이 없습니다."
 
-#: lib/luks2/luks2_luks1_convert.c:818
+#: lib/luks2/luks2_luks1_convert.c:837
 #, c-format
 msgid "Cannot convert to LUKS1 format - keyslot %u is in invalid state."
 msgstr "LUKS1 형식으로 변환할 수 없음 - %u번 키 슬롯이 적절하지 않은 상태에 있습니다."
 
-#: lib/luks2/luks2_luks1_convert.c:823
+#: lib/luks2/luks2_luks1_convert.c:842
 #, c-format
 msgid "Cannot convert to LUKS1 format - keyslot %u is unbound."
 msgstr "LUKS1 형식으로 변환할 수 없음 - %u번 키 슬롯이 범위 밖에 있습니다."
 
-#: lib/luks2/luks2_luks1_convert.c:828
+#: lib/luks2/luks2_luks1_convert.c:847
 #, c-format
 msgid "Cannot convert to LUKS1 format - slot %u (over maximum slots) is still active."
 msgstr "LUKS1 형식으로 변환할 수 없음 - %u번 슬롯(최대 슬롯 범위 밖)이 여전히 동작중입니다."
 
-#: lib/luks2/luks2_luks1_convert.c:833
+#: lib/luks2/luks2_luks1_convert.c:852
 #, c-format
 msgid "Cannot convert to LUKS1 format - keyslot %u is not LUKS1 compatible."
 msgstr "LUKS1 형식으로 변환할 수 없음 - %u번 키 슬롯이 LUKS1과 호환성이 없습니다."
 
-#: lib/luks2/luks2_reencrypt.c:1199
+#: lib/luks2/luks2_reencrypt.c:1206
 #, c-format
 msgid "Hotzone size must be multiple of calculated zone alignment (%zu bytes)."
 msgstr "핫존 크기는 계산한 영역 값의 배수여야 합니다 (%zu 바이트)."
 
-#: lib/luks2/luks2_reencrypt.c:1204
+#: lib/luks2/luks2_reencrypt.c:1211
 #, c-format
 msgid "Device size must be multiple of calculated zone alignment (%zu bytes)."
 msgstr "장치 크기는 계산한 영역 값읠 배수여야 합니다 (%zu 바이트)."
 
-#: lib/luks2/luks2_reencrypt.c:1411 lib/luks2/luks2_reencrypt.c:1597
-#: lib/luks2/luks2_reencrypt.c:1680 lib/luks2/luks2_reencrypt.c:1722
-#: lib/luks2/luks2_reencrypt.c:4081
+#: lib/luks2/luks2_reencrypt.c:1434 lib/luks2/luks2_reencrypt.c:1620
+#: lib/luks2/luks2_reencrypt.c:1703 lib/luks2/luks2_reencrypt.c:1745
+#: lib/luks2/luks2_reencrypt.c:4110
 msgid "Failed to initialize old segment storage wrapper."
 msgstr "이전 세그먼트 저장소 래퍼 초기화 실패."
 
-#: lib/luks2/luks2_reencrypt.c:1425 lib/luks2/luks2_reencrypt.c:1575
+#: lib/luks2/luks2_reencrypt.c:1448 lib/luks2/luks2_reencrypt.c:1598
 msgid "Failed to initialize new segment storage wrapper."
 msgstr "새 세그먼트 저장소 래퍼 초기화 실패"
 
-#: lib/luks2/luks2_reencrypt.c:1551 lib/luks2/luks2_reencrypt.c:4093
+#: lib/luks2/luks2_reencrypt.c:1574 lib/luks2/luks2_reencrypt.c:4122
 msgid "Failed to initialize hotzone protection."
 msgstr "핫존 보호 초기화 실패."
 
-#: lib/luks2/luks2_reencrypt.c:1624
+#: lib/luks2/luks2_reencrypt.c:1647
 msgid "Failed to read checksums for current hotzone."
 msgstr "현재 핫존의 체크섬 읽기 실패."
 
-#: lib/luks2/luks2_reencrypt.c:1631 lib/luks2/luks2_reencrypt.c:4108
+#: lib/luks2/luks2_reencrypt.c:1654 lib/luks2/luks2_reencrypt.c:4137
 #, c-format
 msgid "Failed to read hotzone area starting at %<PRIu64>."
 msgstr "%<PRIu64>에서 시작하는 핫존 영역 읽기 실패."
 
-#: lib/luks2/luks2_reencrypt.c:1650
+#: lib/luks2/luks2_reencrypt.c:1673
 #, c-format
 msgid "Failed to decrypt sector %zu."
 msgstr "%zu 섹터 해독 실패."
 
-#: lib/luks2/luks2_reencrypt.c:1656
+#: lib/luks2/luks2_reencrypt.c:1679
 #, c-format
 msgid "Failed to recover sector %zu."
 msgstr "%zu 섹터 복원 실패."
 
-#: lib/luks2/luks2_reencrypt.c:2209
+#: lib/luks2/luks2_reencrypt.c:2232
 #, c-format
 msgid "Source and target device sizes don't match. Source %<PRIu64>, target: %<PRIu64>."
 msgstr "원본 및 대상 장치 크기가 일치하지 않습니다. 원본: %<PRIu64>, 대상: %<PRIu64>."
 
-#: lib/luks2/luks2_reencrypt.c:2311
+#: lib/luks2/luks2_reencrypt.c:2334
 #, c-format
 msgid "Failed to activate hotzone device %s."
 msgstr "%s 핫존 장치 동작 개시 실패."
 
-#: lib/luks2/luks2_reencrypt.c:2323
+#: lib/luks2/luks2_reencrypt.c:2346
 #, c-format
 msgid "Failed to allocate hotzone device %s."
 msgstr "%s 핫존 장치 할당 실패"
 
-#: lib/luks2/luks2_reencrypt.c:2340
+#: lib/luks2/luks2_reencrypt.c:2363
 #, c-format
 msgid "Failed to activate overlay device %s with actual origin table."
 msgstr "실제 원본 테이블에서 %s 오버레이 장치 동작 개시 실패."
 
-#: lib/luks2/luks2_reencrypt.c:2347
+#: lib/luks2/luks2_reencrypt.c:2370
 #, c-format
 msgid "Failed to load new mapping for device %s."
 msgstr "%s 장치의 새 매핑 불러오기 실패."
 
-#: lib/luks2/luks2_reencrypt.c:2419
+#: lib/luks2/luks2_reencrypt.c:2442
 msgid "Failed to refresh reencryption devices stack."
 msgstr "재암호화 장치 스택 새로 고침 실패."
 
-#: lib/luks2/luks2_reencrypt.c:2616
+#: lib/luks2/luks2_reencrypt.c:2639
 msgid "Failed to set new keyslots area size."
 msgstr "새 키 슬롯 영역 크기 설정 실패."
 
-#: lib/luks2/luks2_reencrypt.c:2752
+#: lib/luks2/luks2_reencrypt.c:2775
 #, c-format
 msgid "Data shift value is not aligned to encryption sector size (%<PRIu32> bytes)."
 msgstr "데이터 쉬프트 값이 암호화 섹터 크기와 일치하지 않습니다 (%<PRIu32> 바이트)."
 
-#: lib/luks2/luks2_reencrypt.c:2789 src/utils_reencrypt.c:162
+#: lib/luks2/luks2_reencrypt.c:2812 src/utils_reencrypt.c:162
 #, c-format
 msgid "Unsupported resilience mode %s"
 msgstr "지원하지 않는 %s 복원 모드"
 
-#: lib/luks2/luks2_reencrypt.c:2825
+#: lib/luks2/luks2_reencrypt.c:2848
 msgid "Moved segment size can not be greater than data shift value."
 msgstr "이동한 세그먼트의 크기는 데이터 쉬프트 값보다 클 수 없습니다."
 
-#: lib/luks2/luks2_reencrypt.c:2867
+#: lib/luks2/luks2_reencrypt.c:2890
 msgid "Invalid reencryption resilience parameters."
 msgstr "부적절한 재암호화 복원 매개변수."
 
-#: lib/luks2/luks2_reencrypt.c:2889
+#: lib/luks2/luks2_reencrypt.c:2912
 #, c-format
 msgid "Moved segment too large. Requested size %<PRIu64>, available space for: %<PRIu64>."
 msgstr "옮긴 세그먼트가 너무 큽니다. 요청한 크기는 %<PRIu64>이나, 가용 공간은 %<PRIu64> 입니다."
 
-#: lib/luks2/luks2_reencrypt.c:2978
+#: lib/luks2/luks2_reencrypt.c:3001
 msgid "Failed to clear table."
 msgstr "테이블 삭제 실패."
 
-#: lib/luks2/luks2_reencrypt.c:3064
+#: lib/luks2/luks2_reencrypt.c:3087
 #, c-format
 msgid "Data shift (%<PRIu64> sectors) is less than future data offset (%<PRIu64> sectors)."
 msgstr "데이터 쉬프트 (%<PRIu64> 섹터)는 이후 데이터 오프셋보다 작습니다 (%<PRIu64> 섹터)."
 
-#: lib/luks2/luks2_reencrypt.c:3079 lib/luks2/luks2_reencrypt.c:3086
+#: lib/luks2/luks2_reencrypt.c:3102 lib/luks2/luks2_reencrypt.c:3109
 msgid "Reduced data size is larger than real device size."
 msgstr "줄어든 데이터 크기가 실제 장치 크기보다 큽니다."
 
-#: lib/luks2/luks2_reencrypt.c:3096
+#: lib/luks2/luks2_reencrypt.c:3119
 #, c-format
 msgid "Data device is not aligned to encryption sector size (%<PRIu32> bytes)."
 msgstr "데이터 장치는 암호화 섹터 크기에 정렬한 상태가 아닙니다 (%<PRIu32> 바이트)"
 
-#: lib/luks2/luks2_reencrypt.c:3126 lib/luks2/luks2_reencrypt.c:3644
-#: lib/luks2/luks2_reencrypt.c:3665
+#: lib/luks2/luks2_reencrypt.c:3149 lib/luks2/luks2_reencrypt.c:3667
+#: lib/luks2/luks2_reencrypt.c:3688
 #, c-format
 msgid "Failed to open %s in exclusive mode (already mapped or mounted)."
 msgstr "%s 배타 모드로 열기 실패 (이미 매핑했거나 마운팅함)."
 
-#: lib/luks2/luks2_reencrypt.c:3333
+#: lib/luks2/luks2_reencrypt.c:3356
 msgid "Device not marked for LUKS2 reencryption."
 msgstr "LUKS2 재암호화 장치로 표시하지 않았습니다."
 
-#: lib/luks2/luks2_reencrypt.c:3350 lib/luks2/luks2_reencrypt.c:4404
+#: lib/luks2/luks2_reencrypt.c:3373 lib/luks2/luks2_reencrypt.c:4462
 msgid "Failed to load LUKS2 reencryption context."
 msgstr "LUKS2 재암호화 컨텍스트 불러오기 실패."
 
-#: lib/luks2/luks2_reencrypt.c:3445 lib/luks2/luks2_reencrypt.c:3785
+#: lib/luks2/luks2_reencrypt.c:3468 lib/luks2/luks2_reencrypt.c:3808
 msgid "Device is not in reencryption."
 msgstr "재암호화 장치가 아닙니다."
 
-#: lib/luks2/luks2_reencrypt.c:3452 lib/luks2/luks2_reencrypt.c:3792
+#: lib/luks2/luks2_reencrypt.c:3475 lib/luks2/luks2_reencrypt.c:3815
 msgid "Reencryption process is already running."
 msgstr "재암호화 과정을 이미 시행중에 있습니다."
 
-#: lib/luks2/luks2_reencrypt.c:3454 lib/luks2/luks2_reencrypt.c:3794
+#: lib/luks2/luks2_reencrypt.c:3477 lib/luks2/luks2_reencrypt.c:3817
 msgid "Failed to acquire reencryption lock."
 msgstr "재암호화 잠금 획득 실패."
 
-#: lib/luks2/luks2_reencrypt.c:3472
+#: lib/luks2/luks2_reencrypt.c:3495
 msgid "Cannot proceed with reencryption. Run reencryption recovery first."
 msgstr "재암호화로 진행할 수 없습니다. 재암호화 복원을 우선 실행하십시오."
 
-#: lib/luks2/luks2_reencrypt.c:3608
+#: lib/luks2/luks2_reencrypt.c:3631
 msgid "Active device size and requested reencryption size don't match."
 msgstr "동작 장치 크기와 요청 재암호화 크기가 일치하지 않습니다."
 
-#: lib/luks2/luks2_reencrypt.c:3622
+#: lib/luks2/luks2_reencrypt.c:3645
 msgid "Illegal device size requested in reencryption parameters."
 msgstr "재암호화 매개변수로 부정적 장치 크기를 요청했습니다."
 
-#: lib/luks2/luks2_reencrypt.c:3724
+#: lib/luks2/luks2_reencrypt.c:3747
 msgid "Reencryption in-progress. Cannot perform recovery."
 msgstr "재암호화를 진행 중입니다. 복원을 수행할 수 없습니다."
 
-#: lib/luks2/luks2_reencrypt.c:3745
+#: lib/luks2/luks2_reencrypt.c:3768
 msgid "LUKS2 reencryption recovery failed."
 msgstr "LUKS 재암호화 복원 실패."
 
-#: lib/luks2/luks2_reencrypt.c:3878 lib/luks2/luks2_reencrypt.c:4357
+#: lib/luks2/luks2_reencrypt.c:3899 src/utils_reencrypt.c:574
+msgid "Reencryption of device with integrity profile is not supported."
+msgstr "무결성 프로파일을 동반한 장치 재암호화는 지원하지 않습니다."
+
+#: lib/luks2/luks2_reencrypt.c:3906 lib/luks2/luks2_reencrypt.c:4415
 msgid "Failed to initialize reencryption device stack."
 msgstr "재암호화 장치 스택 초기화 실패."
 
-#: lib/luks2/luks2_reencrypt.c:3911
+#: lib/luks2/luks2_reencrypt.c:3939
 msgid "LUKS2 reencryption already initialized in metadata."
 msgstr "LUKS2 재암호화를 이미 메타데이터에서 초기화했습니다."
 
-#: lib/luks2/luks2_reencrypt.c:3919
+#: lib/luks2/luks2_reencrypt.c:3947
 msgid "Failed to initialize LUKS2 reencryption in metadata."
 msgstr "메타데이터의 LUKS2 재암호화 초기화 실패."
 
-#: lib/luks2/luks2_reencrypt.c:3972 lib/luks2/luks2_reencrypt.c:4004
-#: lib/luks2/luks2_reencrypt.c:4034
+#: lib/luks2/luks2_reencrypt.c:4000 lib/luks2/luks2_reencrypt.c:4032
+#: lib/luks2/luks2_reencrypt.c:4062
 msgid "Reencryption is not supported for DAX (persistent memory) devices."
 msgstr "DAX (영속 메모리) 장치에서 재 암호화를 지원하지 않습니다."
 
-#: lib/luks2/luks2_reencrypt.c:4063
+#: lib/luks2/luks2_reencrypt.c:4091
 msgid "Failed to set device segments for next reencryption hotzone."
 msgstr "다음 재암호화 핫존 설정을 위한 장치 세그먼트 설정 실패"
 
-#: lib/luks2/luks2_reencrypt.c:4116
+#: lib/luks2/luks2_reencrypt.c:4145
 msgid "Failed to write reencryption resilience metadata."
 msgstr "재암호화 복원 메타데이터 기록 실패."
 
-#: lib/luks2/luks2_reencrypt.c:4123
+#: lib/luks2/luks2_reencrypt.c:4152
 msgid "Decryption failed."
 msgstr "해독 실패."
 
-#: lib/luks2/luks2_reencrypt.c:4128
+#: lib/luks2/luks2_reencrypt.c:4157
 #, c-format
 msgid "Failed to write hotzone area starting at %<PRIu64>."
 msgstr "%<PRIu64>(에)서 시작하는 핫존 영역 기록 실패."
 
-#: lib/luks2/luks2_reencrypt.c:4133
+#: lib/luks2/luks2_reencrypt.c:4162
 msgid "Failed to sync data."
 msgstr "데이터 동기화 실패."
 
-#: lib/luks2/luks2_reencrypt.c:4141
+#: lib/luks2/luks2_reencrypt.c:4170
 msgid "Failed to update metadata after current reencryption hotzone completed."
 msgstr "현재 재암호화 핫존 처리가 끝난 후 메타데이터 업데이트 실패."
 
-#: lib/luks2/luks2_reencrypt.c:4230
+#: lib/luks2/luks2_reencrypt.c:4279
 msgid "Failed to write LUKS2 metadata."
 msgstr "LUKS2 메타데이터 기록 실패."
 
-#: lib/luks2/luks2_reencrypt.c:4253
+#: lib/luks2/luks2_reencrypt.c:4302
 msgid "Failed to wipe unused data device area."
 msgstr "사용하지 않는 데이터 장치 영역 소거 실패."
 
-#: lib/luks2/luks2_reencrypt.c:4259
+#: lib/luks2/luks2_reencrypt.c:4308
 #, c-format
 msgid "Failed to remove unused (unbound) keyslot %d."
 msgstr "사용하지 않는 (영역 미포함) 키 슬롯 %d번 제거 실패."
 
-#: lib/luks2/luks2_reencrypt.c:4269
+#: lib/luks2/luks2_reencrypt.c:4318
 msgid "Failed to remove reencryption keyslot."
 msgstr "재암호화 키 슬롯 제거 실패."
 
-#: lib/luks2/luks2_reencrypt.c:4279
+#: lib/luks2/luks2_reencrypt.c:4328
 #, c-format
 msgid "Fatal error while reencrypting chunk starting at %<PRIu64>, %<PRIu64> sectors long."
 msgstr "%<PRIu64>(에)서 시작, %<PRIu64> 섹터 길이 길이 구간을 재암호화 하는 동안 치명적인 오류가 있습니다."
 
-#: lib/luks2/luks2_reencrypt.c:4283
+#: lib/luks2/luks2_reencrypt.c:4332
 msgid "Online reencryption failed."
 msgstr "온라인 재암호화 실패."
 
-#: lib/luks2/luks2_reencrypt.c:4288
+#: lib/luks2/luks2_reencrypt.c:4337
 msgid "Do not resume the device unless replaced with error target manually."
 msgstr "대상 장치에 오류가 나타나서 직접 대체하는 상황이 아니라면 대상을 동작 상태로 되돌리지 마십시오."
 
-#: lib/luks2/luks2_reencrypt.c:4340
+#: lib/luks2/luks2_reencrypt.c:4390
 msgid "Cannot proceed with reencryption. Unexpected reencryption status."
 msgstr "재암호화를 진행할 수 없습니다. 예기치 않은 재암호화 성태를 만났습니다."
 
-#: lib/luks2/luks2_reencrypt.c:4346
+#: lib/luks2/luks2_reencrypt.c:4396 lib/luks2/luks2_reencrypt.c:4403
 msgid "Missing or invalid reencrypt context."
 msgstr "재암호화 컨텍스트가 빠졌거나 부적절한 상태입니다."
 
-#: lib/luks2/luks2_reencrypt.c:4380 lib/luks2/luks2_reencrypt.c:4417
+#: lib/luks2/luks2_reencrypt.c:4438 lib/luks2/luks2_reencrypt.c:4475
 msgid "Failed to update reencryption context."
 msgstr "재암호화 컨텍스트 업데이트 실패."
 
@@ -2110,22 +2153,22 @@ msgstr "재암호화 컨텍스트 업데이트 실패."
 msgid "Reencryption metadata is invalid."
 msgstr "메타데이터 재 암호화가 적절하지 않습니다."
 
-#: lib/luks2/hw_opal/hw_opal.c:335
+#: lib/luks2/hw_opal/hw_opal.c:337
 #, c-format
 msgid "OPAL range %d offset %<PRIu64> does not match expected values %<PRIu64>."
 msgstr "OPAL 범위 %d 오프셋 %<PRIu64> 값이 기대 값 %<PRIu64> 과 일치하지 않습니다."
 
-#: lib/luks2/hw_opal/hw_opal.c:342
+#: lib/luks2/hw_opal/hw_opal.c:344
 #, c-format
 msgid "OPAL range %d length %<PRIu64> does not match device length %<PRIu64>."
 msgstr "OPAL 범위 %d 길이 %<PRIu64> 값이 장치 크기 %<PRIu64> 와 일치하지 않습니다."
 
-#: lib/luks2/hw_opal/hw_opal.c:348
+#: lib/luks2/hw_opal/hw_opal.c:350
 #, c-format
 msgid "OPAL range %d locking is disabled."
 msgstr "OPAL 범위 %d 잠금 해제 상태입니다."
 
-#: lib/luks2/hw_opal/hw_opal.c:358 lib/luks2/hw_opal/hw_opal.c:365
+#: lib/luks2/hw_opal/hw_opal.c:360 lib/luks2/hw_opal/hw_opal.c:367
 #, c-format
 msgid "Unexpected OPAL range %d lock state."
 msgstr "예기치 못한 OPAL 범위 %d 잠금 상태."
@@ -2138,9 +2181,9 @@ msgstr "키 슬롯 암호화 매개변수는 LUKS2 장치에서만 설정할 수
 msgid "Keyslot encryption parameters are not compatible with LUKS2 keyslot encryption."
 msgstr "키 슬롯 암호화 매개변수는 LUKS2 키 슬롯 암호화 과정과 호환성이 없습니다."
 
-#: src/cryptsetup.c:150 src/cryptsetup.c:1180 src/cryptsetup.c:1545
-#: src/utils_reencrypt.c:1916 src/utils_reencrypt_luks1.c:502
-#: src/utils_reencrypt_luks1.c:565
+#: src/cryptsetup.c:150 src/cryptsetup.c:1185 src/cryptsetup.c:1599
+#: src/utils_reencrypt.c:1916 src/utils_reencrypt_luks1.c:515
+#: src/utils_reencrypt_luks1.c:578
 msgid "No known cipher specification pattern detected."
 msgstr "확인한 암호화 방식 명세 패턴 중 알려진 항목이 없습니다."
 
@@ -2166,8 +2209,8 @@ msgstr "경고: 키 파일을 지정한 상황에서 일반 모드에서는 --ha
 msgid "WARNING: The --keyfile-size option is being ignored, the read size is the same as the encryption key size.\n"
 msgstr "경고: 읽기 대상 크기가 암호화 키 크기와 동일한 상황에서는 --keyfile-size 옵션을 무시합니다.\n"
 
-#: src/cryptsetup.c:226 src/cryptsetup.c:1375 src/cryptsetup.c:1598
-#: src/integritysetup.c:189 src/utils_reencrypt.c:2167
+#: src/cryptsetup.c:226 src/cryptsetup.c:1424 src/cryptsetup.c:1652
+#: src/integritysetup.c:190 src/utils_reencrypt.c:2167
 #, c-format
 msgid "Blkid scan failed for %s."
 msgstr "%s의 blkid 검사 실패."
@@ -2177,10 +2220,10 @@ msgstr "%s의 blkid 검사 실패."
 msgid "Detected device signature(s) on %s. Proceeding further may damage existing data."
 msgstr "%s에서 장치 시그니처를 확인했습니다. 더 이상 진행하면 기존 데이터를 파괴할 수 있습니다."
 
-#: src/cryptsetup.c:238 src/cryptsetup.c:1261 src/cryptsetup.c:1309
-#: src/cryptsetup.c:1382 src/cryptsetup.c:1522 src/cryptsetup.c:1610
-#: src/cryptsetup.c:2495 src/cryptsetup.c:2925 src/integritysetup.c:179
-#: src/utils_reencrypt.c:111 src/utils_reencrypt.c:459
+#: src/cryptsetup.c:238 src/cryptsetup.c:1266 src/cryptsetup.c:1314
+#: src/cryptsetup.c:1368 src/cryptsetup.c:1431 src/cryptsetup.c:1576
+#: src/cryptsetup.c:1664 src/cryptsetup.c:2554 src/cryptsetup.c:2984
+#: src/integritysetup.c:180 src/utils_reencrypt.c:111 src/utils_reencrypt.c:459
 #: src/utils_reencrypt.c:927
 msgid "Operation aborted.\n"
 msgstr "동작을 멈추었습니다.\n"
@@ -2228,7 +2271,7 @@ msgstr ""
 "접근할 수 있게 하는 민감 정보가 들어있습니다.\n"
 "이 덤프는 항상 안전한 영역에 암호화하여 저장해야 합니다."
 
-#: src/cryptsetup.c:614 src/cryptsetup.c:700 src/cryptsetup.c:2520
+#: src/cryptsetup.c:614 src/cryptsetup.c:700 src/cryptsetup.c:2579
 msgid ""
 "The header dump with volume key is sensitive information\n"
 "that allows access to encrypted partition without a passphrase.\n"
@@ -2238,88 +2281,88 @@ msgstr ""
 "접근할 수 있게 하는 민감 정보가 들어있습니다.\n"
 "이 덤프는 안전한 영역에 암호화하여 저장해야 합니다."
 
-#: src/cryptsetup.c:755 src/cryptsetup.c:787
+#: src/cryptsetup.c:760 src/cryptsetup.c:792
 #, c-format
 msgid "Device %s is not a valid FVAULT2 device."
 msgstr "%s 장치는 적절한 FVAULT2 장치가 아닙니다."
 
-#: src/cryptsetup.c:795
+#: src/cryptsetup.c:800
 msgid "Cannot determine volume key size for FVAULT2, please use --key-size option."
 msgstr "FVAULT2 볼륨 키 크기를 확인할 수 없습니다. --key-size 옵션을 활용하십시오."
 
-#: src/cryptsetup.c:849 src/veritysetup.c:317 src/integritysetup.c:424
+#: src/cryptsetup.c:854 src/veritysetup.c:319 src/integritysetup.c:425
 #, c-format
 msgid "Device %s is still active and scheduled for deferred removal.\n"
 msgstr "%s 장치는 여전히 동작중이며 지연된 제거 동작에 따라 제거 예정입니다.\n"
 
-#: src/cryptsetup.c:882 src/cryptsetup.c:1808 src/cryptsetup.c:2082
-#: src/cryptsetup.c:2229 src/cryptsetup.c:2648 src/cryptsetup.c:2730
-#: src/cryptsetup.c:3263
+#: src/cryptsetup.c:887 src/cryptsetup.c:1862 src/cryptsetup.c:2141
+#: src/cryptsetup.c:2288 src/cryptsetup.c:2707 src/cryptsetup.c:2789
+#: src/cryptsetup.c:3326
 #, c-format
 msgid "Failed to set external tokens path %s."
 msgstr "%s 외부 토큰 경로 설정 실패."
 
-#: src/cryptsetup.c:891
+#: src/cryptsetup.c:896
 msgid "Resize of active device requires volume key in keyring but --disable-keyring option is set."
 msgstr "동작 중인 장치 크기 조정은 키 모음의 볼륨 키가 필요합니다만 --disable-keyring 옵션을 지정했습니다."
 
-#: src/cryptsetup.c:1058
+#: src/cryptsetup.c:1063
 msgid "Benchmark interrupted."
 msgstr "비교 시험을 중단했습니다."
 
-#: src/cryptsetup.c:1079
+#: src/cryptsetup.c:1084
 #, c-format
 msgid "PBKDF2-%-9s     N/A\n"
 msgstr "PBKDF2-%-9s     N/A\n"
 
-#: src/cryptsetup.c:1081
+#: src/cryptsetup.c:1086
 #, c-format
 msgid "PBKDF2-%-9s %7u iterations per second for %zu-bit key\n"
 msgstr "PBKDF2-%-9s %7u 초당 반복 + %zu-비트 키\n"
 
-#: src/cryptsetup.c:1095
+#: src/cryptsetup.c:1100
 #, c-format
 msgid "%-10s N/A\n"
 msgstr "%-10s N/A\n"
 
-#: src/cryptsetup.c:1097
+#: src/cryptsetup.c:1102
 #, c-format
 msgid "%-10s %4u iterations, %5u memory, %1u parallel threads (CPUs) for %zu-bit key (requested %u ms time)\n"
 msgstr "%-10s %4u 반복, %5u 메모리, %1u 병렬처리 스레드(CPUs) + %zu-비트 키 (%u ms 시간에 요청)\n"
 
-#: src/cryptsetup.c:1121
+#: src/cryptsetup.c:1126
 msgid "Result of benchmark is not reliable."
 msgstr "비교 시험 결과는 신뢰할 만하지 않습니다."
 
-#: src/cryptsetup.c:1172
+#: src/cryptsetup.c:1177
 msgid "# Tests are approximate using memory only (no storage IO).\n"
 msgstr "# 시험은 대략적으로 메모리만 사용하여 추산했습니다 (저장장치 입출력 아님).\n"
 
 #. TRANSLATORS: The string is header of a table and must be exactly (right side) aligned.
-#: src/cryptsetup.c:1197
+#: src/cryptsetup.c:1202
 #, c-format
 msgid "#%*s Algorithm |       Key |      Encryption |      Decryption\n"
 msgstr "#%*s 알고리즘  |       키  |      암호화     |      해  독    \n"
 
-#: src/cryptsetup.c:1205
+#: src/cryptsetup.c:1210
 #, c-format
 msgid "Cipher %s (with %i bits key) is not available."
 msgstr "%s 암호화 방식(%i 비트 키)을 사용할 수 없습니다."
 
 #. TRANSLATORS: The string is header of a table and must be exactly (right side) aligned.
-#: src/cryptsetup.c:1226
+#: src/cryptsetup.c:1231
 msgid "#     Algorithm |       Key |      Encryption |      Decryption\n"
 msgstr "#     알고리즘  |       키  |      암호화     |      해  독    \n"
 
-#: src/cryptsetup.c:1239
+#: src/cryptsetup.c:1244
 msgid "N/A"
 msgstr "해당 없음"
 
-#: src/cryptsetup.c:1242
+#: src/cryptsetup.c:1247
 msgid "# Cipher speed test is not available.\n"
 msgstr "# 암호화 방식 처리 속도를 시험할 수 없습니다.\n"
 
-#: src/cryptsetup.c:1258
+#: src/cryptsetup.c:1263
 msgid ""
 "Unprotected LUKS2 reencryption metadata detected. Please verify the reencryption operation is desirable (see luksDump output)\n"
 "and continue (upgrade metadata) only if you acknowledge the operation as genuine."
@@ -2327,27 +2370,41 @@ msgstr ""
 "보호하지 않은 LUKS2 재암호화 메타데이터를 확인했습니다. 재암호화 동작이 적절한 지 검증하시고 (luksDump 출력 확인)\n"
 "동작에 문제가 없다고 확신이 들 경우에만 계속(메타데이터 업그레이드)하십시오."
 
-#: src/cryptsetup.c:1264
+#: src/cryptsetup.c:1269
 msgid "Enter passphrase to protect and upgrade reencryption metadata: "
 msgstr "재암호화 메타데이터 보호 및 업그레이드 암호 입력: "
 
-#: src/cryptsetup.c:1308
+#: src/cryptsetup.c:1313
 msgid "Really proceed with LUKS2 reencryption recovery?"
 msgstr "정말로 LUKS2 재암호화 복원을 진행하시겠습니까?"
 
-#: src/cryptsetup.c:1317
+#: src/cryptsetup.c:1322
 msgid "Enter passphrase to verify reencryption metadata digest: "
 msgstr "재암호화 메타데이터 다이제스트 검증용 암호 입력: "
 
-#: src/cryptsetup.c:1319
+#: src/cryptsetup.c:1324
 msgid "Enter passphrase for reencryption recovery: "
 msgstr "재암호화 복원 암호 입력: "
 
-#: src/cryptsetup.c:1381
+#: src/cryptsetup.c:1365
+msgid ""
+"Legacy LUKS2 OPAL metadata without authentication detected.\n"
+"This command will upgrade the metadata to authenticated metadata.\n"
+"Continue ONLY if you are sure that this device uses OPAL HW encryption."
+msgstr ""
+"인증을 거치지 않은 오래된 LUKS2 OPAL 메타데이터를 확인했습니다.\n"
+"이 명령은 단순 메타데이터를 인증 메타데이터로 업그레이드합니다.\n"
+"이 장치에서 OPAL 하드웨어 암호화를 사용할 경우에만 계속합니다."
+
+#: src/cryptsetup.c:1371
+msgid "Enter passphrase to upgrade OPAL metadata: "
+msgstr "OPAL 메타데이터를 업그레이드할 암호를 입력하십시오: "
+
+#: src/cryptsetup.c:1430
 msgid "Really try to repair LUKS device header?"
 msgstr "정말로 LUKS 장치 헤더 복원을 시도하시겠습니까?"
 
-#: src/cryptsetup.c:1409 src/integritysetup.c:76 src/integritysetup.c:246
+#: src/cryptsetup.c:1463 src/integritysetup.c:77 src/integritysetup.c:247
 msgid ""
 "\n"
 "Wipe interrupted."
@@ -2355,7 +2412,7 @@ msgstr ""
 "\n"
 "소거 중단함."
 
-#: src/cryptsetup.c:1414 src/integritysetup.c:81 src/integritysetup.c:291
+#: src/cryptsetup.c:1468 src/integritysetup.c:82 src/integritysetup.c:292
 msgid ""
 "Wiping device to initialize integrity checksum.\n"
 "You can interrupt this by pressing CTRL+c (rest of not wiped device will contain invalid checksum).\n"
@@ -2363,167 +2420,167 @@ msgstr ""
 "무결성 체크섬을 초기화하기 위해 장치를 소거합니다.\n"
 "CTRL+c 키를 눌러 이 동작을 중단할 수 있습니다 (소거하지 않은 장치의 나머지 영역에 부적절한 체크섬이 있을 수도 있음).\n"
 
-#: src/cryptsetup.c:1436 src/integritysetup.c:103
+#: src/cryptsetup.c:1490 src/integritysetup.c:104
 #, c-format
 msgid "Cannot deactivate temporary device %s."
 msgstr "%s 임시 장치의 동작을 해제할 수 없습니다."
 
-#: src/cryptsetup.c:1484
+#: src/cryptsetup.c:1538
 msgid "OPAL hw-only encryption does not support --cipher and --key-size, options ignored."
 msgstr "OPAL 하드웨어 전용 암호화는 --cipher와 --key-size 를 지원하지 않아, 옵션을 무시했습니다."
 
-#: src/cryptsetup.c:1497
+#: src/cryptsetup.c:1551
 msgid "Integrity option can be used only for LUKS2 format."
 msgstr "LUKS2 형식에 대해서\"만\" 무결성 옵션을 사용할 수 있습니다."
 
-#: src/cryptsetup.c:1502 src/cryptsetup.c:1582
+#: src/cryptsetup.c:1556 src/cryptsetup.c:1636
 msgid "Unsupported LUKS2 metadata size options."
 msgstr "지원하지 않는 LUKS2 메타데이터 크기 옵션."
 
-#: src/cryptsetup.c:1507
+#: src/cryptsetup.c:1561
 msgid "OPAL is supported only for LUKS2 format."
 msgstr "OPAL은 LUKS2 형식에서만 지원합니다."
 
-#: src/cryptsetup.c:1512
+#: src/cryptsetup.c:1566
 msgid "Inline hw tags are supported only for LUKS2 format."
 msgstr "인라인 하드웨어 태그는 LUKS2 형식에서만 지원합니다."
 
-#: src/cryptsetup.c:1521
+#: src/cryptsetup.c:1575
 msgid "Header file does not exist, do you want to create it?"
 msgstr "헤더 파일이 없습니다. 만드시겠습니까?"
 
-#: src/cryptsetup.c:1529
+#: src/cryptsetup.c:1583
 #, c-format
 msgid "Cannot create header file %s."
 msgstr "%s 헤더 파일을 만들 수 없습니다."
 
-#: src/cryptsetup.c:1555 src/integritysetup.c:127 src/integritysetup.c:142
-#: src/integritysetup.c:151 src/integritysetup.c:330 src/integritysetup.c:338
-#: src/integritysetup.c:348
+#: src/cryptsetup.c:1609 src/integritysetup.c:128 src/integritysetup.c:143
+#: src/integritysetup.c:152 src/integritysetup.c:331 src/integritysetup.c:339
+#: src/integritysetup.c:349
 msgid "No known integrity specification pattern detected."
 msgstr "알려진 무결성 명세 패턴이 없습니다."
 
-#: src/cryptsetup.c:1557
+#: src/cryptsetup.c:1611
 msgid "Cannot use specified integrity key size."
 msgstr "지정 무결성 키 크기를 사용할 수 없습니다."
 
-#: src/cryptsetup.c:1575
+#: src/cryptsetup.c:1629
 #, c-format
 msgid "Cannot use %s as on-disk header."
 msgstr "%s을(를) 디스크 저장 헤더로 활용할 수 없습니다."
 
-#: src/cryptsetup.c:1604 src/integritysetup.c:173
+#: src/cryptsetup.c:1658 src/integritysetup.c:174
 #, c-format
 msgid "This will overwrite data on %s irrevocably."
 msgstr "이 동작은 %s의 데이터를 돌이킬 수 없도록 덮어쓰기합니다."
 
-#: src/cryptsetup.c:1641
+#: src/cryptsetup.c:1695
 msgid "OPAL Admin password cannot be empty."
 msgstr "OPAL 관리자 암호는 비워둘 수 없습니다."
 
-#: src/cryptsetup.c:1655 src/cryptsetup.c:2099 src/cryptsetup.c:2242
-#: src/cryptsetup.c:2377 src/cryptsetup.c:2443 src/utils_reencrypt_luks1.c:428
+#: src/cryptsetup.c:1709 src/cryptsetup.c:2158 src/cryptsetup.c:2301
+#: src/cryptsetup.c:2436 src/cryptsetup.c:2502 src/utils_reencrypt_luks1.c:441
 msgid "Failed to set pbkdf parameters."
 msgstr "pbkdf 매개변수 설정 실패."
 
-#: src/cryptsetup.c:1786
+#: src/cryptsetup.c:1840
 msgid "Reduced data offset is allowed only for detached LUKS header."
 msgstr "데이터 오프셋 값의 감소 조절은 LUKS 헤더를 장치에서 분리했을 때만 가능합니다."
 
-#: src/cryptsetup.c:1793
+#: src/cryptsetup.c:1847
 #, c-format
 msgid "LUKS file container %s is too small for activation, there is no remaining space for data."
 msgstr "%s LUKS 파일 컨테이너의 동작을 개시하기에는 너무 작습니다. 데이터 저장에 필요한 여분 공간이 없습니다."
 
-#: src/cryptsetup.c:1835 src/cryptsetup.c:2248 src/utils_reencrypt.c:278
+#: src/cryptsetup.c:1889 src/cryptsetup.c:2307 src/utils_reencrypt.c:278
 #: src/utils_reencrypt.c:371 src/utils_reencrypt.c:1936
 msgid "Cannot determine volume key size for LUKS without keyslots, please use --key-size option."
 msgstr "키 슬롯을 누락한 상태에서 LUKS의 볼륨 키 크기를 알 수 없습니다. --key-size 옵션을 사용하십시오."
 
-#: src/cryptsetup.c:1854 src/utils_reencrypt.c:304
+#: src/cryptsetup.c:1908 src/utils_reencrypt.c:304
 msgid "Device requires two volume keys."
 msgstr "장치에 볼륨 키 두개가 필요합니다."
 
-#: src/cryptsetup.c:1889
+#: src/cryptsetup.c:1943
 msgid "Some specified activation parameters were ignored with OPAL hw-only encryption."
 msgstr "OPAL 하드웨어 전용 암호화시 몇가지 동작 개시 매개 변수는 무시합니다."
 
-#: src/cryptsetup.c:1894
+#: src/cryptsetup.c:1948
 msgid "Device activated but cannot make flags persistent."
 msgstr "장치 동작을 개시했으나, 플래그를 영속적으로 적용할 수는 없습니다."
 
-#: src/cryptsetup.c:1974 src/cryptsetup.c:2042
+#: src/cryptsetup.c:2029 src/cryptsetup.c:2099
 #, c-format
 msgid "Keyslot %d is selected for deletion."
 msgstr "%d번 키 슬롯을 삭제 대상으로 선택했습니다."
 
-#: src/cryptsetup.c:1986 src/cryptsetup.c:2046
+#: src/cryptsetup.c:2041 src/cryptsetup.c:2103
 msgid "This is the last keyslot. Device will become unusable after purging this key."
 msgstr "이 키 슬롯이 마지막입니다. 이 키를 제거하면 장치를 사용할 수 없습니다."
 
-#: src/cryptsetup.c:1987
+#: src/cryptsetup.c:2042
 msgid "Enter any remaining passphrase: "
 msgstr "임의의 나머지 암호 입력: "
 
-#: src/cryptsetup.c:1988 src/cryptsetup.c:2048
+#: src/cryptsetup.c:2043 src/cryptsetup.c:2105
 msgid "Operation aborted, the keyslot was NOT wiped.\n"
 msgstr "동작을 멈추었습니다. 키 슬롯을 소거하지 않았습니다.\n"
 
-#: src/cryptsetup.c:2024
+#: src/cryptsetup.c:2081
 msgid "Enter passphrase to be deleted: "
 msgstr "삭제할 암호 입력: "
 
-#: src/cryptsetup.c:2074 src/cryptsetup.c:2426 src/cryptsetup.c:3087
-#: src/cryptsetup.c:3254
+#: src/cryptsetup.c:2133 src/cryptsetup.c:2485 src/cryptsetup.c:3150
+#: src/cryptsetup.c:3317
 #, c-format
 msgid "Device %s is not a valid LUKS2 device."
 msgstr "%s 장치는 적절한 LUKS2 장치가 아닙니다."
 
-#: src/cryptsetup.c:2113 src/cryptsetup.c:2312
+#: src/cryptsetup.c:2172 src/cryptsetup.c:2371
 msgid "Enter new passphrase for key slot: "
 msgstr "키 슬롯의 새 암호 입력: "
 
-#: src/cryptsetup.c:2147 src/utils_luks.c:342
+#: src/cryptsetup.c:2206 src/utils_luks.c:342
 #, c-format
 msgid "Enter token PIN: "
 msgstr "토큰 PIN 입력: "
 
-#: src/cryptsetup.c:2149 src/utils_luks.c:344
+#: src/cryptsetup.c:2208 src/utils_luks.c:344
 #, c-format
 msgid "Enter token %d PIN: "
 msgstr "%d번 토큰 PIN 입력: "
 
-#: src/cryptsetup.c:2208
+#: src/cryptsetup.c:2267
 msgid "WARNING: The --key-slot parameter is used for new keyslot number.\n"
 msgstr "경고: --key-slot 매개변수를 새 키 슬롯 번호에 사용했습니다.\n"
 
-#: src/cryptsetup.c:2285 src/utils_reencrypt_luks1.c:1094
+#: src/cryptsetup.c:2344 src/utils_reencrypt_luks1.c:1107
 #, c-format
 msgid "Enter any existing passphrase: "
 msgstr "기존 임의의 암호 입력: "
 
-#: src/cryptsetup.c:2381
+#: src/cryptsetup.c:2440
 msgid "Enter passphrase to be changed: "
 msgstr "바꿀 암호 입력: "
 
-#: src/cryptsetup.c:2397 src/utils_reencrypt_luks1.c:1080
+#: src/cryptsetup.c:2456 src/utils_reencrypt_luks1.c:1093
 msgid "Enter new passphrase: "
 msgstr "새 암호 입력: "
 
-#: src/cryptsetup.c:2447
+#: src/cryptsetup.c:2506
 msgid "Enter passphrase for keyslot to be converted: "
 msgstr "키 슬롯을 변환할 암호 입력: "
 
-#: src/cryptsetup.c:2471
+#: src/cryptsetup.c:2530
 msgid "Only one device argument for isLuks operation is supported."
 msgstr "isLuks 동작에 대해 하나의 장치 인자만 지원합니다."
 
-#: src/cryptsetup.c:2576
+#: src/cryptsetup.c:2635
 #, c-format
 msgid "Keyslot %d does not contain unbound key."
 msgstr "%d번 키 슬롯에는 범위 밖 키가 없습니다."
 
-#: src/cryptsetup.c:2581
+#: src/cryptsetup.c:2640
 msgid ""
 "The header dump with unbound key is sensitive information.\n"
 "This dump should be stored encrypted in a safe place."
@@ -2531,52 +2588,60 @@ msgstr ""
 "범위 밖 키를 내포하는 헤더 덤프에 민감 정보가 들어있습니다.\n"
 "이 덤프는 안전한 위치에 암호화 하여 저장해야 합니다."
 
-#: src/cryptsetup.c:2676 src/cryptsetup.c:2713
+#: src/cryptsetup.c:2735 src/cryptsetup.c:2772
 #, c-format
 msgid "%s is not active %s device name."
 msgstr "%s은(는) 동작 중인 %s 장치 이름이 아닙니다."
 
-#: src/cryptsetup.c:2708
+#: src/cryptsetup.c:2767
 #, c-format
 msgid "%s is not active LUKS device name or header is missing."
 msgstr "%s은(는) 동작 중인 LUKS 장치 이름이 아니거나 헤더가 빠졌습니다."
 
-#: src/cryptsetup.c:2785 src/cryptsetup.c:2804
+#: src/cryptsetup.c:2844 src/cryptsetup.c:2863
 msgid "Option --header-backup-file is required."
 msgstr "--header-backup-file 옵션이 필요합니다."
 
-#: src/cryptsetup.c:2835
+#: src/cryptsetup.c:2894
 #, c-format
 msgid "%s is not cryptsetup managed device."
 msgstr "%s은(는) cryptsetup으로 관리하는 장치가 아닙니다."
 
-#: src/cryptsetup.c:2846
+#: src/cryptsetup.c:2905
 #, c-format
 msgid "Refresh is not supported for device type %s"
 msgstr "%s 장치 형식에는 새로 고침 (최신화) 동작을 지원하지 않습니다."
 
-#: src/cryptsetup.c:2896
+#: src/cryptsetup.c:2955
 #, c-format
 msgid "Unrecognized metadata device type %s."
 msgstr "인식할 수 없는 %s 메타데이터 장치 형식."
 
-#: src/cryptsetup.c:2898
+#: src/cryptsetup.c:2957
 msgid "Command requires device and mapped name as arguments."
 msgstr "명쳥에 장치와 매핑 이름을 인자로 지정해야 합니다."
 
-#: src/cryptsetup.c:2916
+#: src/cryptsetup.c:2975
 msgid "Enter OPAL PSID: "
 msgstr "OPAL PSID 입력: "
 
-#: src/cryptsetup.c:2916
+#: src/cryptsetup.c:2975
 msgid "Enter OPAL Admin password: "
 msgstr "OPAL 관리자 암호 입력: "
 
-#: src/cryptsetup.c:2924
+#: src/cryptsetup.c:2983
 msgid "WARNING: WHOLE disk will be factory reset and all data will be lost! Continue?"
 msgstr "경고: 전체 디스크를 공장 초기화하며, 모든 데이터를 잃게 됩니다! 계속 하시겠습니까?"
 
-#: src/cryptsetup.c:2967
+#: src/cryptsetup.c:2992
+msgid "Invalid OPAL Admin password provided."
+msgstr "부적절한 OPAL 관리자 암호를 입력했습니다."
+
+#: src/cryptsetup.c:2994
+msgid "OPAL erase failed."
+msgstr "OPAL 소거 실패."
+
+#: src/cryptsetup.c:3030
 #, c-format
 msgid ""
 "This operation will erase all keyslots on device %s.\n"
@@ -2585,363 +2650,363 @@ msgstr ""
 "이 동작은 %s 장치의 모든 키 슬롯을 지웁니다.\n"
 "이 동작이 끝나면 장치를 사용할 수 없습니다."
 
-#: src/cryptsetup.c:2974
+#: src/cryptsetup.c:3037
 msgid "Operation aborted, keyslots were NOT wiped.\n"
 msgstr "동작을 멈추었습니다. 키 슬롯을 소거하지 않았습니다.\n"
 
-#: src/cryptsetup.c:3013
+#: src/cryptsetup.c:3076
 msgid "Invalid LUKS type, only luks1 and luks2 are supported."
 msgstr "부적절한 LUKS 형식, luks1 및 luks2 형식만 지원합니다."
 
-#: src/cryptsetup.c:3029
+#: src/cryptsetup.c:3092
 #, c-format
 msgid "Device is already %s type."
 msgstr "장치가 이미 %s 형식입니다."
 
-#: src/cryptsetup.c:3036
+#: src/cryptsetup.c:3099
 #, c-format
 msgid "This operation will convert %s to %s format.\n"
 msgstr "이 동작은 %s을 %s 형식으로 변환합니다.\n"
 
-#: src/cryptsetup.c:3039
+#: src/cryptsetup.c:3102
 msgid "Operation aborted, device was NOT converted.\n"
 msgstr "동작을 멈추었습니다. 장치를 변환하지 \"않았습니다\".\n"
 
-#: src/cryptsetup.c:3079
+#: src/cryptsetup.c:3142
 msgid "Option --priority, --label or --subsystem is missing."
 msgstr "--priority, --label, --subsystem 옵션 중 하나가 빠졌습니다."
 
-#: src/cryptsetup.c:3113 src/cryptsetup.c:3153 src/cryptsetup.c:3173
+#: src/cryptsetup.c:3176 src/cryptsetup.c:3216 src/cryptsetup.c:3236
 #, c-format
 msgid "Token %d is invalid."
 msgstr "%d번 토큰이 부적절합니다."
 
-#: src/cryptsetup.c:3116 src/cryptsetup.c:3176
+#: src/cryptsetup.c:3179 src/cryptsetup.c:3239
 #, c-format
 msgid "Token %d in use."
 msgstr "%d번 토큰은 사용중입니다."
 
-#: src/cryptsetup.c:3128
+#: src/cryptsetup.c:3191
 #, c-format
 msgid "Failed to add luks2-keyring token %d."
 msgstr "luks2-keyring 토큰 %d번 추가 실패."
 
-#: src/cryptsetup.c:3139 src/cryptsetup.c:3202
+#: src/cryptsetup.c:3202 src/cryptsetup.c:3265
 #, c-format
 msgid "Failed to assign token %d to keyslot %d."
 msgstr "키 슬롯 %2$d번으로의 토큰 %1$d번 할당 실패."
 
-#: src/cryptsetup.c:3156
+#: src/cryptsetup.c:3219
 #, c-format
 msgid "Token %d is not in use."
 msgstr "%d번 토큰은 미사용중입니다."
 
-#: src/cryptsetup.c:3193
+#: src/cryptsetup.c:3256
 msgid "Failed to import token from file."
 msgstr "파일에서 토큰 가져오기 실패."
 
-#: src/cryptsetup.c:3218
+#: src/cryptsetup.c:3281
 #, c-format
 msgid "Failed to get token %d for export."
 msgstr "내보낼 %d번 토큰 가져오기 실패."
 
-#: src/cryptsetup.c:3231
+#: src/cryptsetup.c:3294
 #, c-format
 msgid "Token %d is not assigned to keyslot %d."
 msgstr "%d번 토큰은 %d번 키 슬롯에 할당하지 않았습니다."
 
-#: src/cryptsetup.c:3233 src/cryptsetup.c:3240
+#: src/cryptsetup.c:3296 src/cryptsetup.c:3303
 #, c-format
 msgid "Failed to unassign token %d from keyslot %d."
 msgstr "%d번 키 슬롯에서 %d번 토큰 할당 해제 실패."
 
-#: src/cryptsetup.c:3299
+#: src/cryptsetup.c:3362
 msgid "Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only for TCRYPT device."
 msgstr "--tcrypt-hidden, --tcrypt-system, --tcrypt-backup 옵션은 TCRYPT 장치 형식에서만 지원합니다."
 
-#: src/cryptsetup.c:3302
+#: src/cryptsetup.c:3365
 msgid "Option --veracrypt or --disable-veracrypt is supported only for TCRYPT device type."
 msgstr "--veracrypt, --disable-veracrypt 옵션은 TCRYPT 장치 형식에서만 지원합니다."
 
-#: src/cryptsetup.c:3305
+#: src/cryptsetup.c:3368
 msgid "Option --veracrypt-pim is supported only for VeraCrypt compatible devices."
 msgstr "--veracrypt-pim 옵션은 VeraCrypt 호환 장치에서만 지원합니다."
 
-#: src/cryptsetup.c:3309
+#: src/cryptsetup.c:3372
 msgid "Option --veracrypt-query-pim is supported only for VeraCrypt compatible devices."
 msgstr "--veracrypt-query-pim 옵션은 VeraCrypt 호환 장치에서만 지원합니다."
 
-#: src/cryptsetup.c:3311
+#: src/cryptsetup.c:3374
 msgid "The options --veracrypt-pim and --veracrypt-query-pim are mutually exclusive."
 msgstr "--veracrypt-pim 옵션과 --veracrypt-query-pim 옵션은 혼용할 수 없습니다."
 
-#: src/cryptsetup.c:3320
+#: src/cryptsetup.c:3383
 msgid "Option --persistent is not allowed with --test-passphrase."
 msgstr "--persistent 옵션은 --test-passphrase 옵션의 혼용을 허용하지 않습니다."
 
-#: src/cryptsetup.c:3323
+#: src/cryptsetup.c:3386
 msgid "Options --refresh and --test-passphrase are mutually exclusive."
 msgstr "--refresh 옵션과 --test-passphrase 옵션은 혼용할 수 없습니다"
 
-#: src/cryptsetup.c:3326
+#: src/cryptsetup.c:3389
 msgid "Option --shared is allowed only for open of plain device."
 msgstr "--shared 옵션 사용은 일반 장비를 열 때만 허용합니다."
 
-#: src/cryptsetup.c:3329
+#: src/cryptsetup.c:3392
 msgid "Option --skip is supported only for open of plain and loopaes devices."
 msgstr "--skip 옵션 사용은 일반 장비와 루프 장비를 열 때만 지원합니다."
 
-#: src/cryptsetup.c:3332
+#: src/cryptsetup.c:3395
 msgid "Option --offset with open action is only supported for plain and loopaes devices."
 msgstr "열기 동작시 --offset 옵션의 사용은 일반 장비와 루프 장비에서만 지원합니다."
 
-#: src/cryptsetup.c:3335
+#: src/cryptsetup.c:3398
 msgid "Option --tcrypt-hidden cannot be combined with --allow-discards."
 msgstr "--tcrypt-hidden 옵션과 --allow-discards 옵션은 혼용할 수 없습니다."
 
-#: src/cryptsetup.c:3339
+#: src/cryptsetup.c:3402
 msgid "Sector size option with open action is supported only for plain devices."
 msgstr "섹터 크기 옵션과 열기 동작은 일반 장비 에서만 지원합니다."
 
-#: src/cryptsetup.c:3343
+#: src/cryptsetup.c:3406
 msgid "Large IV sectors option is supported only for opening plain type device with sector size larger than 512 bytes."
 msgstr "Large IV 섹터 옵션은 512 바이트 이상의 섹터 크기를 가진 일반 장비를 열 때만 지원합니다."
 
-#: src/cryptsetup.c:3348
+#: src/cryptsetup.c:3411
 msgid "Option --test-passphrase is allowed only for open of LUKS, TCRYPT, BITLK and FVAULT2 devices."
 msgstr "--test-passphrase 옵션 사용은 LUKS, TCRYPT, BITLK, FVAULT2 장비를 열 때만 허용합니다."
 
-#: src/cryptsetup.c:3351 src/cryptsetup.c:3381
+#: src/cryptsetup.c:3414 src/cryptsetup.c:3444
 msgid "Options --device-size and --size cannot be combined."
 msgstr "--device-size 옵션과 --size 옵션은 혼용할 수 없습니다."
 
-#: src/cryptsetup.c:3354
+#: src/cryptsetup.c:3417
 msgid "Option --unbound is allowed only for open of luks device."
 msgstr "--unbound 옵션의 사용은 luks 장치를 열 때만 허용합니다."
 
-#: src/cryptsetup.c:3357
+#: src/cryptsetup.c:3420
 msgid "Option --unbound cannot be used without --test-passphrase."
 msgstr "--unbound 옵션은 --test-passphrase 옵션을 제외하고는 사용할 수 없습니다."
 
-#: src/cryptsetup.c:3361
+#: src/cryptsetup.c:3424
 msgid "Option --volume-key-keyring cannot be combined with --hash or --volume-key-file."
 msgstr "--volume-key-keyring 옵션은 --hash 옵션 또는 --volume-key-file 옵션과 혼용할 수 없습니다."
 
-#: src/cryptsetup.c:3364
+#: src/cryptsetup.c:3427
 msgid "Both --volume-key-file options must be paired with respective --key-size options."
 msgstr "--volume-key-file 옵션 개별 지정에 따라 --key-size 옵션을 하나씩 짝으로 지정해야 합니다."
 
-#: src/cryptsetup.c:3373 src/veritysetup.c:673 src/integritysetup.c:800
+#: src/cryptsetup.c:3436 src/veritysetup.c:675 src/integritysetup.c:801
 msgid "Options --cancel-deferred and --deferred cannot be used at the same time."
 msgstr "--cancel-deferred 옵션과 --deferred 옵션은 혼용할 수 없습니다."
 
-#: src/cryptsetup.c:3389
+#: src/cryptsetup.c:3452
 msgid "Option --active-name can be set only for LUKS2 device."
 msgstr "--active-name 옵션은 LUKS2 장치에 대해서만 설정할 수 있습니다."
 
-#: src/cryptsetup.c:3392
+#: src/cryptsetup.c:3455
 msgid "Options --active-name and --force-offline-reencrypt cannot be combined."
 msgstr "--active-name 옵션과 --force-offline-reencrypt 옵션은 혼용할 수 없습니다."
 
-#: src/cryptsetup.c:3395
+#: src/cryptsetup.c:3458
 msgid "Options --new-volume-key-file and --keep-key cannot be combined."
 msgstr "--new-volume-key-file 옵션과 --keep-key 옵션은 혼용할 수 없습니다."
 
-#: src/cryptsetup.c:3398
+#: src/cryptsetup.c:3461
 msgid "Options --new-volume-key-keyring and --keep-key cannot be combined."
 msgstr "--new-volume-key-keyring 옵션과 --keep-key 옵션은 혼용할 수 없습니다."
 
-#: src/cryptsetup.c:3406 src/cryptsetup.c:3436
+#: src/cryptsetup.c:3469 src/cryptsetup.c:3499
 msgid "Keyslot specification is required."
 msgstr "키 슬롯 명세가 필요합니다."
 
-#: src/cryptsetup.c:3414
+#: src/cryptsetup.c:3477
 msgid "Options --align-payload and --offset cannot be combined."
 msgstr "--align-payload 옵션과 --offset 옵션은 혼용할 수 없습니다."
 
-#: src/cryptsetup.c:3417
+#: src/cryptsetup.c:3480
 msgid "Option --integrity-no-wipe can be used only for format action with integrity extension."
 msgstr "--integrity-no-wipe 옵션은 무결성 확장 기능을 동반한 포매팅 동작에만 사용할 수 있습니다."
 
-#: src/cryptsetup.c:3420
+#: src/cryptsetup.c:3483
 msgid "Only one of --use-[u]random options is allowed."
 msgstr "--use-[u]random 옵션 중 하나만 허용합니다."
 
-#: src/cryptsetup.c:3428
+#: src/cryptsetup.c:3491
 msgid "Key size is required with --unbound option."
 msgstr "키 크키 값은 --unbound 옵션 사용이 필요합니다."
 
-#: src/cryptsetup.c:3448
+#: src/cryptsetup.c:3511
 msgid "Invalid token action."
 msgstr "부적절한 토근 동작입니다."
 
-#: src/cryptsetup.c:3451
+#: src/cryptsetup.c:3514
 msgid "--key-description parameter is mandatory for token add action."
 msgstr "--key-description 매개변수는 토큰 추가 동작에 있어 필수입니다."
 
-#: src/cryptsetup.c:3455 src/cryptsetup.c:3468
+#: src/cryptsetup.c:3518 src/cryptsetup.c:3531
 msgid "Action requires specific token. Use --token-id parameter."
 msgstr "동작에 지정 토큰이 필요합니다. --token-id 매개변수를 활용하십시오."
 
-#: src/cryptsetup.c:3459
+#: src/cryptsetup.c:3522
 msgid "Option --unbound is valid only with token add action."
 msgstr "--unbound 옵션은 토큰 추가 동작일 설정했을 경우에만 유효합니다."
 
-#: src/cryptsetup.c:3461
+#: src/cryptsetup.c:3524
 msgid "Options --key-slot and --unbound cannot be combined."
 msgstr "--key-slot 옵션과 --unbound 옵션은 함께 사용할 수 없습니다."
 
-#: src/cryptsetup.c:3466
+#: src/cryptsetup.c:3529
 msgid "Action requires specific keyslot. Use --key-slot parameter."
 msgstr "동작에 지정 키 슬롯이 필요합니다. --key-slot 매개변수를 활용하십시오."
 
-#: src/cryptsetup.c:3482
+#: src/cryptsetup.c:3545
 msgid "<device> [--type <type>] [<name>]"
 msgstr "<장치> [--type <형식>] [<명칭>]"
 
-#: src/cryptsetup.c:3482 src/veritysetup.c:487 src/integritysetup.c:563
+#: src/cryptsetup.c:3545 src/veritysetup.c:489 src/integritysetup.c:564
 msgid "open device as <name>"
 msgstr "<명칭> 으로 장치를 엽니다"
 
-#: src/cryptsetup.c:3483 src/cryptsetup.c:3484 src/cryptsetup.c:3485
-#: src/veritysetup.c:488 src/veritysetup.c:489 src/integritysetup.c:564
-#: src/integritysetup.c:565 src/integritysetup.c:567
+#: src/cryptsetup.c:3546 src/cryptsetup.c:3547 src/cryptsetup.c:3548
+#: src/veritysetup.c:490 src/veritysetup.c:491 src/integritysetup.c:565
+#: src/integritysetup.c:566 src/integritysetup.c:568
 msgid "<name>"
 msgstr "<명칭>"
 
-#: src/cryptsetup.c:3483 src/veritysetup.c:488 src/integritysetup.c:564
+#: src/cryptsetup.c:3546 src/veritysetup.c:490 src/integritysetup.c:565
 msgid "close device (remove mapping)"
 msgstr "장치를 닫습니다 (매핑 제거)"
 
-#: src/cryptsetup.c:3484 src/integritysetup.c:567
+#: src/cryptsetup.c:3547 src/integritysetup.c:568
 msgid "resize active device"
 msgstr "활성 장치 크기를 조절합니다."
 
-#: src/cryptsetup.c:3485
+#: src/cryptsetup.c:3548
 msgid "show device status"
 msgstr "장치 상태를 보여줍니다"
 
-#: src/cryptsetup.c:3486
+#: src/cryptsetup.c:3549
 msgid "[--cipher <cipher>]"
 msgstr "[--cipher <암호화방식>]"
 
-#: src/cryptsetup.c:3486
+#: src/cryptsetup.c:3549
 msgid "benchmark cipher"
 msgstr "암호화 방식을 비교 시험합니다"
 
-#: src/cryptsetup.c:3487 src/cryptsetup.c:3488 src/cryptsetup.c:3489
-#: src/cryptsetup.c:3490 src/cryptsetup.c:3491 src/cryptsetup.c:3498
-#: src/cryptsetup.c:3499 src/cryptsetup.c:3500 src/cryptsetup.c:3501
-#: src/cryptsetup.c:3502 src/cryptsetup.c:3503 src/cryptsetup.c:3504
-#: src/cryptsetup.c:3505 src/cryptsetup.c:3506 src/cryptsetup.c:3507
+#: src/cryptsetup.c:3550 src/cryptsetup.c:3551 src/cryptsetup.c:3552
+#: src/cryptsetup.c:3553 src/cryptsetup.c:3554 src/cryptsetup.c:3561
+#: src/cryptsetup.c:3562 src/cryptsetup.c:3563 src/cryptsetup.c:3564
+#: src/cryptsetup.c:3565 src/cryptsetup.c:3566 src/cryptsetup.c:3567
+#: src/cryptsetup.c:3568 src/cryptsetup.c:3569 src/cryptsetup.c:3570
 msgid "<device>"
 msgstr "<장치>"
 
-#: src/cryptsetup.c:3487
+#: src/cryptsetup.c:3550
 msgid "try to repair on-disk metadata"
 msgstr "디스크 메타데이터의 복구를 시도합니다."
 
-#: src/cryptsetup.c:3488
+#: src/cryptsetup.c:3551
 msgid "reencrypt LUKS2 device"
 msgstr "LUKS2 장치를 재암호화합니다"
 
-#: src/cryptsetup.c:3489
+#: src/cryptsetup.c:3552
 msgid "erase all keyslots (remove encryption key)"
 msgstr "모든 키 슬롯을 삭제합니다 (암호화 키 제거)"
 
-#: src/cryptsetup.c:3490
+#: src/cryptsetup.c:3553
 msgid "convert LUKS from/to LUKS2 format"
 msgstr "LUKS 에서/을 LUKS2 으로/부터 형식을 상호 변환합니다"
 
-#: src/cryptsetup.c:3491
+#: src/cryptsetup.c:3554
 msgid "set permanent configuration options for LUKS2"
 msgstr "LUKS2의 영구 설정 옵션을 설정합니다"
 
-#: src/cryptsetup.c:3492 src/cryptsetup.c:3493
+#: src/cryptsetup.c:3555 src/cryptsetup.c:3556
 msgid "<device> [<new key file>]"
 msgstr "<장치> [<새_키_파일>]"
 
-#: src/cryptsetup.c:3492
+#: src/cryptsetup.c:3555
 msgid "formats a LUKS device"
 msgstr "LUKS 장치를 포매팅합니다"
 
-#: src/cryptsetup.c:3493
+#: src/cryptsetup.c:3556
 msgid "add key to LUKS device"
 msgstr "LUKS 장치에 키를 추가합니다"
 
-#: src/cryptsetup.c:3494 src/cryptsetup.c:3495 src/cryptsetup.c:3496
+#: src/cryptsetup.c:3557 src/cryptsetup.c:3558 src/cryptsetup.c:3559
 msgid "<device> [<key file>]"
 msgstr "<장치> [<키_파일>]"
 
-#: src/cryptsetup.c:3494
+#: src/cryptsetup.c:3557
 msgid "removes supplied key or key file from LUKS device"
 msgstr "보관 키 또는 키 파일을 LUKS 장치에서 제거합니다"
 
-#: src/cryptsetup.c:3495
+#: src/cryptsetup.c:3558
 msgid "changes supplied key or key file of LUKS device"
 msgstr "LUKS 장치의 보관 키 또는 키 파일을 바꿉니다"
 
-#: src/cryptsetup.c:3496
+#: src/cryptsetup.c:3559
 msgid "converts a key to new pbkdf parameters"
 msgstr "새 pbkdf 매개변수를 사용하여 키를 변환합니다"
 
-#: src/cryptsetup.c:3497
+#: src/cryptsetup.c:3560
 msgid "<device> <key slot>"
 msgstr "<장치> <키_슬롯>"
 
-#: src/cryptsetup.c:3497
+#: src/cryptsetup.c:3560
 msgid "wipes key with number <key slot> from LUKS device"
 msgstr "LUKS 장치에서 <키_슬롯> 번호로 키를 소거합니다"
 
-#: src/cryptsetup.c:3498
+#: src/cryptsetup.c:3561
 msgid "print UUID of LUKS device"
 msgstr "LUKS 장치의 UUID를 출력합니다"
 
-#: src/cryptsetup.c:3499
+#: src/cryptsetup.c:3562
 msgid "tests <device> for LUKS partition header"
 msgstr "<장치>의 LUKS 분할 영역 헤더를 시험합니다"
 
-#: src/cryptsetup.c:3500
+#: src/cryptsetup.c:3563
 msgid "dump LUKS partition information"
 msgstr "LUKS 분할 영역 정보 덤프"
 
-#: src/cryptsetup.c:3501
+#: src/cryptsetup.c:3564
 msgid "dump TCRYPT device information"
 msgstr "TCRYPT 장치 정보 덤프"
 
-#: src/cryptsetup.c:3502
+#: src/cryptsetup.c:3565
 msgid "dump BITLK device information"
 msgstr "BITLK 장치 정보 덤프"
 
-#: src/cryptsetup.c:3503
+#: src/cryptsetup.c:3566
 msgid "dump FVAULT2 device information"
 msgstr "FVAULT2 장치 정보 덤프"
 
-#: src/cryptsetup.c:3504
+#: src/cryptsetup.c:3567
 msgid "Suspend LUKS device and wipe key (all IOs are frozen)"
 msgstr "LUKS 장치를 대기 상태로 놓고 키를 소거합니다 (모든 입출력 동작을 중단)"
 
-#: src/cryptsetup.c:3505
+#: src/cryptsetup.c:3568
 msgid "Resume suspended LUKS device"
 msgstr "대기 상태로 들어간 LUKS 장치의 동작을 재개합니다"
 
-#: src/cryptsetup.c:3506
+#: src/cryptsetup.c:3569
 msgid "Backup LUKS device header and keyslots"
 msgstr "LUKS 장치 헤더와 키 슬롯을 백업합니다"
 
-#: src/cryptsetup.c:3507
+#: src/cryptsetup.c:3570
 msgid "Restore LUKS device header and keyslots"
 msgstr "LUKS 장치 헤더와 키 슬롯을 복원합니다"
 
-#: src/cryptsetup.c:3508
+#: src/cryptsetup.c:3571
 msgid "<add|remove|import|export> <device>"
 msgstr "<add|remove|import|export> <장치>"
 
-#: src/cryptsetup.c:3508
+#: src/cryptsetup.c:3571
 msgid "Manipulate LUKS2 tokens"
 msgstr "LUKS2 토큰을 처리합니다"
 
-#: src/cryptsetup.c:3527 src/veritysetup.c:505 src/integritysetup.c:582
+#: src/cryptsetup.c:3590 src/veritysetup.c:507 src/integritysetup.c:583
 msgid ""
 "\n"
 "<action> is one of:\n"
@@ -2949,7 +3014,7 @@ msgstr ""
 "\n"
 "<동작>은 다음 중 하나입니다:\n"
 
-#: src/cryptsetup.c:3533
+#: src/cryptsetup.c:3596
 msgid ""
 "\n"
 "You can also use old <action> syntax aliases:\n"
@@ -2961,7 +3026,7 @@ msgstr ""
 "\t열기: create (plainOpen), luksOpen, loopaesOpen, tcryptOpen, bitlkOpen, fvault2Open\n"
 "\t닫기: remove (plainClose), luksClose, loopaesClose, tcryptClose, bitlkClose, fvault2Close\n"
 
-#: src/cryptsetup.c:3537
+#: src/cryptsetup.c:3600
 #, c-format
 msgid ""
 "\n"
@@ -2976,7 +3041,7 @@ msgstr ""
 "<키_슬롯>은 수정할 LUKS 키 슬롯 번호\n"
 "<키_파일>은 luksAddKey 동작에 사용할 새 키의 추가 키 파일입니다\n"
 
-#: src/cryptsetup.c:3544
+#: src/cryptsetup.c:3607
 #, c-format
 msgid ""
 "\n"
@@ -2985,7 +3050,7 @@ msgstr ""
 "\n"
 "컴파일 과정에 들어간 기본 메타데이터 형식은 %s 입니다(luksFormat 동작용).\n"
 
-#: src/cryptsetup.c:3549
+#: src/cryptsetup.c:3612
 msgid ""
 "\n"
 "LUKS2 external token plugin support is enabled.\n"
@@ -2993,12 +3058,12 @@ msgstr ""
 "\n"
 "LUKS2 외부 토큰 플러그인 지원을 사용합니다.\n"
 
-#: src/cryptsetup.c:3550
+#: src/cryptsetup.c:3613
 #, c-format
 msgid "LUKS2 external token plugin path: %s.\n"
 msgstr "LUKS2 외부 토큰 플러그인 경로: %s.\n"
 
-#: src/cryptsetup.c:3552
+#: src/cryptsetup.c:3615
 msgid ""
 "\n"
 "LUKS2 external token plugin support is disabled.\n"
@@ -3006,7 +3071,7 @@ msgstr ""
 "\n"
 "LUKS2 외부 토큰 플러그인 지원 사용을 해제합니다.\n"
 
-#: src/cryptsetup.c:3556
+#: src/cryptsetup.c:3619
 #, c-format
 msgid ""
 "\n"
@@ -3023,7 +3088,7 @@ msgstr ""
 "LUKS2의 기본 PBKDF: %s\n"
 "\t반복 횟수: %d, 요구 메모리 용량: %dkB, 병렬 스레드: %d\n"
 
-#: src/cryptsetup.c:3567
+#: src/cryptsetup.c:3630
 #, c-format
 msgid ""
 "\n"
@@ -3038,126 +3103,126 @@ msgstr ""
 "\t평문: %s, 키: %d비트, 암호 해싱: %s\n"
 "\tLUKS: %s, 키: %d비트, LUKS 헤더 해싱: %s, RNG: %s\n"
 
-#: src/cryptsetup.c:3576
+#: src/cryptsetup.c:3639
 msgid "\tLUKS: Default keysize with XTS mode (two internal keys) will be doubled.\n"
 msgstr "\tLUKS: XTS 모드에서의 기본 키 크기(내부 키 2개)가 2배로 늘어납니다.\n"
 
-#: src/cryptsetup.c:3594 src/veritysetup.c:647 src/integritysetup.c:742
+#: src/cryptsetup.c:3657 src/veritysetup.c:649 src/integritysetup.c:743
 #, c-format
 msgid "%s: requires %s as arguments"
 msgstr "%s: %s 인자 값이 필요합니다"
 
-#: src/cryptsetup.c:3634 src/utils_reencrypt_luks1.c:1143
+#: src/cryptsetup.c:3697 src/cryptsetup.c:3991 src/utils_reencrypt_luks1.c:1156
 msgid "Key slot is invalid."
 msgstr "키 슬롯이 적절하지 않습니다."
 
-#: src/cryptsetup.c:3662
+#: src/cryptsetup.c:3725
 msgid "Device size must be multiple of 512 bytes sector."
 msgstr "장치 크기는 512 바이트 섹터의 배수여야 합니다."
 
-#: src/cryptsetup.c:3667
+#: src/cryptsetup.c:3730
 msgid "Invalid max reencryption hotzone size specification."
 msgstr "부절적한 최대 재암호화 핫존 크기 지정 값입니다."
 
-#: src/cryptsetup.c:3681 src/cryptsetup.c:3698 src/cryptsetup.c:3710
+#: src/cryptsetup.c:3744 src/cryptsetup.c:3761 src/cryptsetup.c:3773
 msgid "Key size must be a multiple of 8 bits"
 msgstr "키 크기는 8비트의 배수여야 합니다."
 
-#: src/cryptsetup.c:3688
+#: src/cryptsetup.c:3751
 msgid "At most 2 key size specifications can be supplied."
 msgstr "최대 키 크키 명세 2가지를 지정할 수 있습니다."
 
-#: src/cryptsetup.c:3717 src/cryptsetup.c:3728
+#: src/cryptsetup.c:3780 src/cryptsetup.c:3791
 #, c-format
 msgid "At most %d volume key specifications can be supplied."
 msgstr "최대 볼륨 키 명세 %d가지를 지정할 수 있습니다."
 
-#: src/cryptsetup.c:3740
+#: src/cryptsetup.c:3803
 #, c-format
 msgid "At most %d keyring link specifications can be supplied."
 msgstr "최대 키 모음 링크 명세 %d가지를 지정할 수 있습니다."
 
-#: src/cryptsetup.c:3749
+#: src/cryptsetup.c:3812
 msgid "Maximum device reduce size is 1 GiB."
 msgstr "최대 장치 축소 용량은 1GiB 입니다."
 
-#: src/cryptsetup.c:3752
+#: src/cryptsetup.c:3815
 msgid "Reduce size must be multiple of 512 bytes sector."
 msgstr "축소 용량은 512바이트 섹터의 배수여야 합니다."
 
-#: src/cryptsetup.c:3769
+#: src/cryptsetup.c:3832
 msgid "Option --priority can be only ignore/normal/prefer."
 msgstr "--priority 옵션은 ignore/normal/prefer 셋 중 한가지 값만 지정 가능합니다."
 
-#: src/cryptsetup.c:3774
+#: src/cryptsetup.c:3837
 msgid "Invalid maximal tries specification."
 msgstr "부적절한 최대 시도 지정 값입니다."
 
-#: src/cryptsetup.c:3793 src/veritysetup.c:568 src/integritysetup.c:662
+#: src/cryptsetup.c:3856 src/veritysetup.c:570 src/integritysetup.c:663
 msgid "Show this help message"
 msgstr "이 도움말 메시지를 나타냅니다"
 
-#: src/cryptsetup.c:3794 src/veritysetup.c:569 src/integritysetup.c:663
+#: src/cryptsetup.c:3857 src/veritysetup.c:571 src/integritysetup.c:664
 msgid "Display brief usage"
 msgstr "간단한 사용법을 나타냅니다"
 
-#: src/cryptsetup.c:3795 src/veritysetup.c:570 src/integritysetup.c:664
+#: src/cryptsetup.c:3858 src/veritysetup.c:572 src/integritysetup.c:665
 msgid "Print package version"
 msgstr "패키지 버전을 출력합니다"
 
-#: src/cryptsetup.c:3806 src/veritysetup.c:581 src/integritysetup.c:675
+#: src/cryptsetup.c:3869 src/veritysetup.c:583 src/integritysetup.c:676
 msgid "Help options:"
 msgstr "도움말 옵션:"
 
-#: src/cryptsetup.c:3829 src/veritysetup.c:602 src/integritysetup.c:695
+#: src/cryptsetup.c:3892 src/veritysetup.c:604 src/integritysetup.c:696
 msgid "[OPTION...] <action> <action-specific>"
 msgstr "[옵션...] <동작> <동작별_옵션>"
 
-#: src/cryptsetup.c:3838 src/veritysetup.c:611 src/integritysetup.c:706
+#: src/cryptsetup.c:3901 src/veritysetup.c:613 src/integritysetup.c:707
 msgid "Argument <action> missing."
 msgstr "<동작> 인자가 빠졌습니다."
 
-#: src/cryptsetup.c:3917 src/veritysetup.c:642 src/integritysetup.c:737
+#: src/cryptsetup.c:3980 src/veritysetup.c:644 src/integritysetup.c:738
 msgid "Unknown action."
 msgstr "알 수 없는 동작."
 
-#: src/cryptsetup.c:3935
+#: src/cryptsetup.c:4001
 msgid "Option --key-file takes precedence over specified key file argument."
 msgstr "--key-file 옵션은 키 파일 인자 값보다 우선합니다."
 
-#: src/cryptsetup.c:3941
+#: src/cryptsetup.c:4007
 msgid "Only one --key-file argument is allowed."
 msgstr "--key-file 인자는 하나만 허용합니다."
 
-#: src/cryptsetup.c:3946
+#: src/cryptsetup.c:4012
 msgid "Password-based key derivation function (PBKDF) can be only pbkdf2 or argon2i/argon2id."
 msgstr "암호 기반 키 파생 함수(PBKDF)는 pbkdf2 또는 argon2i/argon2id만 지정 가능합니다."
 
-#: src/cryptsetup.c:3951
+#: src/cryptsetup.c:4017
 msgid "PBKDF forced iterations cannot be combined with iteration time option."
 msgstr "PBKDF 강제 반복 옵션은 반복 횟수 옵션과 함께 사용할 수 없습니다."
 
-#: src/cryptsetup.c:3956
+#: src/cryptsetup.c:4022
 msgid "Cannot link volume key to a keyring when keyring is disabled."
 msgstr "키 모음을 사용하지 않을 때는 볼륨 키를 키 모음에 연결할 수 없습니다."
 
-#: src/cryptsetup.c:3961
+#: src/cryptsetup.c:4027
 msgid "Cannot use keyring key description when keyring is disabled."
 msgstr "키 모음을 사용하지 않을 때는 키 모음 키 설명을 사용할 수 없습니다."
 
-#: src/cryptsetup.c:3966
+#: src/cryptsetup.c:4032
 msgid "Inline integrity must be used together with --integrity option."
 msgstr "인라인 무결성 확인은 --integrity 옵션을 함꼐 사용해야 합니다."
 
-#: src/cryptsetup.c:3977
+#: src/cryptsetup.c:4043
 msgid "Options --keyslot-cipher and --keyslot-key-size must be used together."
 msgstr "--keyslot-cipher 옵션과 --keyslow-key-size 옵션을 함께 사용해야 합니다."
 
-#: src/cryptsetup.c:3985
+#: src/cryptsetup.c:4051
 msgid "No action taken. Invoked with --test-args option.\n"
 msgstr "취한 동작이 없습니다. --test-args 옵션을 넣어 실행했습니다.\n"
 
-#: src/cryptsetup.c:3998
+#: src/cryptsetup.c:4064
 msgid "Cannot disable metadata locking."
 msgstr "메타데이터 잠금을 해제할 수 없습니다."
 
@@ -3185,72 +3250,72 @@ msgstr "기록할 %s 루트 패시 파일을 만들 수 없습니다."
 msgid "Cannot write to root hash file %s."
 msgstr "%s 루트 해시 파일에 기록할 수 없습니다."
 
-#: src/veritysetup.c:189 src/veritysetup.c:472
+#: src/veritysetup.c:189 src/veritysetup.c:474
 #, c-format
 msgid "Device %s is not a valid VERITY device."
 msgstr "%s 장치는 적절한 검증 장치가 아닙니다."
 
-#: src/veritysetup.c:206 src/veritysetup.c:223
+#: src/veritysetup.c:206 src/veritysetup.c:224
 #, c-format
 msgid "Cannot read root hash file %s."
 msgstr "%s 루트 해시 파일을 읽을 수 없습니다."
 
-#: src/veritysetup.c:211
+#: src/veritysetup.c:212
 #, c-format
 msgid "Invalid root hash file %s."
 msgstr "부적절한 %s 루트 해시 파일입니다."
 
-#: src/veritysetup.c:232
+#: src/veritysetup.c:234
 msgid "Invalid root hash string specified."
 msgstr "부적절한 루트 해시 문자열을 지정했습니다."
 
-#: src/veritysetup.c:240
+#: src/veritysetup.c:242
 #, c-format
 msgid "Invalid signature file %s."
 msgstr "부적절한 %s 시그니처 파일입니다."
 
-#: src/veritysetup.c:247
+#: src/veritysetup.c:249
 #, c-format
 msgid "Cannot read signature file %s."
 msgstr "%s 시그니처 파일을 읽을 수 없습니다."
 
-#: src/veritysetup.c:270 src/veritysetup.c:287
+#: src/veritysetup.c:272 src/veritysetup.c:289
 msgid "Command requires <root_hash> or --root-hash-file option as argument."
 msgstr "명령에 <루트_해시> 또는 --root-hash-file 옵션 인자 값이 필요합니다."
 
-#: src/veritysetup.c:485
+#: src/veritysetup.c:487
 msgid "<data_device> <hash_device>"
 msgstr "<데이터_장치> <해시_장치>"
 
-#: src/veritysetup.c:485 src/integritysetup.c:562
+#: src/veritysetup.c:487 src/integritysetup.c:563
 msgid "format device"
 msgstr "장치를 포매팅합니다"
 
-#: src/veritysetup.c:486
+#: src/veritysetup.c:488
 msgid "<data_device> <hash_device> [<root_hash>]"
 msgstr "<데이터_장치> <해시_장치> [<루트_해시>]"
 
-#: src/veritysetup.c:486
+#: src/veritysetup.c:488
 msgid "verify device"
 msgstr "장치를 검증합니다"
 
-#: src/veritysetup.c:487
+#: src/veritysetup.c:489
 msgid "<data_device> <name> <hash_device> [<root_hash>]"
 msgstr "<데이터_장치> <명칭> <해시_장치> [<루트_해시>]"
 
-#: src/veritysetup.c:489 src/integritysetup.c:565
+#: src/veritysetup.c:491 src/integritysetup.c:566
 msgid "show active device status"
 msgstr "장치 동작 상황을 보여줍니다"
 
-#: src/veritysetup.c:490
+#: src/veritysetup.c:492
 msgid "<hash_device>"
 msgstr "<해시_장치>"
 
-#: src/veritysetup.c:490 src/integritysetup.c:566
+#: src/veritysetup.c:492 src/integritysetup.c:567
 msgid "show on-disk information"
 msgstr "디스크 정보를 보여줍니다"
 
-#: src/veritysetup.c:509
+#: src/veritysetup.c:511
 #, c-format
 msgid ""
 "\n"
@@ -3265,7 +3330,7 @@ msgstr ""
 "<해시_장치>는 검증 데이터가 들어간 장치\n"
 "<루트_해시>는 <해시_장치> 루트 노드의 해시입니다\n"
 
-#: src/veritysetup.c:516
+#: src/veritysetup.c:518
 #, c-format
 msgid ""
 "\n"
@@ -3276,19 +3341,19 @@ msgstr ""
 "컴파일 과정에 넣은 기본 dm-verity 매개변수:\n"
 "\t해시: %s, 데이터 블록 (바이트): %u, 해시 블록 (바이트): %u, 솔트 길이: %u, 해시 형식: %u\n"
 
-#: src/veritysetup.c:657
+#: src/veritysetup.c:659
 msgid "Option --ignore-corruption and --restart-on-corruption cannot be used together."
 msgstr "--ignore-corruption 옵션과 --restart-on-corruption 옵션은 혼용할 수 없습니다."
 
-#: src/veritysetup.c:662
+#: src/veritysetup.c:664
 msgid "Option --panic-on-corruption and --restart-on-corruption cannot be used together."
 msgstr "--panic-on-corruption 옵션과 --restart-on-corruption 옵션을 혼용할 수 없습니다."
 
-#: src/veritysetup.c:668
+#: src/veritysetup.c:670
 msgid "Option --error-as-corruption must be used with --panic-on-corruption or --restart-on-corruption."
 msgstr "--error-as-corruption 옵션은 --panic-on-corruption 옵션 또는 --restart-on-corruption 옵션을 함께 사용해야 합니다."
 
-#: src/integritysetup.c:169
+#: src/integritysetup.c:170
 #, c-format
 msgid ""
 "This will overwrite data on %s and %s irrevocably.\n"
@@ -3297,33 +3362,33 @@ msgstr ""
 "%s와 %s의 데이터를 덮어쓰며 돌이킬 수 없습니다.\n"
 "데이터 장치를 보존하려면 --no-wipe 옵션을 사용하십시오 (그리고 --integrity-recalculate 옵션으로 장치 동작 시작)."
 
-#: src/integritysetup.c:215
+#: src/integritysetup.c:216
 #, c-format
 msgid "Formatted with tag size %u%s, internal integrity %s.\n"
 msgstr "%u%s 태그 크기와 내부 무결성 %s(으)로 포매팅했습니다.\n"
 
-#: src/integritysetup.c:216
+#: src/integritysetup.c:217
 msgid " (inline hw tags)"
 msgstr " (인라인 hw 태그)"
 
-#: src/integritysetup.c:305
+#: src/integritysetup.c:306
 msgid "Setting recalculate flag is not supported, you may consider using --wipe instead."
 msgstr "재계산 플래그 설정은 지원하지 않습니다. --wipe 옵션 사용을 대신 고려하십시오."
 
-#: src/integritysetup.c:382 src/integritysetup.c:549
+#: src/integritysetup.c:383 src/integritysetup.c:550
 #, c-format
 msgid "Device %s is not a valid INTEGRITY device."
 msgstr "%s 장치는 적절한 \"무결성\" 장치가 아닙니다."
 
-#: src/integritysetup.c:562 src/integritysetup.c:566
+#: src/integritysetup.c:563 src/integritysetup.c:567
 msgid "<integrity_device>"
 msgstr "<무결성_장치>"
 
-#: src/integritysetup.c:563
+#: src/integritysetup.c:564
 msgid "<integrity_device> <name>"
 msgstr "<무결성_장치> <명칭>"
 
-#: src/integritysetup.c:586
+#: src/integritysetup.c:587
 #, c-format
 msgid ""
 "\n"
@@ -3334,7 +3399,7 @@ msgstr ""
 "<명칭> 은 %s에 만들 장치\n"
 "<무결성_장치>는 무결성 태그와 데이터가 들어간 장치입니다\n"
 
-#: src/integritysetup.c:591
+#: src/integritysetup.c:592
 #, c-format
 msgid ""
 "\n"
@@ -3347,52 +3412,52 @@ msgstr ""
 "\t체크섬 알고리즘: %s\n"
 "\t최대 키 파일 크기: %dkB\n"
 
-#: src/integritysetup.c:648
+#: src/integritysetup.c:649
 #, c-format
 msgid "Invalid --%s size. Maximum is %u bytes."
 msgstr "부적절한 --%s 크기 값입니다. 최대값은 %u 바이트입니다."
 
-#: src/integritysetup.c:751
+#: src/integritysetup.c:752
 msgid "Both key file and key size options must be specified."
 msgstr "키 파일과 키 크기 옵션을 함께 지정해야 합니다."
 
-#: src/integritysetup.c:755
+#: src/integritysetup.c:756
 msgid "Both journal integrity key file and key size options must be specified."
 msgstr "저널 무결성 키와 키 크키 옵션을 함께 지정해야 합니다."
 
-#: src/integritysetup.c:758
+#: src/integritysetup.c:759
 msgid "Journal integrity algorithm must be specified if journal integrity key is used."
 msgstr "저널 무결성 키를 사용한다면 저널 무결성 알고리즘은 지정해야 합니다."
 
-#: src/integritysetup.c:762
+#: src/integritysetup.c:763
 msgid "Both journal encryption key file and key size options must be specified."
 msgstr "저널 암호화 키 파일과 키 크기 옵션을 함께 지정해야 합니다."
 
-#: src/integritysetup.c:765
+#: src/integritysetup.c:766
 msgid "Journal encryption algorithm must be specified if journal encryption key is used."
 msgstr "저널 암호화 키를 사용할 경우 저널 암호화 알고리즘을 지정해야 합니다."
 
-#: src/integritysetup.c:769
+#: src/integritysetup.c:770
 msgid "Recovery and bitmap mode options are mutually exclusive."
 msgstr "복구 및 비트맵 모드 옵션은 혼용할 수 없습니다."
 
-#: src/integritysetup.c:776
+#: src/integritysetup.c:777
 msgid "Journal options cannot be used in bitmap mode."
 msgstr "저널 옵션은 비트맵 모드에서 사용할 수 없습니다."
 
-#: src/integritysetup.c:781
+#: src/integritysetup.c:782
 msgid "Bitmap options can be used only in bitmap mode."
 msgstr "비트맵 옵션은 비트맵 모드에서만 사용할 수 있습니다."
 
-#: src/integritysetup.c:787
+#: src/integritysetup.c:788
 msgid "Inline mode cannot be combined with journal or bitmap options."
 msgstr "인라인 모드는 저널 옵션 또는 비트맵 옵션과 혼용할 수 없습니다."
 
-#: src/integritysetup.c:791
+#: src/integritysetup.c:792
 msgid "Inline mode cannot be combined with separate data device."
 msgstr "인라인 모드는 개별 데이터 장치와 혼용할 수 없습니다."
 
-#: src/integritysetup.c:795
+#: src/integritysetup.c:796
 msgid "Keyed discards can be enabled only with keyed algorithms like HMAC."
 msgstr "키 지정 상태에서의 버림 기능은 HMAC 유사 키 지정 알고리즘에서만 사용할 수 있습니다."
 
@@ -3543,11 +3608,11 @@ msgstr "쓰기 모드로 %s 키 파일을 열 수 없습니다."
 msgid "Cannot write to keyfile %s."
 msgstr "%s 키 파일에 기록할 수 없습니다."
 
-#: src/utils_tools.c:468
+#: src/utils_tools.c:472
 msgid "Name is too long."
 msgstr "이름이 너무 깁니다."
 
-#: src/utils_tools.c:471
+#: src/utils_tools.c:475
 msgid "Name must not contain '/' character."
 msgstr "이름에 '/' 문자가 들어가면 안됩니다."
 
@@ -3692,6 +3757,11 @@ msgstr ""
 msgid "Failed to write JSON file."
 msgstr "JSON 파일 기록 실패."
 
+#: src/utils_luks.c:476
+#, c-format
+msgid "Cannot wipe temporary header file %s."
+msgstr "%s 임시 헤더 파일을 소거할 수 없습니다."
+
 #: src/utils_reencrypt.c:93
 #, c-format
 msgid "Auto-detected active dm device '%s' for data device %s.\n"
@@ -3766,10 +3836,6 @@ msgstr "기존의 LUKS2 재암호화 기능은 더 이상 지원하지 않습니
 #: src/utils_reencrypt.c:568
 msgid "Can not reencrypt LUKS2 device configured to use OPAL."
 msgstr "OPAL을 사용하도록 설정한 LUKS2 장치를 재암호화할 수 없습니다."
-
-#: src/utils_reencrypt.c:574
-msgid "Reencryption of device with integrity profile is not supported."
-msgstr "무결성 프로파일을 동반한 장치 재암호화는 지원하지 않습니다."
 
 #: src/utils_reencrypt.c:611
 #, c-format
@@ -3862,7 +3928,7 @@ msgid "Key file or keyring key description can be used only with --key-slot or w
 msgstr "키 파일 또는 키 모음의 키 설명은 --key-slot 옵션의 값으로 또는 정확히 하나의 동작하는 키 슬롯과 사용할 수 있습니다."
 
 #: src/utils_reencrypt.c:1595 src/utils_reencrypt.c:1608
-#: src/utils_reencrypt_luks1.c:1092 src/utils_reencrypt_luks1.c:1103
+#: src/utils_reencrypt_luks1.c:1105 src/utils_reencrypt_luks1.c:1116
 #, c-format
 msgid "Enter passphrase for key slot %d: "
 msgstr "키 슬롯 %d번의 암호 입력: "
@@ -3892,8 +3958,8 @@ msgstr ""
 "오프라인 장치에서의 암호화 섹터 크기 증가는 지원하지 않습니다.\n"
 "우선 장치를 동작하게 만들거나 --force-offline-reencrypt 옵션(위험!)을 사용하십시오."
 
-#: src/utils_reencrypt.c:2143 src/utils_reencrypt_luks1.c:688
-#: src/utils_reencrypt_luks1.c:759
+#: src/utils_reencrypt.c:2143 src/utils_reencrypt_luks1.c:701
+#: src/utils_reencrypt_luks1.c:772
 msgid ""
 "\n"
 "Reencryption interrupted."
@@ -3961,7 +4027,7 @@ msgstr "장치 재암호화를 진행하고 있지 않습니다."
 msgid "Cannot exclusively open %s, device in use."
 msgstr "이미 사용중인 %s 장치를 별개로 열 수 없습니다."
 
-#: src/utils_reencrypt_luks1.c:130 src/utils_reencrypt_luks1.c:883
+#: src/utils_reencrypt_luks1.c:130 src/utils_reencrypt_luks1.c:896
 msgid "Allocation of aligned memory failed."
 msgstr "정렬 메모리 할당 실패."
 
@@ -3984,105 +4050,105 @@ msgstr "%s 장치에 기록할 수 없습니다."
 msgid "Cannot write reencryption log file."
 msgstr "재암호화 로그 파일을 기록할 수 없습니다."
 
-#: src/utils_reencrypt_luks1.c:268
+#: src/utils_reencrypt_luks1.c:270
 msgid "Cannot read reencryption log file."
 msgstr "재암호화 로그 파일을 읽을 수 없습니다."
 
-#: src/utils_reencrypt_luks1.c:279
+#: src/utils_reencrypt_luks1.c:281 src/utils_reencrypt_luks1.c:290
 msgid "Wrong log format."
 msgstr "잘못된 로그 형식입니다."
 
-#: src/utils_reencrypt_luks1.c:307
+#: src/utils_reencrypt_luks1.c:315
 #, c-format
 msgid "Log file %s exists, resuming reencryption.\n"
 msgstr "%s 로그 파일이 있습니다. 재암호화를 재개합니다.\n"
 
-#: src/utils_reencrypt_luks1.c:354
+#: src/utils_reencrypt_luks1.c:367
 msgid "Activating temporary device using old LUKS header."
 msgstr "이전 LUKS 헤더를 활용하여 임시 장치 동작을 시작합니다."
 
-#: src/utils_reencrypt_luks1.c:364
+#: src/utils_reencrypt_luks1.c:377
 msgid "Activating temporary device using new LUKS header."
 msgstr "새 LUKS 헤더를 활용하여 임시 장치 동작을 시작합니다."
 
-#: src/utils_reencrypt_luks1.c:374
+#: src/utils_reencrypt_luks1.c:387
 msgid "Activation of temporary devices failed."
 msgstr "임시 장치 동작 시작 실패."
 
-#: src/utils_reencrypt_luks1.c:434
+#: src/utils_reencrypt_luks1.c:447
 msgid "Failed to set data offset."
 msgstr "데이터 오프셋 설정 실패"
 
-#: src/utils_reencrypt_luks1.c:440
+#: src/utils_reencrypt_luks1.c:453
 msgid "Failed to set metadata size."
 msgstr "메타데이터 크기 설정 실패."
 
-#: src/utils_reencrypt_luks1.c:448
+#: src/utils_reencrypt_luks1.c:461
 #, c-format
 msgid "New LUKS header for device %s created."
 msgstr "%s 장치의 새 LUKS 헤더를 만들었습니다."
 
-#: src/utils_reencrypt_luks1.c:485
+#: src/utils_reencrypt_luks1.c:498
 #, c-format
 msgid "%s header backup of device %s created."
 msgstr "%2$s 장치의 %1$s 헤더 백업을 만들었습니다."
 
-#: src/utils_reencrypt_luks1.c:541
+#: src/utils_reencrypt_luks1.c:554
 msgid "Creation of LUKS backup headers failed."
 msgstr "LUKS 백업 헤더 생성 실패."
 
-#: src/utils_reencrypt_luks1.c:670
+#: src/utils_reencrypt_luks1.c:683
 #, c-format
 msgid "Cannot restore %s header on device %s."
 msgstr "%2$s 장치의 %1$s 헤더를 복원할 수 없습니다."
 
-#: src/utils_reencrypt_luks1.c:672
+#: src/utils_reencrypt_luks1.c:685
 #, c-format
 msgid "%s header on device %s restored."
 msgstr "%2$s 장치의 %1$s 헤더를 복원했습니다."
 
-#: src/utils_reencrypt_luks1.c:855 src/utils_reencrypt_luks1.c:861
+#: src/utils_reencrypt_luks1.c:868 src/utils_reencrypt_luks1.c:874
 msgid "Cannot open temporary LUKS device."
 msgstr "임시 LUKS 장치를 열 수 없습니다."
 
-#: src/utils_reencrypt_luks1.c:866 src/utils_reencrypt_luks1.c:871
+#: src/utils_reencrypt_luks1.c:879 src/utils_reencrypt_luks1.c:884
 msgid "Cannot get device size."
 msgstr "장치 크기를 가져올 수 없습니다."
 
-#: src/utils_reencrypt_luks1.c:913
+#: src/utils_reencrypt_luks1.c:926
 msgid "IO error during reencryption."
 msgstr "재암호화 중 입출력 오류."
 
-#: src/utils_reencrypt_luks1.c:943
+#: src/utils_reencrypt_luks1.c:956
 msgid "Provided UUID is invalid."
 msgstr "제시한 UUID 값이 부적절합니다."
 
-#: src/utils_reencrypt_luks1.c:1045
+#: src/utils_reencrypt_luks1.c:1058
 msgid "Key file can be used only with --key-slot or with exactly one key slot active."
 msgstr "키 파일은 --key-slot 옵션으로 또는 정확히 하나의 키 슬롯이 동작할 때만 사용할 수 있습니다."
 
-#: src/utils_reencrypt_luks1.c:1169
+#: src/utils_reencrypt_luks1.c:1182
 msgid "Cannot open reencryption log file."
 msgstr "재암호화 로그 파일을 열 수 없습니다."
 
-#: src/utils_reencrypt_luks1.c:1175
+#: src/utils_reencrypt_luks1.c:1188
 msgid "No decryption in progress, provided UUID can be used only to resume suspended decryption process."
 msgstr "해독을 진행하고 있지 않습니다. 지정한 UUID는 대기 중인 복호화 처리 과정을 재개할 때만 사용할 수 있습니다."
 
-#: src/utils_reencrypt_luks1.c:1231
+#: src/utils_reencrypt_luks1.c:1244
 #, c-format
 msgid "Reencryption will change: %s%s%s%s%s%s."
 msgstr "재암호화로 바뀝니다: %s%s%s%s%s%s."
 
-#: src/utils_reencrypt_luks1.c:1232
+#: src/utils_reencrypt_luks1.c:1245
 msgid "volume key"
 msgstr "볼륨 키"
 
-#: src/utils_reencrypt_luks1.c:1234
+#: src/utils_reencrypt_luks1.c:1247
 msgid "set hash to "
 msgstr "다음으로 해시 설정: "
 
-#: src/utils_reencrypt_luks1.c:1235
+#: src/utils_reencrypt_luks1.c:1248
 msgid ", set cipher to "
 msgstr ", 다음 방식으로 암호화: "
 
@@ -4173,12 +4239,13 @@ msgstr "  이상한 오프셋: 0x%<PRIx64>\n"
 msgid "  Subsequent suspected offsets are suppressed.\n"
 msgstr "  뒤따라오는 이상한 오프셋 값을 무시합니다.\n"
 
-#: src/utils_keyslot_check.c:178 src/utils_keyslot_check.c:183
+#: src/utils_keyslot_check.c:174 src/utils_keyslot_check.c:183
+#: src/utils_keyslot_check.c:188
 #, c-format
 msgid "Keyslot %d cannot be read from the device."
 msgstr "%d번 키 슬롯을 이 장치에서 읽을 수 없습니다."
 
-#: src/utils_keyslot_check.c:194
+#: src/utils_keyslot_check.c:199
 #, c-format
 msgid "You can use hexdump -v -C -n 128 -s <offset_0xXXXX> \"%s\" to inspect the data.\n"
 msgstr "hexdump -v -C -n 128 -s <offset_0xXXXX> \"%s\" 명령을 사용하여 데이터를 검사할 수 있습니다.\n"
