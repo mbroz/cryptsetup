@@ -121,3 +121,4 @@ dmsetup table $DEV_NAME | grep allow_discards >/dev/null || fail
 $CRYPTSETUP remove $DEV_NAME || fail
 
 cleanup
+exit 0
