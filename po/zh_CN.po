@@ -8,10 +8,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: cryptsetup 2.8.7-rc2\n"
+"Project-Id-Version: cryptsetup 2.8.9\n"
 "Report-Msgid-Bugs-To: cryptsetup@lists.linux.dev\n"
-"POT-Creation-Date: 2026-07-09 10:46+0200\n"
-"PO-Revision-Date: 2026-08-17 17:04+0800\n"
+"POT-Creation-Date: 2026-11-23 15:08+0100\n"
+"PO-Revision-Date: 2026-11-28 14:36+0800\n"
 "Last-Translator: Xinting Zhou <starccyz@gmail.com>\n"
 "Language-Team: Chinese (simplified) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -20,80 +20,80 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
-#: lib/libdevmapper.c:419
+#: lib/libdevmapper.c:422
 msgid "Cannot initialize device-mapper, running as non-root user."
 msgstr "无法初始化设备映射器，正作为非 root 用户运行。"
 
-#: lib/libdevmapper.c:422
+#: lib/libdevmapper.c:425
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?"
 msgstr "无法初始化设备映射器。dm_mod 内核模块装载了吗？"
 
-#: lib/libdevmapper.c:1125
+#: lib/libdevmapper.c:1135
 msgid "Requested deferred flag is not supported."
 msgstr "不支持请求的推迟（deferred）标记。"
 
-#: lib/libdevmapper.c:1194
+#: lib/libdevmapper.c:1204
 #, c-format
 msgid "DM-UUID for device %s was truncated."
 msgstr "设备 %s 的 DM-UUID 被截断。"
 
-#: lib/libdevmapper.c:1598
+#: lib/libdevmapper.c:1608
 msgid "Unknown dm target type."
 msgstr "未知的 dm 目标类型。"
 
-#: lib/libdevmapper.c:1725 lib/libdevmapper.c:1731 lib/libdevmapper.c:1850
-#: lib/libdevmapper.c:1853
+#: lib/libdevmapper.c:1735 lib/libdevmapper.c:1741 lib/libdevmapper.c:1860
+#: lib/libdevmapper.c:1863
 msgid "Requested dm-crypt performance options are not supported."
 msgstr "不支持请求的 dm-crypt 性能选项。"
 
-#: lib/libdevmapper.c:1740 lib/libdevmapper.c:1746 lib/libdevmapper.c:1758
+#: lib/libdevmapper.c:1750 lib/libdevmapper.c:1756 lib/libdevmapper.c:1768
 msgid "Requested dm-verity data corruption handling options are not supported."
 msgstr "不支持请求的 dm-verity 数据损坏处理选项。"
 
-#: lib/libdevmapper.c:1752
+#: lib/libdevmapper.c:1762
 msgid "Requested dm-verity tasklets option is not supported."
 msgstr "不支持请求的 dm-verity FEC 选项。"
 
-#: lib/libdevmapper.c:1764
+#: lib/libdevmapper.c:1774
 msgid "Requested dm-verity FEC options are not supported."
 msgstr "不支持请求的 dm-verity FEC 选项。"
 
-#: lib/libdevmapper.c:1770
+#: lib/libdevmapper.c:1780
 msgid "Requested data integrity options are not supported."
 msgstr "不支持请求的数据完整性选项。"
 
-#: lib/libdevmapper.c:1774
+#: lib/libdevmapper.c:1784
 msgid "Requested sector_size option is not supported."
 msgstr "不支持请求的 sector_size 选项。"
 
-#: lib/libdevmapper.c:1779
+#: lib/libdevmapper.c:1789
 msgid "The device size is not multiple of the requested sector size."
 msgstr "设备大小不是请求的扇区大小的倍数。"
 
-#: lib/libdevmapper.c:1783
+#: lib/libdevmapper.c:1793
 msgid "Requested integrity_key_size option is not supported."
 msgstr "不支持请求的 integrity_key_size 选项。"
 
-#: lib/libdevmapper.c:1790 lib/libdevmapper.c:1796
+#: lib/libdevmapper.c:1800 lib/libdevmapper.c:1806
 msgid "Requested automatic recalculation of integrity tags is not supported."
 msgstr "不支持请求的自动重新计算完整性标记。"
 
-#: lib/libdevmapper.c:1802 lib/libdevmapper.c:1856 lib/libdevmapper.c:1859
-#: lib/luks2/luks2_json_metadata.c:2799
+#: lib/libdevmapper.c:1812 lib/libdevmapper.c:1866 lib/libdevmapper.c:1869
+#: lib/luks2/luks2_json_metadata.c:2931
 msgid "Discard/TRIM is not supported."
 msgstr "不支持 Discard/TRIM。"
 
-#: lib/libdevmapper.c:1808
+#: lib/libdevmapper.c:1818
 msgid "Requested dm-integrity bitmap mode is not supported."
 msgstr "不支持请求的 dm-integrity 位图模式。"
 
-#: lib/libdevmapper.c:1814
+#: lib/libdevmapper.c:1824
 msgid "Requested dm-integrity inline mode is not supported."
 msgstr "不支持请求的 dm-integrity 内联模式。"
 
-#: lib/libdevmapper.c:2870
+#: lib/libdevmapper.c:2888
 #, c-format
 msgid "Failed to query dm-%s segment."
 msgstr "未能查询 dm-%s 段。"
@@ -144,7 +144,7 @@ msgstr "无法初始化加密随机数生成器后端。"
 msgid "Cannot initialize crypto backend."
 msgstr "无法初始化加密后端。"
 
-#: lib/setup.c:308 lib/setup.c:2769 lib/verity/verity.c:109
+#: lib/setup.c:308 lib/setup.c:2827 lib/verity/verity.c:109
 #, c-format
 msgid "Hash algorithm %s not supported."
 msgstr "不支持哈希算法 %s。"
@@ -158,7 +158,7 @@ msgstr "密钥处理错误（使用散列 %s）。"
 msgid "Cannot determine device type. Incompatible activation of device?"
 msgstr "无法确定设备类型。不兼容的设备激活？"
 
-#: lib/setup.c:398 lib/setup.c:4177
+#: lib/setup.c:398 lib/setup.c:4306
 msgid "This operation is supported only for LUKS device."
 msgstr "此操作只适用 LUKS 设备。"
 
@@ -166,7 +166,7 @@ msgstr "此操作只适用 LUKS 设备。"
 msgid "This operation is supported only for LUKS2 device."
 msgstr "此操作只适用 LUKS2 设备。"
 
-#: lib/setup.c:492 lib/luks2/luks2_reencrypt.c:3102
+#: lib/setup.c:492 lib/luks2/luks2_reencrypt.c:3125
 msgid "All key slots full."
 msgstr "密钥槽全都满了。"
 
@@ -180,7 +180,7 @@ msgstr "密钥槽 %d 无效，请选择 0 到 %d 间的数字。"
 msgid "Key slot %d is full, please select another one."
 msgstr "密钥槽 %d 满了，请选择另一个。"
 
-#: lib/setup.c:534 lib/setup.c:3878
+#: lib/setup.c:534 lib/setup.c:3996
 msgid "Device size is not aligned to device logical block size."
 msgstr "设备的大小没有和设备逻辑块大小对齐。"
 
@@ -189,8 +189,8 @@ msgstr "设备的大小没有和设备逻辑块大小对齐。"
 msgid "Header detected but device %s is too small."
 msgstr "检测到标头但设备 %s 太小。"
 
-#: lib/setup.c:672 lib/setup.c:3763 lib/setup.c:5272
-#: lib/luks2/luks2_reencrypt.c:3949 lib/luks2/luks2_reencrypt.c:4438
+#: lib/setup.c:672 lib/setup.c:3881 lib/setup.c:5401
+#: lib/luks2/luks2_reencrypt.c:3977 lib/luks2/luks2_reencrypt.c:4496
 msgid "This operation is not supported for this device type."
 msgstr "不支持在这类设备上执行此操作。"
 
@@ -198,561 +198,575 @@ msgstr "不支持在这类设备上执行此操作。"
 msgid "Illegal operation with reencryption in-progress."
 msgstr "正在进行重加密中的非法操作。"
 
-#: lib/setup.c:809
+#: lib/setup.c:811
 msgid "Failed to rollback LUKS2 metadata in memory."
 msgstr "未能回滚内存中的 LUKS2 元数据。"
 
-#: lib/setup.c:896 lib/luks1/keymanage.c:236 lib/luks1/keymanage.c:514
-#: lib/luks2/luks2_json_metadata.c:1365 src/cryptsetup.c:1780
-#: src/cryptsetup.c:1964 src/cryptsetup.c:2019 src/cryptsetup.c:2217
-#: src/cryptsetup.c:2362 src/cryptsetup.c:2640 src/cryptsetup.c:2954
-#: src/cryptsetup.c:3022 src/utils_reencrypt.c:2284
-#: src/utils_reencrypt_luks1.c:1137 tokens/ssh/cryptsetup-ssh.c:72
+#: lib/setup.c:898 lib/luks1/keymanage.c:241 lib/luks1/keymanage.c:520
+#: lib/luks2/luks2_json_metadata.c:1477 src/cryptsetup.c:1834
+#: src/cryptsetup.c:2019 src/cryptsetup.c:2076 src/cryptsetup.c:2276
+#: src/cryptsetup.c:2421 src/cryptsetup.c:2699 src/cryptsetup.c:3017
+#: src/cryptsetup.c:3085 src/utils_reencrypt.c:2310
+#: src/utils_reencrypt_luks1.c:1150 tokens/ssh/cryptsetup-ssh.c:72
 #, c-format
 msgid "Device %s is not a valid LUKS device."
 msgstr "%s 不是有效的 LUKS 设备。"
 
-#: lib/setup.c:899 lib/luks1/keymanage.c:517
+#: lib/setup.c:901 lib/luks1/keymanage.c:523
 #, c-format
 msgid "Unsupported LUKS version %d."
 msgstr "不支持的 LUKS 版本 %d。"
 
-#: lib/setup.c:1273
+#: lib/setup.c:1303
 #, c-format
 msgid "No known cipher specification pattern detected for active device %s."
 msgstr "未在活动设备 %s 上探测到已知的加密方法标记特征。"
 
-#: lib/setup.c:1518 lib/setup.c:3510 lib/setup.c:3602 lib/setup.c:3614
-#: lib/setup.c:3786 lib/setup.c:5850
+#: lib/setup.c:1558 lib/setup.c:3628 lib/setup.c:3720 lib/setup.c:3732
+#: lib/setup.c:3904 lib/setup.c:5979
 #, c-format
 msgid "Device %s is not active."
 msgstr "设备 %s 未激活。"
 
-#: lib/setup.c:1535
+#: lib/setup.c:1575
 #, c-format
 msgid "Underlying device for crypt device %s disappeared."
 msgstr "加密设备 %s 下层的设备消失了。"
 
-#: lib/setup.c:1617
+#: lib/setup.c:1657
 msgid "Invalid plain crypt parameters."
 msgstr "无效的纯加密选项。"
 
-#: lib/setup.c:1622 lib/setup.c:2672
+#: lib/setup.c:1662 lib/setup.c:2723
 msgid "Invalid key size."
 msgstr "无效的密钥大小。"
 
-#: lib/setup.c:1627 lib/setup.c:2677 lib/setup.c:2882
+#: lib/setup.c:1667 lib/setup.c:2728 lib/setup.c:2940
 msgid "UUID is not supported for this crypt type."
 msgstr "此加密类型不支持 UUID。"
 
-#: lib/setup.c:1632 lib/setup.c:2682
+#: lib/setup.c:1672 lib/setup.c:2733
 msgid "Detached metadata device is not supported for this crypt type."
 msgstr "此 crypt 类型不支持分开的元数据设备。"
 
-#: lib/setup.c:1642 lib/setup.c:1890 lib/luks2/luks2_reencrypt.c:3035
-#: src/cryptsetup.c:1492 src/cryptsetup.c:3761
+#: lib/setup.c:1682 lib/setup.c:1936 lib/luks2/luks2_reencrypt.c:3058
+#: src/cryptsetup.c:1546 src/cryptsetup.c:3824
 msgid "Unsupported encryption sector size."
 msgstr "不支持的加密扇区大小。"
 
-#: lib/setup.c:1650 lib/setup.c:1919 lib/setup.c:3872
+#: lib/setup.c:1690 lib/setup.c:1965 lib/setup.c:3990
 msgid "Device size is not aligned to requested sector size."
 msgstr "设备的大小没有和请求的扇区大小对齐。"
 
-#: lib/setup.c:1702 lib/setup.c:1954 lib/setup.c:2331
+#: lib/setup.c:1742 lib/setup.c:2000 lib/setup.c:2377
 msgid "Can't format LUKS without device."
 msgstr "无法在没有设备的情况下格式化 LUKS。"
 
-#: lib/setup.c:1707 lib/setup.c:1959
+#: lib/setup.c:1747 lib/setup.c:2005
 #, c-format
 msgid "Zoned device %s cannot be used for LUKS header."
 msgstr "分区 zoned 设备 %s 不能用于 LUKS 标头。"
 
-#: lib/setup.c:1714 lib/setup.c:1966 lib/setup.c:2337
+#: lib/setup.c:1754 lib/setup.c:2012 lib/setup.c:2383
 msgid "Requested data alignment is not compatible with data offset."
 msgstr "请求的数据对齐量与数据偏移量不兼容。"
 
-#: lib/setup.c:1754 lib/setup.c:1984
+#: lib/setup.c:1759 lib/luks1/keymanage.c:766
+msgid "Data offset is too large for LUKS1 header."
+msgstr "对于 LUKS1 标头而言，数据偏移量过大。"
+
+#: lib/setup.c:1799 lib/setup.c:2030
 msgid "WARNING: DAX device can corrupt data as it does not guarantee atomic sector updates.\n"
 msgstr "警告：DAX 设备可能会损坏数据，因为它不保证原子扇区更新。\n"
 
-#: lib/setup.c:1792 lib/setup.c:2091 lib/setup.c:2112 lib/setup.c:2520
-#: lib/setup.c:2567 lib/setup.c:2899
+#: lib/setup.c:1837 lib/setup.c:2137 lib/setup.c:2158 lib/setup.c:2561
+#: lib/setup.c:2618 lib/setup.c:2957
 #, c-format
 msgid "Cannot wipe header on device %s."
 msgstr "无法将设备 %s 上的标头擦除。"
 
-#: lib/setup.c:1805 lib/setup.c:2164
+#: lib/setup.c:1850 lib/setup.c:2210
 #, c-format
 msgid "Device %s is too small for activation, there is no remaining space for data.\n"
 msgstr "设备%s太小而无法激活：没有剩下空间给数据。\n"
 
-#: lib/setup.c:1846
+#: lib/setup.c:1874
+#, c-format
+msgid "Cipher %s-%s requires authenticated integrity mode."
+msgstr "加密方法 %s-%s 需要经认证的完整性模式。"
+
+#: lib/setup.c:1898 lib/luks2/luks2_json_metadata.c:2824
 msgid "Volume key is too small for encryption with integrity extensions."
 msgstr "卷密钥对于带完整性校验扩展的加密而言过小。"
 
-#: lib/setup.c:1850
+#: lib/setup.c:1902
 msgid "Integrity key size is too small."
 msgstr "完整性校验密钥大小过小。"
 
-#: lib/setup.c:1859
+#: lib/setup.c:1907
 #, c-format
-msgid "Cipher %s-%s (key size %zd bits) is not available."
-msgstr "加密方法 %s-%s（%zd 位密钥）不可用。"
+msgid "Cipher %s-%s (key size %zd bits) is not recognized as a known authenticated cipher, activation could fail."
+msgstr "加密方法 %s-%s（%zd 位密钥）未被识别为已知的认证加密方法，激活可能会失败。"
 
-#: lib/setup.c:1900
+#: lib/setup.c:1946
 msgid "WARNING: The device activation will fail, dm-crypt is missing support for requested encryption sector size.\n"
 msgstr "警告：设备激活将会失败，dm-crypt 不支持请求的加密扇区大小。\n"
 
-#: lib/setup.c:2094 lib/setup.c:2461 lib/setup.c:2523 lib/utils_device.c:906
-#: lib/luks1/keyencryption.c:245 lib/luks2/luks2_reencrypt.c:3074
-#: lib/luks2/luks2_reencrypt.c:4498
+#: lib/setup.c:2140 lib/setup.c:2507 lib/setup.c:2564 lib/utils_device.c:939
+#: lib/luks1/keyencryption.c:245 lib/luks2/luks2_reencrypt.c:3097
+#: lib/luks2/luks2_reencrypt.c:4556
 #, c-format
 msgid "Device %s is too small."
 msgstr "设备 %s 太小。"
 
-#: lib/setup.c:2105 lib/setup.c:2144 lib/setup.c:2560 lib/setup.c:2618
+#: lib/setup.c:2151 lib/setup.c:2190 lib/setup.c:2611 lib/setup.c:2669
 #, c-format
 msgid "Cannot format device %s in use."
 msgstr "无法格式化正在使用的设备 %s。"
 
-#: lib/setup.c:2108 lib/setup.c:2147 lib/setup.c:2563 lib/setup.c:2621
+#: lib/setup.c:2154 lib/setup.c:2193 lib/setup.c:2614 lib/setup.c:2672
 #, c-format
 msgid "Cannot format device %s, permission denied."
 msgstr "无法格式化设备 %s，权限被拒绝。"
 
-#: lib/setup.c:2132 lib/setup.c:2590 lib/setup.c:2972
+#: lib/setup.c:2178 lib/setup.c:2641 lib/setup.c:3030
 #, c-format
 msgid "Cannot format integrity for device %s."
 msgstr "无法格式化设备 %s 的完整性。"
 
-#: lib/setup.c:2151 lib/setup.c:2629
+#: lib/setup.c:2197 lib/setup.c:2680
 #, c-format
 msgid "Cannot format device %s."
 msgstr "无法格式化设备 %s。"
 
-#: lib/setup.c:2194
+#: lib/setup.c:2240
 msgid "Cannot get OPAL alignment parameters."
 msgstr "无法获取 OPAL 对齐参数。"
 
-#: lib/setup.c:2206
+#: lib/setup.c:2252
 msgid "Bogus OPAL logical block size."
 msgstr "伪造的 OPAL 逻辑块大小。"
 
-#: lib/setup.c:2211 lib/luks2/hw_opal/hw_opal.c:305
+#: lib/setup.c:2257 lib/luks2/hw_opal/hw_opal.c:315
 msgid "Bogus OPAL logical block size differs from device block size."
 msgstr "伪造的 OPAL 逻辑块大小与设备块大小不同。"
 
-#: lib/setup.c:2217
+#: lib/setup.c:2263
 msgid "Requested data offset is not compatible with OPAL block size."
 msgstr "请求的数据偏移量与 OPAL 块大小不兼容。"
 
-#: lib/setup.c:2224
+#: lib/setup.c:2270
 msgid "Requested data alignment is not compatible with OPAL alignment."
 msgstr "请求的数据对齐量与 OPAL 对齐量不兼容。"
 
-#: lib/setup.c:2244
+#: lib/setup.c:2290
 msgid "Data offset does not satisfy OPAL alignment requirements."
 msgstr "数据偏移量不满足 OPAL 对齐要求。"
 
-#: lib/setup.c:2257
+#: lib/setup.c:2303
 msgid "Requested data alignment does not satisfy locking range alignment requirements."
 msgstr "请求的数据对齐量不满足锁定范围对齐要求。"
 
-#: lib/setup.c:2471
+#: lib/setup.c:2517
 #, c-format
 msgid "Compensating device size by %<PRIu64> sectors to align it with OPAL alignment granularity."
 msgstr "将设备大小补偿%<PRIu64>，以和OPAL对齐量达成一致。"
 
-#: lib/setup.c:2531 lib/setup.c:4260 lib/setup.c:4466 lib/utils_wipe.c:356
-#: lib/luks2/luks2_json_metadata.c:2742 lib/luks2/luks2_json_metadata.c:3017
+#: lib/setup.c:2572 lib/setup.c:4389 lib/setup.c:4595 lib/utils_wipe.c:371
+#: lib/luks2/luks2_json_metadata.c:2865 lib/luks2/luks2_json_metadata.c:3149
 #, c-format
 msgid "Failed to acquire OPAL lock on device %s."
 msgstr "未能获取设备 %s 上的 OPAL 锁。"
 
-#: lib/setup.c:2541
+#: lib/setup.c:2582
 msgid "Incorrect OPAL Admin key."
 msgstr "OPAL 管理员密钥不正确。"
 
-#: lib/setup.c:2543
+#: lib/setup.c:2584
 msgid "Cannot setup OPAL segment."
 msgstr "无法设置 OPAL 段。"
 
-#: lib/setup.c:2625
+#: lib/setup.c:2676
 #, c-format
 msgid "Cannot format device %s, OPAL device seems to be fully write-protected now."
 msgstr "无法格式化设备%s。OPAL 设备现在似乎完全写保护。"
 
-#: lib/setup.c:2627
+#: lib/setup.c:2678
 msgid "This is perhaps a bug in firmware. Run OPAL PSID reset and reconnect for recovery."
 msgstr "这可能是固件中的一个设计错误。运行 OPAL PSID reset（重置）并重新连接以进行恢复。"
 
-#: lib/setup.c:2647
+#: lib/setup.c:2698
 #, c-format
 msgid "Locking range %d reset on device %s failed."
 msgstr "在设备 %2$s 上重置锁定范围 %1$d 失败。"
 
-#: lib/setup.c:2667
+#: lib/setup.c:2718
 msgid "Can't format LOOPAES without device."
 msgstr "无法在没有设备的情况下格式化 LOOPAES。"
 
-#: lib/setup.c:2712
+#: lib/setup.c:2763
 msgid "Can't format VERITY without device."
 msgstr "无法在没有设备的情况下格式化 VERIFY。"
 
-#: lib/setup.c:2723 lib/verity/verity.c:88
+#: lib/setup.c:2774 lib/verity/verity.c:88
 #, c-format
 msgid "Unsupported VERITY hash type %d."
 msgstr "不支持的 VERITY 哈希类型 %d。"
 
-#: lib/setup.c:2729 lib/verity/verity.c:96
+#: lib/setup.c:2780 lib/verity/verity.c:96
 msgid "Unsupported VERITY block size."
 msgstr "不支持的 VERITY 块大小。"
 
-#: lib/setup.c:2734 lib/verity/verity.c:61
+#: lib/setup.c:2785 lib/verity/verity.c:61
 msgid "Unsupported VERITY hash offset."
 msgstr "不支持的 VERITY 哈希偏移量。"
 
-#: lib/setup.c:2739
+#: lib/setup.c:2790
 msgid "Unsupported VERITY FEC offset."
 msgstr "不支持的 VERITY 哈希偏移量。"
 
-#: lib/setup.c:2763
+#: lib/setup.c:2797
+msgid "Unsupported VERITY salt size."
+msgstr "不支持的 VERITY 盐大小。"
+
+#: lib/setup.c:2821
 msgid "Data area overlaps with hash area."
 msgstr "数据区域重叠覆盖了哈希区域。"
 
-#: lib/setup.c:2788
+#: lib/setup.c:2846
 msgid "Hash area overlaps with FEC area."
 msgstr "哈希区域重叠覆盖了 FEC 区域。"
 
-#: lib/setup.c:2795
+#: lib/setup.c:2853
 msgid "Data area overlaps with FEC area."
 msgstr "数据区域重叠覆盖了 FEC 区域。"
 
-#: lib/setup.c:2887
+#: lib/setup.c:2945
 msgid "Integrity key size mismatch."
 msgstr "完整性校验密钥大小不匹配。"
 
-#: lib/setup.c:2938
+#: lib/setup.c:2996
 #, c-format
 msgid "WARNING: Requested tag size %d bytes differs from %s size output (%d bytes).\n"
 msgstr "警告：请求的标签大小 %d 字节与 %s 大小输出（%d 字节）不同。\n"
 
-#: lib/setup.c:3051 lib/setup.c:3153
+#: lib/setup.c:3109 lib/setup.c:3211
 #, c-format
 msgid "Unknown or unsupported device type %s requested."
 msgstr "请求了未知或不支持的设备类型 %s。"
 
-#: lib/setup.c:3067
+#: lib/setup.c:3125
 #, c-format
 msgid "Device %s does not provide inline integrity data fields."
 msgstr "设备 %s 未提供内联完整性数据字段。"
 
-#: lib/setup.c:3073
+#: lib/setup.c:3131
 #, c-format
 msgid "Inline tag size %<PRIu32> [bytes] is larger than %<PRIu32> provided by device %s."
 msgstr "内联标签大小 %1$<PRIu32> [字节] 大于设备 %3$s 提供的 %2$<PRIu32>。"
 
-#: lib/setup.c:3088
+#: lib/setup.c:3146
 #, c-format
 msgid "Sector must be the same as device hardware sector (%zu bytes)."
 msgstr "扇区必须与设备硬件扇区（%zu 字节）一致。"
 
-#: lib/setup.c:3518 lib/setup.c:3607 lib/setup.c:3620
+#: lib/setup.c:3636 lib/setup.c:3725 lib/setup.c:3738
 #, c-format
 msgid "Unsupported parameters on device %s."
 msgstr "不支持设备 %s 上的参数。"
 
-#: lib/setup.c:3524 lib/setup.c:3627 lib/luks2/luks2_reencrypt.c:2929
-#: lib/luks2/luks2_reencrypt.c:3198 lib/luks2/luks2_reencrypt.c:3595
+#: lib/setup.c:3642 lib/setup.c:3745 lib/luks2/luks2_reencrypt.c:2952
+#: lib/luks2/luks2_reencrypt.c:3221 lib/luks2/luks2_reencrypt.c:3618
 #, c-format
 msgid "Mismatching parameters on device %s."
 msgstr "设备 %s 上的参数不匹配。"
 
-#: lib/setup.c:3650
+#: lib/setup.c:3768
 msgid "Crypt devices mismatch."
 msgstr "Crypt（加密）设备不匹配。"
 
-#: lib/setup.c:3682 lib/setup.c:3687 lib/luks2/luks2_reencrypt.c:2413
-#: lib/luks2/luks2_reencrypt.c:2945 lib/luks2/luks2_reencrypt.c:4237
+#: lib/setup.c:3800 lib/setup.c:3805 lib/luks2/luks2_reencrypt.c:2436
+#: lib/luks2/luks2_reencrypt.c:2968 lib/luks2/luks2_reencrypt.c:4286
 #, c-format
 msgid "Failed to reload device %s."
 msgstr "重新加载设备 %s 失败。"
 
-#: lib/setup.c:3693 lib/setup.c:3699 lib/luks2/luks2_reencrypt.c:2383
-#: lib/luks2/luks2_reencrypt.c:2390 lib/luks2/luks2_reencrypt.c:2959
+#: lib/setup.c:3811 lib/setup.c:3817 lib/luks2/luks2_reencrypt.c:2406
+#: lib/luks2/luks2_reencrypt.c:2413 lib/luks2/luks2_reencrypt.c:2982
 #, c-format
 msgid "Failed to suspend device %s."
 msgstr "挂起设备 %s 失败。"
 
-#: lib/setup.c:3705 lib/luks2/luks2_reencrypt.c:2397
-#: lib/luks2/luks2_reencrypt.c:2980 lib/luks2/luks2_reencrypt.c:4150
-#: lib/luks2/luks2_reencrypt.c:4241
+#: lib/setup.c:3823 lib/luks2/luks2_reencrypt.c:2420
+#: lib/luks2/luks2_reencrypt.c:3003 lib/luks2/luks2_reencrypt.c:4179
+#: lib/luks2/luks2_reencrypt.c:4290
 #, c-format
 msgid "Failed to resume device %s."
 msgstr "恢复设备 %s 失败。"
 
-#: lib/setup.c:3720
+#: lib/setup.c:3838
 #, c-format
 msgid "Fatal error while reloading device %s (on top of device %s)."
 msgstr "重新加载设备 %s（在设备 %s 之上）时出现致命错误。"
 
-#: lib/setup.c:3723 lib/setup.c:3725
+#: lib/setup.c:3841 lib/setup.c:3843
 #, c-format
 msgid "Failed to switch device %s to dm-error."
 msgstr "未能将设备 %s 切换到 dm-error。"
 
-#: lib/setup.c:3768
+#: lib/setup.c:3886
 msgid "Can not resize LUKS2 device with static size."
 msgstr "无法用静态大小改变 LUKS2 设备的大小。"
 
-#: lib/setup.c:3773
+#: lib/setup.c:3891
 msgid "Resize of LUKS2 device with integrity protection is not supported."
 msgstr "不支持调整带完整性保护的 LUKS2 设备的大小。"
 
-#: lib/setup.c:3819
+#: lib/setup.c:3937
 msgid "Cannot resize loop device."
 msgstr "无法改变回环设备大小。"
 
-#: lib/setup.c:3863
+#: lib/setup.c:3981
 msgid "WARNING: Maximum size already set or kernel doesn't support resize.\n"
 msgstr "警告：已设置到最大大小或内核不支持调整大小。\n"
 
-#: lib/setup.c:3929
+#: lib/setup.c:4052
 msgid "Resize failed, the kernel doesn't support it."
 msgstr "改变大小失败，内核不支持此操作。"
 
-#: lib/setup.c:3961
+#: lib/setup.c:4084
 msgid "Do you really want to change UUID of device?"
 msgstr "你真的想改变设备的 UUID 吗？"
 
-#: lib/setup.c:4053
+#: lib/setup.c:4174 lib/setup.c:4182
 msgid "Header backup file does not contain compatible LUKS header."
 msgstr "标头备份文件不包含兼容的 LUKS 标头。"
 
-#: lib/setup.c:4160
+#: lib/setup.c:4289
 #, c-format
 msgid "Volume %s is not active."
 msgstr "卷 %s 未激活。"
 
-#: lib/setup.c:4215
+#: lib/setup.c:4344
 #, c-format
 msgid "Volume %s is already suspended."
 msgstr "卷 %s 已挂起。"
 
-#: lib/setup.c:4241
+#: lib/setup.c:4370
 #, c-format
 msgid "Suspend is not supported for device %s."
 msgstr "设备 %s 不支持挂起。"
 
-#: lib/setup.c:4243 lib/setup.c:4251
+#: lib/setup.c:4372 lib/setup.c:4380
 #, c-format
 msgid "Error during suspending device %s."
 msgstr "挂起设备 %s 时出错。"
 
-#: lib/setup.c:4266
+#: lib/setup.c:4395
 #, c-format
 msgid "Device %s was suspended but hardware OPAL device cannot be locked."
 msgstr "设备 %s 已挂起，但无法锁定硬件 OPAL 设备。"
 
-#: lib/setup.c:4297 lib/setup.c:4491
+#: lib/setup.c:4426 lib/setup.c:4620
 #, c-format
 msgid "Resume is not supported for device %s."
 msgstr "设备 %s 不支持恢复。"
 
-#: lib/setup.c:4299 lib/setup.c:4481 lib/setup.c:4493
+#: lib/setup.c:4428 lib/setup.c:4610 lib/setup.c:4622
 #, c-format
 msgid "Error during resuming device %s."
 msgstr "恢复设备 %s 时出错。"
 
-#: lib/setup.c:4335
+#: lib/setup.c:4464
 msgid "Failed to unlink volume key from user specified keyring."
 msgstr "未能在用户指定的密钥环移除卷密钥链接。"
 
-#: lib/setup.c:4457 lib/setup.c:5637
+#: lib/setup.c:4586 lib/setup.c:5766
 msgid "Failed to link volume key in user defined keyring."
 msgstr "未能在用户指定的密钥环链入卷密钥。"
 
-#: lib/setup.c:4556 src/cryptsetup.c:2722
+#: lib/setup.c:4685 src/cryptsetup.c:2781
 #, c-format
 msgid "Volume %s is not suspended."
 msgstr "卷 %s 未挂起。"
 
-#: lib/setup.c:4667 lib/setup.c:7310 lib/setup.c:7332 src/cryptsetup.c:1856
-#: src/cryptsetup.c:2260 src/cryptsetup.c:2278 src/utils_reencrypt.c:306
-#: src/utils_reencrypt.c:1969
+#: lib/setup.c:4796 lib/setup.c:7443 lib/setup.c:7465 src/cryptsetup.c:1910
+#: src/cryptsetup.c:2319 src/cryptsetup.c:2337 src/utils_reencrypt.c:306
+#: src/utils_reencrypt.c:1995
 msgid "Volume key does not match the volume."
 msgstr "卷密钥与卷不匹配。"
 
-#: lib/setup.c:4821
+#: lib/setup.c:4950
 msgid "Failed to swap new key slot."
 msgstr "交换新密钥槽失败。"
 
-#: lib/setup.c:4919
+#: lib/setup.c:5048
 #, c-format
 msgid "Key slot %d is invalid."
 msgstr "密钥槽 %d 无效。"
 
-#: lib/setup.c:4925 src/cryptsetup.c:1977 src/cryptsetup.c:2437
-#: src/cryptsetup.c:3122 src/cryptsetup.c:3182
+#: lib/setup.c:5054 src/cryptsetup.c:2032 src/cryptsetup.c:2496
+#: src/cryptsetup.c:3185 src/cryptsetup.c:3245
 #, c-format
 msgid "Keyslot %d is not active."
 msgstr "密钥槽 %d 未激活。"
 
-#: lib/setup.c:4944
+#: lib/setup.c:5073
 msgid "Device header overlaps with data area."
 msgstr "设备标头与数据区域重叠。"
 
-#: lib/setup.c:5165
+#: lib/setup.c:5294
 msgid "Reencryption in-progress. Cannot activate device."
 msgstr "正在重新加密。无法激活设备。"
 
-#: lib/setup.c:5167 lib/luks2/luks2_json_metadata.c:2913
-#: lib/luks2/luks2_reencrypt.c:3726
+#: lib/setup.c:5296 lib/luks2/luks2_json_metadata.c:3045
+#: lib/luks2/luks2_reencrypt.c:3749
 msgid "Failed to get reencryption lock."
 msgstr "获取重加密锁失败。"
 
-#: lib/setup.c:5189
+#: lib/setup.c:5318
 msgid "LUKS2 reencryption recovery using volume key(s) failed."
 msgstr "使用卷密钥进行 LUKS2 重加密恢复失败。"
 
-#: lib/setup.c:5325
+#: lib/setup.c:5454
 #, c-format
 msgid "Device %s already exists."
 msgstr "设备 %s 已存在。"
 
-#: lib/setup.c:5332
+#: lib/setup.c:5461
 #, c-format
 msgid "Cannot use device %s, name is invalid or still in use."
 msgstr "无法使用设备 %s，名称无效或它正被使用。"
 
-#: lib/setup.c:5344
+#: lib/setup.c:5473
 msgid "Reencryption volume keys do not match the volume."
 msgstr "重新加密卷密钥与卷不匹配。"
 
-#: lib/setup.c:5361
+#: lib/setup.c:5490
 msgid "Incorrect volume key specified for plain device."
 msgstr "为普通设备指定的卷密钥有误。"
 
-#: lib/setup.c:5387 lib/setup.c:5448
+#: lib/setup.c:5516 lib/setup.c:5577
 msgid "Device type is not properly initialized."
 msgstr "设备类型未正确初始化。"
 
-#: lib/setup.c:5486
+#: lib/setup.c:5615
 msgid "Kernel keyring is not supported by the kernel."
 msgstr "该内核不支持内核密钥环。"
 
-#: lib/setup.c:5490
+#: lib/setup.c:5619
 msgid "Kernel keyring missing: required for passing signature to kernel."
 msgstr "缺少内核密钥环：此为将签名传递给内核所必需。"
 
-#: lib/setup.c:5545
+#: lib/setup.c:5674
 #, c-format
 msgid "Cannot use keyring key %s."
 msgstr "无法使用密钥环密钥 %s。"
 
-#: lib/setup.c:5758
+#: lib/setup.c:5887
 msgid "Incorrect root hash specified for verity device."
 msgstr "为 verity 设备指定的根 hash 不正确。"
 
-#: lib/setup.c:5799 lib/setup.c:5824
+#: lib/setup.c:5928 lib/setup.c:5953
 msgid "OPAL does not support deferred deactivation."
 msgstr "OPAL 不支持延迟停用。"
 
-#: lib/setup.c:5814 lib/setup.c:5845 lib/luks2/luks2_json_metadata.c:2978
+#: lib/setup.c:5943 lib/setup.c:5974 lib/luks2/luks2_json_metadata.c:3110
 #: src/utils_reencrypt.c:89
 #, c-format
 msgid "Device %s is still in use."
 msgstr "设备 %s 仍在使用。"
 
-#: lib/setup.c:5832
+#: lib/setup.c:5961
 #, c-format
 msgid "Could not cancel deferred remove from device %s."
 msgstr "无法取消从设备 %s 的延迟删除。"
 
-#: lib/setup.c:5854
+#: lib/setup.c:5983
 #, c-format
 msgid "Invalid device %s."
 msgstr "设备 %s 无效。"
 
-#: lib/setup.c:6001
+#: lib/setup.c:6130 lib/setup.c:6199
 msgid "Volume key buffer too small."
 msgstr "卷密钥缓冲区太小。"
 
-#: lib/setup.c:6012
+#: lib/setup.c:6141
 msgid "Cannot retrieve volume key for LUKS2 device."
 msgstr "无法获取 LUKS2 设备的卷密钥。"
 
-#: lib/setup.c:6021
+#: lib/setup.c:6150
 msgid "Cannot retrieve volume key for LUKS1 device."
 msgstr "无法获取 LUKS1 普通设备的卷密钥。"
 
-#: lib/setup.c:6035
+#: lib/setup.c:6164
 msgid "Cannot retrieve volume key for plain device."
 msgstr "无法获取普通（plain）设备的卷密钥。"
 
-#: lib/setup.c:6043
+#: lib/setup.c:6172
 msgid "Cannot retrieve root hash for verity device."
 msgstr "无法获取 verity 设备的根哈希。"
 
-#: lib/setup.c:6052
+#: lib/setup.c:6181
 msgid "Cannot retrieve volume key for BITLK device."
 msgstr "无法获取 BITLK 设备的卷密钥。"
 
-#: lib/setup.c:6057
+#: lib/setup.c:6186
 msgid "Cannot retrieve volume key for FVAULT2 device."
 msgstr "无法获取 FVAULT2 设备的卷密钥。"
 
-#: lib/setup.c:6059
+#: lib/setup.c:6188
 #, c-format
 msgid "This operation is not supported for %s crypt device."
 msgstr "不支持在 %s 加密设备上执行此操作。"
 
-#: lib/setup.c:6244 lib/setup.c:6255
+#: lib/setup.c:6379 lib/setup.c:6390
 msgid "Dump operation is not supported for this device type."
 msgstr "不支持在此类设备上执行导出操作。"
 
-#: lib/setup.c:6635
+#: lib/setup.c:6768
 #, c-format
 msgid "Data offset is not multiple of %u bytes."
 msgstr "数据偏移量不是 %u 个字节的倍数。"
 
-#: lib/setup.c:6943
+#: lib/setup.c:7076
 #, c-format
 msgid "Cannot convert device %s which is still in use."
 msgstr "无法转换正在使用的设备 %s。"
 
-#: lib/setup.c:7251 lib/setup.c:7406
+#: lib/setup.c:7384 lib/setup.c:7539
 #, c-format
 msgid "Failed to assign keyslot %u as the new volume key."
 msgstr "将密钥槽 %u 指定为新卷密钥的操作失败。"
 
-#: lib/setup.c:7275
+#: lib/setup.c:7408
 msgid "Failed to initialize default LUKS2 keyslot parameters."
 msgstr "初始化默认 LUKS2 密钥槽参数失败。"
 
-#: lib/setup.c:7281
+#: lib/setup.c:7414
 #, c-format
 msgid "Failed to assign keyslot %d to digest."
 msgstr "未能将密钥槽 %d 分配给摘要。"
 
-#: lib/setup.c:7523
+#: lib/setup.c:7656
 msgid "Cannot add key slot, all slots disabled and no volume key provided."
 msgstr "无法添加密钥槽，所有密钥槽已禁用且未提供卷密钥。"
 
-#: lib/setup.c:7611 lib/setup.c:7626 lib/verity/verity.c:333
+#: lib/setup.c:7780 lib/setup.c:7802 lib/setup.c:7818 lib/setup.c:7823
+#: lib/verity/verity.c:327
 msgid "Failed to load key in kernel keyring."
 msgstr "在内核密钥环中加载密钥失败。"
 
-#: lib/setup.c:7807
+#: lib/setup.c:8048
 #, c-format
 msgid "Could not find keyring described by \"%s\"."
 msgstr "找不到“%s”描述的密钥环。"
 
-#: lib/setup.c:7872
+#: lib/setup.c:8113
 msgid "Failed to acquire global memory-hard access serialization lock."
 msgstr "未能获取全局内存困难访问序列化锁。"
 
-#: lib/utils.c:205 lib/tcrypt/tcrypt.c:488
+#: lib/utils.c:205 lib/tcrypt/tcrypt.c:492
 msgid "Failed to open key file."
 msgstr "打开 (open) 密钥文件失败。"
 
@@ -791,7 +805,7 @@ msgid "Cannot read requested amount of data."
 msgstr "无法读取请求量的数据。"
 
 #: lib/utils_device.c:207 lib/utils_storage_wrappers.c:99
-#: lib/luks1/keyencryption.c:79 src/utils_reencrypt.c:2257
+#: lib/luks1/keyencryption.c:79 src/utils_reencrypt.c:2283
 #, c-format
 msgid "Device %s does not exist or access denied."
 msgstr "设备 %s 不存在或访问被拒绝。"
@@ -801,50 +815,50 @@ msgstr "设备 %s 不存在或访问被拒绝。"
 msgid "Device %s is not compatible."
 msgstr "设备 %s 不兼容。"
 
-#: lib/utils_device.c:546
+#: lib/utils_device.c:578
 #, c-format
 msgid "Ignoring bogus optimal-io size for data device (%u bytes)."
 msgstr "忽略数据设备的虚假最佳 IO 大小（%u 字节）。"
 
-#: lib/utils_device.c:711
+#: lib/utils_device.c:744
 #, c-format
 msgid "Cannot grow %s to %<PRIu64> bytes (%s)."
 msgstr "无法将 %s 增大到 %<PRIu64> 字节（%s）。"
 
-#: lib/utils_device.c:717
+#: lib/utils_device.c:750
 #, c-format
 msgid "Device %s is too small. Need at least %<PRIu64> bytes."
 msgstr "设备 %s 过小。（需要至少 %<PRIu64> 字节。）"
 
-#: lib/utils_device.c:798
+#: lib/utils_device.c:831
 #, c-format
 msgid "Cannot use device %s which is in use (already mapped or mounted)."
 msgstr "无法使用正被使用的设备 %s（已被映射或挂载）。"
 
-#: lib/utils_device.c:802
+#: lib/utils_device.c:835
 #, c-format
 msgid "Cannot use device %s, permission denied."
 msgstr "无法使用设备 %s，权限被拒绝。"
 
-#: lib/utils_device.c:805
+#: lib/utils_device.c:838
 #, c-format
 msgid "Cannot get info about device %s."
 msgstr "无法获取有关设备 %s 的信息。"
 
-#: lib/utils_device.c:828
+#: lib/utils_device.c:861
 msgid "Cannot use a loopback device, running as non-root user."
 msgstr "无法使用回环设备，正作为非 root 用户运行。"
 
-#: lib/utils_device.c:839
+#: lib/utils_device.c:872
 msgid "Attaching loopback device failed (loop device with autoclear flag is required)."
 msgstr "连接回环设备失败（需要有 autoclear 旗标的回环设备）。"
 
-#: lib/utils_device.c:887
+#: lib/utils_device.c:920
 #, c-format
 msgid "Requested offset is beyond real size of device %s."
 msgstr "请求的偏移量超出设备 %s 的真实大小。"
 
-#: lib/utils_device.c:895
+#: lib/utils_device.c:928
 #, c-format
 msgid "Device %s has zero size."
 msgstr "设备 %s 大小为零。"
@@ -907,16 +921,16 @@ msgstr "请求的 PBKDF 并行线程数不能为零。"
 msgid "Only PBKDF2 is supported in FIPS mode."
 msgstr "FIPS 模式仅支持 PBKDF2。"
 
-#: lib/utils_benchmark.c:171
+#: lib/utils_benchmark.c:175
 msgid "PBKDF benchmark disabled but iterations not set."
 msgstr "PBKDF 基准测试已禁用，但未设置迭代数。"
 
-#: lib/utils_benchmark.c:190
+#: lib/utils_benchmark.c:194
 #, c-format
 msgid "Not compatible PBKDF2 options (using hash algorithm %s)."
 msgstr "PBKDF2 选项不兼容（正在使用哈希算法 %s）。"
 
-#: lib/utils_benchmark.c:210
+#: lib/utils_benchmark.c:214
 msgid "Not compatible PBKDF options."
 msgstr "PBKDF2 选项不兼容。"
 
@@ -930,21 +944,21 @@ msgstr "锁定中止。锁定路径 %s/%s 不可用（不是一个目录或缺�
 msgid "Locking aborted. The locking path %s/%s is unusable (%s is not a directory)."
 msgstr "锁定中止。锁定路径 %s/%s 不可用（%s 不是目录）。"
 
-#: lib/utils_wipe.c:143 lib/utils_wipe.c:218 src/utils_reencrypt_luks1.c:700
-#: src/utils_reencrypt_luks1.c:793
+#: lib/utils_wipe.c:143 lib/utils_wipe.c:219 src/utils_reencrypt_luks1.c:713
+#: src/utils_reencrypt_luks1.c:806
 msgid "Cannot seek to device offset."
 msgstr "无法寻找到设备偏移位置。"
 
-#: lib/utils_wipe.c:240
+#: lib/utils_wipe.c:242
 #, c-format
 msgid "Device wipe error, offset %<PRIu64>."
 msgstr "设备擦除错误，偏移量%<PRIu64>。"
 
-#: lib/utils_wipe.c:332
+#: lib/utils_wipe.c:335
 msgid "Incorrect OPAL PSID."
 msgstr "不正确的 OPAL PSID。"
 
-#: lib/utils_wipe.c:334
+#: lib/utils_wipe.c:337
 msgid "Cannot erase OPAL device."
 msgstr "无法擦除 OPAL 设备。"
 
@@ -965,9 +979,9 @@ msgstr "XTS 模式的密钥大小必须是 256 或 512 位。"
 msgid "Cipher specification should be in [cipher]-[mode]-[iv] format."
 msgstr "加密算法表示应采用 [cipher]-[mode]-[iv] 格式。"
 
-#: lib/luks1/keyencryption.c:85 lib/luks1/keymanage.c:353
-#: lib/luks1/keymanage.c:664 lib/luks1/keymanage.c:1132
-#: lib/luks2/luks2_json_metadata.c:1518 lib/luks2/luks2_keyslot.c:711
+#: lib/luks1/keyencryption.c:85 lib/luks1/keymanage.c:358
+#: lib/luks1/keymanage.c:674 lib/luks1/keymanage.c:1158
+#: lib/luks2/luks2_json_metadata.c:1622 lib/luks2/luks2_keyslot.c:719
 #, c-format
 msgid "Cannot write to device %s, permission denied."
 msgstr "无法写入到设备 %s，访问被拒绝。"
@@ -985,13 +999,13 @@ msgstr "访问临时密钥存储设备失败。"
 msgid "IO error while encrypting keyslot."
 msgstr "加密密钥槽时发生输入输出错误。"
 
-#: lib/luks1/keyencryption.c:236 lib/luks1/keymanage.c:356
-#: lib/luks1/keymanage.c:617 lib/luks1/keymanage.c:667 lib/tcrypt/tcrypt.c:659
+#: lib/luks1/keyencryption.c:236 lib/luks1/keymanage.c:361
+#: lib/luks1/keymanage.c:628 lib/luks1/keymanage.c:677 lib/tcrypt/tcrypt.c:664
 #: lib/fvault2/fvault2.c:872 lib/verity/verity.c:67 lib/verity/verity.c:183
 #: lib/verity/verity_hash.c:312 lib/verity/verity_hash.c:321
 #: lib/verity/verity_hash.c:350 lib/verity/verity_fec.c:247
 #: lib/verity/verity_fec.c:259 lib/verity/verity_fec.c:264
-#: lib/luks2/luks2_json_metadata.c:1521 src/utils_reencrypt_luks1.c:108
+#: lib/luks2/luks2_json_metadata.c:1625 src/utils_reencrypt_luks1.c:108
 #: src/utils_reencrypt_luks1.c:120
 #, c-format
 msgid "Cannot open device %s."
@@ -1006,61 +1020,61 @@ msgstr "解密密钥槽时发生输入输出错误。"
 msgid "Device %s is too small. (LUKS1 requires at least %<PRIu64> bytes.)"
 msgstr "设备 %s 过小。（LUKS1 需要至少 %<PRIu64> 字节。）"
 
-#: lib/luks1/keymanage.c:138 lib/luks1/keymanage.c:146
-#: lib/luks1/keymanage.c:158 lib/luks1/keymanage.c:169
-#: lib/luks1/keymanage.c:181
+#: lib/luks1/keymanage.c:143 lib/luks1/keymanage.c:151
+#: lib/luks1/keymanage.c:163 lib/luks1/keymanage.c:174
+#: lib/luks1/keymanage.c:186
 #, c-format
 msgid "LUKS keyslot %u is invalid."
 msgstr "LUKS 密钥槽 %u 无效。"
 
-#: lib/luks1/keymanage.c:254 lib/luks2/luks2_json_metadata.c:1382
+#: lib/luks1/keymanage.c:259 lib/luks2/luks2_json_metadata.c:1494
 #, c-format
 msgid "Requested header backup file %s already exists."
 msgstr "请求的标头备份文件 %s 已存在。"
 
-#: lib/luks1/keymanage.c:256 lib/luks2/luks2_json_metadata.c:1384
+#: lib/luks1/keymanage.c:261 lib/luks2/luks2_json_metadata.c:1496
 #, c-format
 msgid "Cannot create header backup file %s."
 msgstr "无法创建标头备份文件 %s。"
 
-#: lib/luks1/keymanage.c:263 lib/luks2/luks2_json_metadata.c:1391
+#: lib/luks1/keymanage.c:268 lib/luks2/luks2_json_metadata.c:1503
 #, c-format
 msgid "Cannot write header backup file %s."
 msgstr "无法写入标头备份文件 %s。"
 
-#: lib/luks1/keymanage.c:295 lib/luks2/luks2_json_metadata.c:1428
+#: lib/luks1/keymanage.c:300 lib/luks2/luks2_json_metadata.c:1532
 msgid "Backup file does not contain valid LUKS header."
 msgstr "备份文件不包含有效 LUKS 标头。"
 
-#: lib/luks1/keymanage.c:308 lib/luks1/keymanage.c:580
-#: lib/luks2/luks2_json_metadata.c:1450
+#: lib/luks1/keymanage.c:313 lib/luks1/keymanage.c:594
+#: lib/luks2/luks2_json_metadata.c:1554
 #, c-format
 msgid "Cannot open header backup file %s."
 msgstr "无法打开备份标头文件 %s。"
 
-#: lib/luks1/keymanage.c:316 lib/luks2/luks2_json_metadata.c:1458
+#: lib/luks1/keymanage.c:321 lib/luks2/luks2_json_metadata.c:1562
 #, c-format
 msgid "Cannot read header backup file %s."
 msgstr "无法读取标头备份文件 %s。"
 
-#: lib/luks1/keymanage.c:326
+#: lib/luks1/keymanage.c:331
 msgid "Data offset or key size differs on device and backup, restore failed."
 msgstr "源设备和备份上的数据偏移或密钥大小不符，恢复失败。"
 
-#: lib/luks1/keymanage.c:334
+#: lib/luks1/keymanage.c:339
 #, c-format
 msgid "Device %s %s%s"
 msgstr "设备 %s %s%s"
 
-#: lib/luks1/keymanage.c:335
+#: lib/luks1/keymanage.c:340
 msgid "does not contain LUKS header. Replacing header can destroy data on that device."
 msgstr "不包含 LUKS 标头。替换标头可能损毁设备上的数据。"
 
-#: lib/luks1/keymanage.c:336
+#: lib/luks1/keymanage.c:341
 msgid "already contains LUKS header. Replacing header will destroy existing keyslots."
 msgstr "已包含 LUKS 标头。替换标头将损毁已存在的密钥槽。"
 
-#: lib/luks1/keymanage.c:337 lib/luks2/luks2_json_metadata.c:1490
+#: lib/luks1/keymanage.c:342 lib/luks2/luks2_json_metadata.c:1594
 msgid ""
 "\n"
 "WARNING: real device header has different UUID than backup!"
@@ -1068,130 +1082,130 @@ msgstr ""
 "\n"
 "警告: 真实设备标头 UUID 和备份不符！"
 
-#: lib/luks1/keymanage.c:385
+#: lib/luks1/keymanage.c:390
 msgid "Non standard key size, manual repair required."
 msgstr "不标准的密钥大小，需要手动修复。"
 
-#: lib/luks1/keymanage.c:395
+#: lib/luks1/keymanage.c:400
 msgid "Non standard keyslots alignment, manual repair required."
 msgstr "不标准的密钥槽对齐，需要手动修复。"
 
-#: lib/luks1/keymanage.c:404
+#: lib/luks1/keymanage.c:409
 #, c-format
 msgid "Cipher mode repaired (%s -> %s)."
 msgstr "密码模式已修复（%s -> %s）。"
 
-#: lib/luks1/keymanage.c:415
+#: lib/luks1/keymanage.c:420
 #, c-format
 msgid "Cipher hash repaired to lowercase (%s)."
 msgstr "密码哈希修复为小写（%s）。"
 
-#: lib/luks1/keymanage.c:417 lib/luks1/keymanage.c:523
-#: lib/luks1/keymanage.c:756
+#: lib/luks1/keymanage.c:422 lib/luks1/keymanage.c:529
+#: lib/luks1/keymanage.c:778
 #, c-format
 msgid "Requested LUKS hash %s is not supported."
 msgstr "不支持请求的 LUKS 哈希 %s。"
 
-#: lib/luks1/keymanage.c:431
+#: lib/luks1/keymanage.c:436
 msgid "Repairing keyslots."
 msgstr "正在修复密钥槽。"
 
-#: lib/luks1/keymanage.c:450
+#: lib/luks1/keymanage.c:455
 #, c-format
 msgid "Keyslot %i: offset repaired (%u -> %u)."
 msgstr "密钥槽 %i: 已修复偏移 (%u -> %u)。"
 
-#: lib/luks1/keymanage.c:458
+#: lib/luks1/keymanage.c:463
 #, c-format
 msgid "Keyslot %i: stripes repaired (%u -> %u)."
 msgstr "密钥槽 %i：已修复条带（%u -> %u）。"
 
-#: lib/luks1/keymanage.c:467
+#: lib/luks1/keymanage.c:472
 #, c-format
 msgid "Keyslot %i: bogus partition signature."
 msgstr "密钥槽 %i：虚假的分区签名。"
 
-#: lib/luks1/keymanage.c:472
+#: lib/luks1/keymanage.c:477
 #, c-format
 msgid "Keyslot %i: salt wiped."
 msgstr "密钥槽 %i: 已清除盐。"
 
-#: lib/luks1/keymanage.c:489
+#: lib/luks1/keymanage.c:494
 msgid "Writing LUKS header to disk."
 msgstr "正在将 LUKS 标头写入磁盘。"
 
-#: lib/luks1/keymanage.c:494
+#: lib/luks1/keymanage.c:499
 msgid "Repair failed."
 msgstr "修复失败。"
 
-#: lib/luks1/keymanage.c:549
+#: lib/luks1/keymanage.c:557 lib/luks1/keymanage.c:563
 #, c-format
 msgid "LUKS cipher mode %s is invalid."
 msgstr "LUKS 加密模式 %s 无效。"
 
-#: lib/luks1/keymanage.c:554
+#: lib/luks1/keymanage.c:568
 #, c-format
 msgid "LUKS hash %s is invalid."
 msgstr "LUKS 哈希值 %s 无效。"
 
-#: lib/luks1/keymanage.c:561 src/cryptsetup.c:1367
+#: lib/luks1/keymanage.c:575 src/cryptsetup.c:1416
 msgid "No known problems detected for LUKS header."
 msgstr "未在 LUKS 标头发现已知问题。"
 
-#: lib/luks1/keymanage.c:689
+#: lib/luks1/keymanage.c:699
 #, c-format
 msgid "Error during update of LUKS header on device %s."
 msgstr "更新设备 %s 上的 LUKS 标头时出错。"
 
-#: lib/luks1/keymanage.c:697
+#: lib/luks1/keymanage.c:707
 #, c-format
 msgid "Error re-reading LUKS header after update on device %s."
 msgstr "在更新设备 %s 后重新读取 LUKS 标头失败。"
 
-#: lib/luks1/keymanage.c:750
+#: lib/luks1/keymanage.c:772
 msgid "Data offset for LUKS header must be either 0 or higher than header size."
 msgstr "LUKS 标头的数据偏移量必须为 0 或大于标头大小。"
 
-#: lib/luks1/keymanage.c:761 lib/luks1/keymanage.c:832
-#: lib/luks2/luks2_json_format.c:231 lib/luks2/luks2_json_metadata.c:1261
+#: lib/luks1/keymanage.c:783 lib/luks1/keymanage.c:854
+#: lib/luks2/luks2_json_format.c:240 lib/luks2/luks2_json_metadata.c:1371
 #: src/utils_reencrypt.c:703
 msgid "Wrong LUKS UUID format provided."
 msgstr "提供了错误的 LUKS UUID 格式。"
 
-#: lib/luks1/keymanage.c:783
+#: lib/luks1/keymanage.c:805
 msgid "Cannot create LUKS header: reading random salt failed."
 msgstr "无法创建 LUKS 标头：读取随机盐失败。"
 
-#: lib/luks1/keymanage.c:811
+#: lib/luks1/keymanage.c:833
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s)."
 msgstr "无法创建 LUKS 标头：标头摘要失败（正在使用哈希 %s）。"
 
-#: lib/luks1/keymanage.c:856
+#: lib/luks1/keymanage.c:878
 #, c-format
 msgid "Key slot %d active, purge first."
 msgstr "密钥槽 %d 已激活，请先清除。"
 
-#: lib/luks1/keymanage.c:862
+#: lib/luks1/keymanage.c:884
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?"
 msgstr "密钥槽 %d 条带数过少。标头被修改过？"
 
-#: lib/luks1/keymanage.c:900 lib/luks2/luks2_keyslot_luks2.c:217
+#: lib/luks1/keymanage.c:926 lib/luks2/luks2_keyslot_luks2.c:217
 msgid "PBKDF2 iteration value overflow."
 msgstr "PBKDF2 迭代值溢出。"
 
-#: lib/luks1/keymanage.c:1022
+#: lib/luks1/keymanage.c:1048
 #, c-format
 msgid "Cannot open keyslot (using hash %s)."
 msgstr "密钥处理错误（使用散列 %s）。"
 
-#: lib/luks1/keymanage.c:1118
+#: lib/luks1/keymanage.c:1144
 #, c-format
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d."
 msgstr "这是微软拼音中文模式的结果。密钥槽 %d 无效，请选择标号 0 到 %d 间的密钥槽。"
 
-#: lib/luks1/keymanage.c:1136 lib/luks2/luks2_keyslot.c:715
+#: lib/luks1/keymanage.c:1162 lib/luks2/luks2_keyslot.c:723
 #, c-format
 msgid "Cannot wipe device %s."
 msgstr "无法擦除设备 %s。"
@@ -1212,48 +1226,48 @@ msgstr "探测到不兼容的 loop-AES 密钥文件。"
 msgid "Kernel does not support loop-AES compatible mapping."
 msgstr "内核不支持 loop-AES 兼容映射。"
 
-#: lib/tcrypt/tcrypt.c:495
+#: lib/tcrypt/tcrypt.c:499
 #, c-format
 msgid "Error reading keyfile %s."
 msgstr "读取密钥文件 %s 出错。"
 
-#: lib/tcrypt/tcrypt.c:549
+#: lib/tcrypt/tcrypt.c:553
 #, c-format
 msgid "Maximum TCRYPT passphrase length (%zu) exceeded."
 msgstr "超出 TCRYPT 口令最大长度限制 (%zu)。"
 
-#: lib/tcrypt/tcrypt.c:591
+#: lib/tcrypt/tcrypt.c:596
 #, c-format
 msgid "PBKDF2 hash algorithm %s not available, skipping."
 msgstr "PBKDF2 哈希算法 %s 不可用，将跳过。"
 
-#: lib/tcrypt/tcrypt.c:743
+#: lib/tcrypt/tcrypt.c:748
 #, c-format
 msgid "Activation is not supported for %d sector size."
 msgstr "扇区大小为 %d 时不支持激活。"
 
-#: lib/tcrypt/tcrypt.c:749
+#: lib/tcrypt/tcrypt.c:754
 msgid "Kernel does not support activation for this TCRYPT legacy mode."
 msgstr "内核不支持激活此种 TCRYPT 传统模式。"
 
-#: lib/tcrypt/tcrypt.c:804
+#: lib/tcrypt/tcrypt.c:809
 #, c-format
 msgid "Activating TCRYPT system encryption for partition %s."
 msgstr "正在为分区 %s 激活 TCRYPT 系统加密。"
 
-#: lib/tcrypt/tcrypt.c:819
+#: lib/tcrypt/tcrypt.c:824
 msgid "Cannot determine TCRYPT system partition offset, activating whole encrypted area."
 msgstr "无法确定 TCRYPT 系统分区的偏移量，正在激活整个加密区域。"
 
-#: lib/tcrypt/tcrypt.c:828
+#: lib/tcrypt/tcrypt.c:833
 msgid "Cannot determine TCRYPT system partition offset, activating device as a system partition."
 msgstr "无法确定 TCRYPT 系统分区的偏移量，正在将该设备作为系统分区激活。"
 
-#: lib/tcrypt/tcrypt.c:908
+#: lib/tcrypt/tcrypt.c:913
 msgid "Kernel does not support TCRYPT compatible mapping."
 msgstr "内核不支持 TCRYPT 兼容映射。"
 
-#: lib/tcrypt/tcrypt.c:1137
+#: lib/tcrypt/tcrypt.c:1142
 msgid "This function is not supported without TCRYPT header load."
 msgstr "未载入 TCRYPT 标头时不支持此功能。"
 
@@ -1262,140 +1276,145 @@ msgstr "未载入 TCRYPT 标头时不支持此功能。"
 msgid "Unexpected metadata entry type '%u' found when parsing supported Volume Master Key."
 msgstr "在解析支持的卷主密钥时发现意外的元数据条目类型“%u”。"
 
-#: lib/bitlk/bitlk.c:351
+#: lib/bitlk/bitlk.c:353
 msgid "Invalid string found when parsing Volume Master Key."
 msgstr "解析卷主密钥时发现无效字符串。"
 
-#: lib/bitlk/bitlk.c:355
+#: lib/bitlk/bitlk.c:357
 #, c-format
 msgid "Unexpected string ('%s') found when parsing supported Volume Master Key."
 msgstr "在解析支持的卷主密钥时发现意外字符串 （'%s'）。"
 
-#: lib/bitlk/bitlk.c:375
+#: lib/bitlk/bitlk.c:377
 #, c-format
 msgid "Unexpected metadata entry value '%u' found when parsing supported Volume Master Key."
 msgstr "在解析支持的卷主密钥时发现意外的元数据条目值“%u”。"
 
-#: lib/bitlk/bitlk.c:528
+#: lib/bitlk/bitlk.c:530
 msgid "BITLK version 1 is currently not supported."
 msgstr "目前不支持 BITLK 版本 1。"
 
-#: lib/bitlk/bitlk.c:534
+#: lib/bitlk/bitlk.c:536
 msgid "Invalid or unknown boot signature for BITLK device."
 msgstr "BITLK 设备的启动签名无效或未知。"
 
-#: lib/bitlk/bitlk.c:546
+#: lib/bitlk/bitlk.c:548
 #, c-format
 msgid "Unsupported sector size %<PRIu16>."
 msgstr "不支持的扇区大小 %<PRIu16>。"
 
-#: lib/bitlk/bitlk.c:554
+#: lib/bitlk/bitlk.c:556
 #, c-format
 msgid "Failed to read BITLK header from %s."
 msgstr "未能从 %s 读取 BITLK 标头。"
 
-#: lib/bitlk/bitlk.c:603
+#: lib/bitlk/bitlk.c:605
 #, c-format
 msgid "Failed to read and validate BITLK FVE metadata from %s."
 msgstr "未能从 %s 读取并校验 BITLK FVE 元数据。"
 
-#: lib/bitlk/bitlk.c:610
+#: lib/bitlk/bitlk.c:612
 #, c-format
 msgid "Failed to validate the location of BITLK FVE metadata from %s."
 msgstr "未能校验来自 %s 的 BITLK FVE 元数据的位置。"
 
-#: lib/bitlk/bitlk.c:621
+#: lib/bitlk/bitlk.c:623
 #, c-format
 msgid "BITLK FVE metadata changed between reads from %s."
 msgstr "两次从 %s 读取之间，BITLK FVE 元数据发生了变化。"
 
-#: lib/bitlk/bitlk.c:628
+#: lib/bitlk/bitlk.c:630
 #, c-format
 msgid "Failed to hash BITLK FVE metadata read from %s."
 msgstr "未能对从 %s 读取的 BITLK FVE 元数据进行哈希计算。"
 
-#: lib/bitlk/bitlk.c:644
+#: lib/bitlk/bitlk.c:646
 #, c-format
 msgid "Failed to parse BITLK FVE validation metadata from %s."
 msgstr "未能解析来自 %s 的 BITLK FVE 校验元数据。"
 
-#: lib/bitlk/bitlk.c:695
+#: lib/bitlk/bitlk.c:697
 msgid "Unknown or unsupported encryption type."
 msgstr "未知或不支持的加密类型。"
 
-#: lib/bitlk/bitlk.c:733
+#: lib/bitlk/bitlk.c:735
 #, c-format
 msgid "Failed to check BITLK metadata entries previously read from %s."
 msgstr "未能检查先前从 %s 读取的 BITLK 元数据条目。"
 
-#: lib/bitlk/bitlk.c:853
+#: lib/bitlk/bitlk.c:855
 msgid "Failed to convert BITLK volume description"
 msgstr "未能转换 BITLK 卷描述"
 
-#: lib/bitlk/bitlk.c:1018
+#: lib/bitlk/bitlk.c:865
+#, c-format
+msgid "Failed to find FVEK entry in BITLK FVE metadata from %s."
+msgstr "未能在 %s 的 BITLK FVE 元数据中找到 FVEK 条目。"
+
+#: lib/bitlk/bitlk.c:1030
 #, c-format
 msgid "Unexpected metadata entry type '%u' found when parsing external key."
 msgstr "解析外部键时发现意外的元数据条目类型“%u”。"
 
-#: lib/bitlk/bitlk.c:1041
+#: lib/bitlk/bitlk.c:1053
 #, c-format
 msgid "BEK file GUID '%s' does not match GUID of the volume."
 msgstr "BEK 文件 GUID“%s”与卷的 GUID 不匹配。"
 
-#: lib/bitlk/bitlk.c:1045
+#: lib/bitlk/bitlk.c:1057
 #, c-format
 msgid "Unexpected metadata entry value '%u' found when parsing external key."
 msgstr "解析外部键时发现意外的元数据条目值“%u”。"
 
-#: lib/bitlk/bitlk.c:1084
+#: lib/bitlk/bitlk.c:1096
 #, c-format
 msgid "Unsupported BEK metadata version %<PRIu32>"
 msgstr "不支持的 BEK 元数据版本 %<PRIu32>"
 
-#: lib/bitlk/bitlk.c:1089
+#: lib/bitlk/bitlk.c:1101
 #, c-format
 msgid "Unexpected BEK metadata size %<PRIu32> does not match BEK file length"
 msgstr "意外的 BEK 元数据大小 %<PRIu32> 与 BEK 文件长度不匹配"
 
-#: lib/bitlk/bitlk.c:1115
+#: lib/bitlk/bitlk.c:1127
 msgid "Unexpected metadata entry found when parsing startup key."
 msgstr "解析启动密钥时发现意外的元数据条目。"
 
-#: lib/bitlk/bitlk.c:1218
+#: lib/bitlk/bitlk.c:1230
 msgid "This operation is not supported."
 msgstr "不支持此操作。"
 
-#: lib/bitlk/bitlk.c:1226
+#: lib/bitlk/bitlk.c:1238
 msgid "Unexpected key data size."
 msgstr "意外的密钥数据大小。"
 
-#: lib/bitlk/bitlk.c:1442
+#: lib/bitlk/bitlk.c:1473
 msgid "This BITLK device is in an unsupported state and cannot be activated."
 msgstr "此 BITLK 设备处于不受支持的状态，无法激活。"
 
-#: lib/bitlk/bitlk.c:1447
+#: lib/bitlk/bitlk.c:1478
 #, c-format
 msgid "BITLK devices with type '%s' cannot be activated."
 msgstr "未能激活类型为“%s”的 BITLK 设备。"
 
-#: lib/bitlk/bitlk.c:1486
+#: lib/bitlk/bitlk.c:1517
 #, c-format
 msgid "WARNING: BitLocker volume size %<PRIu64> does not match the underlying device size %<PRIu64>"
 msgstr "警告：BitLocker 卷大小 %<PRIu64> 与下层设备大小 %<PRIu64> 不匹配"
 
-#: lib/bitlk/bitlk.c:1613
+#: lib/bitlk/bitlk.c:1659
 msgid "Cannot activate device, kernel dm-crypt is missing support for BITLK IV."
 msgstr "无法激活设备，内核 dm-crypt 缺少对 BITLK IV 的支持。"
 
-#: lib/bitlk/bitlk.c:1617
+#: lib/bitlk/bitlk.c:1663
 msgid "Cannot activate device, kernel dm-crypt is missing support for BITLK Elephant diffuser."
 msgstr "无法激活设备，内核 dm-crypt 缺少对 BITLK Elephant 扩散器（diffuser）的支持。"
 
-#: lib/bitlk/bitlk.c:1621
+#: lib/bitlk/bitlk.c:1667
 msgid "Cannot activate device, kernel dm-crypt is missing support for large sector size."
 msgstr "无法激活设备，内核 dm-crypt 缺少对大扇区大小的支持。"
 
-#: lib/bitlk/bitlk.c:1625
+#: lib/bitlk/bitlk.c:1671
 msgid "Cannot activate device, kernel dm-zero module is missing."
 msgstr "无法激活设备，内核 dm-zero 模块缺失。"
 
@@ -1441,24 +1460,24 @@ msgstr "不支持根哈希签名验证。"
 msgid "Root hash signature required."
 msgstr "需要根哈希签名。"
 
-#: lib/verity/verity.c:282
+#: lib/verity/verity.c:280
 msgid "Errors cannot be repaired with FEC device."
 msgstr "未能使用 FEC 设备修复错误。"
 
-#: lib/verity/verity.c:284
+#: lib/verity/verity.c:282
 #, c-format
 msgid "Found %u repairable errors with FEC device."
 msgstr "用 FEC 设备发现了 %u 个可修复的错误。"
 
-#: lib/verity/verity.c:368
+#: lib/verity/verity.c:362
 msgid "Kernel does not support dm-verity mapping."
 msgstr "内核不支持 dm-verity 映射。"
 
-#: lib/verity/verity.c:372
+#: lib/verity/verity.c:366
 msgid "Kernel does not support dm-verity signature option."
 msgstr "内核不支持 dm-verity 签名选项。"
 
-#: lib/verity/verity.c:383
+#: lib/verity/verity.c:377
 msgid "Verity device detected corruption after activation."
 msgstr "在 VERITY 设备激活后探测到损坏。"
 
@@ -1553,24 +1572,24 @@ msgstr "未能确定设备 %s 的大小。"
 msgid "Incompatible kernel dm-integrity metadata (version %u) detected on %s."
 msgstr "在 %2$s 上检测到不兼容的内核 dm-integrity 元数据（版本 %1$u）。"
 
-#: lib/integrity/integrity.c:308 lib/integrity/integrity.c:492
+#: lib/integrity/integrity.c:309 lib/integrity/integrity.c:493
 msgid "Kernel does not support dm-integrity mapping."
 msgstr "内核不支持 dm-integrity 映射。"
 
-#: lib/integrity/integrity.c:314
+#: lib/integrity/integrity.c:315
 msgid "Kernel does not support dm-integrity fixed metadata alignment."
 msgstr "内核不支持 dm-integrity 固定元数据对齐。"
 
-#: lib/integrity/integrity.c:323
+#: lib/integrity/integrity.c:324
 msgid "Kernel refuses to activate insecure recalculate option (see legacy activation options to override)."
 msgstr "内核拒绝激活不安全的重新计算选项（请参阅“旧版激活选项”以强制激活）。"
 
-#: lib/integrity/integrity.c:329
+#: lib/integrity/integrity.c:330
 msgid "Kernel does not support dm-integrity inline mode."
 msgstr "内核不支持 dm-integrity 内联模式。"
 
-#: lib/luks2/luks2_disk_metadata.c:382 lib/luks2/luks2_json_metadata.c:1184
-#: lib/luks2/luks2_json_metadata.c:1510
+#: lib/luks2/luks2_disk_metadata.c:382 lib/luks2/luks2_json_metadata.c:1294
+#: lib/luks2/luks2_json_metadata.c:1614
 #, c-format
 msgid "Failed to acquire write lock on device %s."
 msgstr "未能获取设备 %s 上的写入锁。"
@@ -1579,7 +1598,7 @@ msgstr "未能获取设备 %s 上的写入锁。"
 msgid "Detected attempt for concurrent LUKS2 metadata update. Aborting operation."
 msgstr "检测到正在尝试并发更新 LUKS2 元数据。中止操作。"
 
-#: lib/luks2/luks2_disk_metadata.c:726 lib/luks2/luks2_disk_metadata.c:747
+#: lib/luks2/luks2_disk_metadata.c:726 lib/luks2/luks2_disk_metadata.c:751
 msgid ""
 "Device contains ambiguous signatures, cannot auto-recover LUKS2.\n"
 "Please run \"cryptsetup repair\" for recovery."
@@ -1592,57 +1611,57 @@ msgstr ""
 msgid "WARNING: keyslots area (%<PRIu64> bytes) is very small, available LUKS2 keyslot count is very limited.\n"
 msgstr "警告：密钥槽区域（%<PRIu64> 字节）非常小，可用的 LUKS2 密钥槽数量非常有限。\n"
 
-#: lib/luks2/luks2_json_format.c:418
+#: lib/luks2/luks2_json_format.c:427
 msgid "Requested data offset is too small."
 msgstr "请求的数据偏移量太小。"
 
-#: lib/luks2/luks2_json_format.c:459
+#: lib/luks2/luks2_json_format.c:468
 #, c-format
 msgid "WARNING: LUKS2 metadata size changed to %<PRIu64> bytes.\n"
 msgstr "警告：LUKS2 元数据大小已更改为 %<PRIu64> 字节。\n"
 
-#: lib/luks2/luks2_json_format.c:463
+#: lib/luks2/luks2_json_format.c:472
 #, c-format
 msgid "WARNING: LUKS2 keyslots area size changed to %<PRIu64> bytes.\n"
 msgstr "警告：LUKS2 密钥槽区域大小已更改为 %<PRIu64> 字节。\n"
 
-#: lib/luks2/luks2_json_metadata.c:1171 lib/luks2/luks2_json_metadata.c:1357
-#: lib/luks2/luks2_json_metadata.c:1417 lib/luks2/luks2_keyslot_luks2.c:71
+#: lib/luks2/luks2_json_metadata.c:1281 lib/luks2/luks2_json_metadata.c:1469
+#: lib/luks2/luks2_json_metadata.c:1524 lib/luks2/luks2_keyslot_luks2.c:71
 #, c-format
 msgid "Failed to acquire read lock on device %s."
 msgstr "未能获取设备 %s 的读取锁。"
 
-#: lib/luks2/luks2_json_metadata.c:1277
+#: lib/luks2/luks2_json_metadata.c:1389
 msgid "Label is too long."
 msgstr "标签过长。"
 
-#: lib/luks2/luks2_json_metadata.c:1435
+#: lib/luks2/luks2_json_metadata.c:1539
 #, c-format
 msgid "Forbidden LUKS2 requirements detected in backup %s."
 msgstr "在备份 %s 中检测到禁止的 LUKS2 要求。"
 
-#: lib/luks2/luks2_json_metadata.c:1474
+#: lib/luks2/luks2_json_metadata.c:1578
 msgid "Data offset differ on device and backup, restore failed."
 msgstr "源设备和备份上的数据偏移或密钥大小不符，恢复失败。"
 
-#: lib/luks2/luks2_json_metadata.c:1480
+#: lib/luks2/luks2_json_metadata.c:1584
 msgid "Binary header with keyslot areas size differ on device and backup, restore failed."
 msgstr "源设备和备份上的数据偏移或密钥大小不符，恢复失败。"
 
-#: lib/luks2/luks2_json_metadata.c:1487
+#: lib/luks2/luks2_json_metadata.c:1591
 #, c-format
 msgid "Device %s %s%s%s%s"
 msgstr "设备 %s %s%s%s%s"
 
-#: lib/luks2/luks2_json_metadata.c:1488
+#: lib/luks2/luks2_json_metadata.c:1592
 msgid "does not contain LUKS2 header. Replacing header can destroy data on that device."
 msgstr "不包含 LUKS 标头。替换标头可能损毁设备上的数据。"
 
-#: lib/luks2/luks2_json_metadata.c:1489
+#: lib/luks2/luks2_json_metadata.c:1593
 msgid "already contains LUKS2 header. Replacing header will destroy existing keyslots."
 msgstr "已包含 LUKS 标头。替换标头将损毁已存在的密钥槽。"
 
-#: lib/luks2/luks2_json_metadata.c:1491
+#: lib/luks2/luks2_json_metadata.c:1595
 msgid ""
 "\n"
 "WARNING: unknown LUKS2 requirements detected in real device header!\n"
@@ -1652,7 +1671,7 @@ msgstr ""
 "警告：在实际设备标头中检测到未知的 LUKS2 要求！\n"
 "将标头替换为备份可能会损坏该设备上的数据！"
 
-#: lib/luks2/luks2_json_metadata.c:1493
+#: lib/luks2/luks2_json_metadata.c:1597
 msgid ""
 "\n"
 "WARNING: Unfinished offline reencryption detected on the device!\n"
@@ -1662,94 +1681,110 @@ msgstr ""
 "警告：在设备上检测到未完成的离线重新加密！\n"
 "将标头替换为备份可能会损坏数据。"
 
-#: lib/luks2/luks2_json_metadata.c:1591
+#: lib/luks2/luks2_json_metadata.c:1695
 #, c-format
 msgid "Ignored unknown flag %s."
 msgstr "已忽略未知旗标 %s。"
 
-#: lib/luks2/luks2_json_metadata.c:2563 lib/luks2/luks2_reencrypt.c:2110
+#: lib/luks2/luks2_json_metadata.c:2679 lib/luks2/luks2_reencrypt.c:2133
 #, c-format
 msgid "Missing key for dm-crypt segment %u"
 msgstr "缺少 dm-crypt 段 %u 的密钥"
 
 # stat() 主要就是出来一个各种文件信息……
-#: lib/luks2/luks2_json_metadata.c:2575 lib/luks2/luks2_reencrypt.c:2123
+#: lib/luks2/luks2_json_metadata.c:2691 lib/luks2/luks2_reencrypt.c:2146
 msgid "Failed to set dm-crypt segment."
 msgstr "设置 dm-crypt 段失败。"
 
 # stat() 主要就是出来一个各种文件信息……
-#: lib/luks2/luks2_json_metadata.c:2581 lib/luks2/luks2_reencrypt.c:2129
+#: lib/luks2/luks2_json_metadata.c:2697 lib/luks2/luks2_reencrypt.c:2152
 msgid "Failed to set dm-linear segment."
 msgstr "设置 dm-linear 段失败。"
 
-#: lib/luks2/luks2_json_metadata.c:2701 src/utils_reencrypt.c:580
+#: lib/luks2/luks2_json_metadata.c:2818 src/utils_reencrypt.c:580
 msgid "No known cipher specification pattern detected in LUKS2 header."
 msgstr "未探测到已知的加密方法特征。"
 
-#: lib/luks2/luks2_json_metadata.c:2709
+#: lib/luks2/luks2_json_metadata.c:2832
 msgid "OPAL device must have static device size."
 msgstr "OPAL 设备必须有静态大小。"
 
-#: lib/luks2/luks2_json_metadata.c:2729
+#: lib/luks2/luks2_json_metadata.c:2852
 msgid "Encrypted OPAL device with integrity must be smaller than locking range."
 msgstr "具有完整性的加密 OPAL 设备必须小于锁定范围。"
 
-#: lib/luks2/luks2_json_metadata.c:2734
+#: lib/luks2/luks2_json_metadata.c:2857
 msgid "OPAL device must have same size as locking range."
 msgstr "OPAL 设备必须与锁定范围相同。"
 
-#: lib/luks2/luks2_json_metadata.c:2754
+#: lib/luks2/luks2_json_metadata.c:2877
 #, c-format
 msgid "OPAL device is %s already unlocked.\n"
 msgstr "OPAL 设备%s已解锁过。\n"
 
-#: lib/luks2/luks2_json_metadata.c:2793
+#: lib/luks2/luks2_json_metadata.c:2904
+msgid "Unsupported data segment type for LUKS2 device activation."
+msgstr "LUKS2 设备激活不支持该数据段类型。"
+
+#: lib/luks2/luks2_json_metadata.c:2925
 msgid "Unsupported device integrity configuration."
 msgstr "不支持的设备完整性配置。"
 
-#: lib/luks2/luks2_json_metadata.c:2809
+#: lib/luks2/luks2_json_metadata.c:2941
 msgid "Underlying dm-integrity device with unexpected provided data sectors."
 msgstr "下层 dm-integrity 设备意外提供了数据扇区。"
 
-#: lib/luks2/luks2_json_metadata.c:2911
+#: lib/luks2/luks2_json_metadata.c:3043
 msgid "Reencryption in-progress. Cannot deactivate device."
 msgstr "正在重新加密。无法停用设备。"
 
-#: lib/luks2/luks2_json_metadata.c:2922 lib/luks2/luks2_reencrypt.c:4287
+#: lib/luks2/luks2_json_metadata.c:3054 lib/luks2/luks2_reencrypt.c:4336
 #, c-format
 msgid "Failed to replace suspended device %s with dm-error target."
 msgstr "无法用 dm-error 目标替换挂起的设备 %s。"
 
-#: lib/luks2/luks2_json_metadata.c:3001 lib/luks2/luks2_json_metadata.c:3023
+#: lib/luks2/luks2_json_metadata.c:3133 lib/luks2/luks2_json_metadata.c:3155
 #, c-format
 msgid "Device %s was deactivated but hardware OPAL device cannot be locked."
 msgstr "设备 %s 已停用，但无法锁定硬件 OPAL 设备。"
 
-#: lib/luks2/luks2_json_metadata.c:3045
+#: lib/luks2/luks2_json_metadata.c:3177
 msgid "Unmet LUKS2 requirements detected."
 msgstr "探测到未满足的 LUKS2 需求。"
 
-#: lib/luks2/luks2_json_metadata.c:3053
+#: lib/luks2/luks2_json_metadata.c:3185
 msgid "Operation incompatible with device marked for legacy reencryption. Aborting."
 msgstr "操作与标记准备旧版重新加密的设备不兼容。中止。"
 
-#: lib/luks2/luks2_json_metadata.c:3055
+#: lib/luks2/luks2_json_metadata.c:3187
 msgid "Operation incompatible with device marked for LUKS2 reencryption. Aborting."
 msgstr "操作与标记准备 LUKS2 重新加密的设备不兼容。中止。"
 
-#: lib/luks2/luks2_json_metadata.c:3057
+#: lib/luks2/luks2_json_metadata.c:3189
 msgid "Operation incompatible with device using OPAL. Aborting."
 msgstr "操作与使用 OPAL 的设备不兼容。中止。"
 
-#: lib/luks2/luks2_json_metadata.c:3059
+#: lib/luks2/luks2_json_metadata.c:3191
 msgid "Operation incompatible with device using inline HW tags. Aborting."
 msgstr "操作与使用内联硬件标签的设备不兼容。中止。"
 
-#: lib/luks2/luks2_keyslot.c:543 lib/luks2/luks2_keyslot.c:601
+#: lib/luks2/luks2_json_metadata.c:3295
+msgid "LUKS2 OPAL segment metadata is not protected by digest."
+msgstr "LUKS2 OPAL 段元数据未受摘要保护。"
+
+#: lib/luks2/luks2_json_metadata.c:3296
+msgid "Run \"cryptsetup repair\" to upgrade the metadata."
+msgstr "运行 \"cryptsetup repair\" 命令来更新元数据。"
+
+#: lib/luks2/luks2_json_metadata.c:3300
+msgid "WARNING: OPAL segment digest verification not enforced, continuing."
+msgstr "警告：未强制执行 OPAL 段摘要校验，继续操作。"
+
+#: lib/luks2/luks2_keyslot.c:551 lib/luks2/luks2_keyslot.c:609
 msgid "Not enough available memory to open a keyslot."
 msgstr "没有足够的可用内存来打开密钥槽。"
 
-#: lib/luks2/luks2_keyslot.c:545 lib/luks2/luks2_keyslot.c:603
+#: lib/luks2/luks2_keyslot.c:553 lib/luks2/luks2_keyslot.c:611
 msgid "Keyslot open failed."
 msgstr "密钥槽打开失败。"
 
@@ -1763,7 +1798,7 @@ msgid "Not enough memory for keyslot key derivation."
 msgstr "内存不足，无法进行密钥槽的密钥派生。"
 
 #: lib/luks2/luks2_keyslot_luks2.c:233 lib/luks2/luks2_keyslot_luks2.c:358
-#: lib/luks2/luks2_keyslot_reenc.c:434 lib/luks2/luks2_reencrypt.c:2734
+#: lib/luks2/luks2_keyslot_reenc.c:446 lib/luks2/luks2_reencrypt.c:2757
 #, c-format
 msgid "Hash algorithm %s is not available."
 msgstr "哈希算法 %s 不可用。"
@@ -1772,16 +1807,16 @@ msgstr "哈希算法 %s 不可用。"
 msgid "No space for new keyslot."
 msgstr "没有空间放置新的密钥槽。"
 
-#: lib/luks2/luks2_keyslot_reenc.c:583
+#: lib/luks2/luks2_keyslot_reenc.c:595
 msgid "Invalid reencryption resilience mode change requested."
 msgstr "请求的重新加密韧性（resilience）模式更改无效。"
 
-#: lib/luks2/luks2_keyslot_reenc.c:704
+#: lib/luks2/luks2_keyslot_reenc.c:716
 #, c-format
 msgid "Can not update resilience type. New type only provides %<PRIu64> bytes, required space is: %<PRIu64> bytes."
 msgstr "无法更新韧性（resilience）类型。新类型仅提供 %<PRIu64> 字节，所需空间为：%<PRIu64> 字节。"
 
-#: lib/luks2/luks2_keyslot_reenc.c:714
+#: lib/luks2/luks2_keyslot_reenc.c:726
 msgid "Failed to refresh reencryption verification digest."
 msgstr "无法刷新重新加密验证摘要。"
 
@@ -1794,7 +1829,7 @@ msgstr "无法检查 uuid 为 %s 的设备的状态。"
 msgid "Unable to convert header with LUKSMETA additional metadata."
 msgstr "无法转换有额外 LUKSMETA 元数据的标头。"
 
-#: lib/luks2/luks2_luks1_convert.c:556 lib/luks2/luks2_reencrypt.c:3894
+#: lib/luks2/luks2_luks1_convert.c:556 lib/luks2/luks2_reencrypt.c:3922
 #, c-format
 msgid "Unable to use cipher specification %s-%s for LUKS2."
 msgstr "无法对 LUKS2 使用加密算法规范 %s-%s。"
@@ -1808,311 +1843,319 @@ msgstr "无法将加密算法规范 %s-%s 用于 LUKS2 密钥槽。"
 msgid "Unable to move keyslot area. Not enough space."
 msgstr "无法移动密钥槽区域。空间不足。"
 
-#: lib/luks2/luks2_luks1_convert.c:619
+#: lib/luks2/luks2_luks1_convert.c:627
 msgid "Cannot convert to LUKS2 format - invalid metadata."
 msgstr "无法转换为 LUKS2 格式 - 元数据无效。"
 
-#: lib/luks2/luks2_luks1_convert.c:636
+#: lib/luks2/luks2_luks1_convert.c:644
 msgid "Unable to move keyslot area. LUKS2 keyslots area too small."
 msgstr "无法移动密钥槽区域。LUKS2 密钥槽区域太小。"
 
-#: lib/luks2/luks2_luks1_convert.c:642 lib/luks2/luks2_luks1_convert.c:972
+#: lib/luks2/luks2_luks1_convert.c:650 lib/luks2/luks2_luks1_convert.c:996
 msgid "Unable to move keyslot area."
 msgstr "无法移动密钥槽区域。"
 
-#: lib/luks2/luks2_luks1_convert.c:757
+#: lib/luks2/luks2_luks1_convert.c:779
 msgid "Cannot convert to LUKS1 format - default segment encryption sector size is not 512 bytes."
 msgstr "无法转换为 LUKS1 格式 - 默认段的加密扇区大小不是 512 字节。"
 
-#: lib/luks2/luks2_luks1_convert.c:765
+#: lib/luks2/luks2_luks1_convert.c:784
+msgid "Cannot convert to LUKS1 format - device uses integrity protection."
+msgstr "无法转换为 LUKS1 格式 - 设备使用了完整性保护。"
+
+#: lib/luks2/luks2_luks1_convert.c:792
 msgid "Cannot convert to LUKS1 format - key slot digests are not LUKS1 compatible."
 msgstr "无法转换为 LUKS1 格式 - 密钥槽摘要与 LUKS1 不兼容。"
 
-#: lib/luks2/luks2_luks1_convert.c:779
+#: lib/luks2/luks2_luks1_convert.c:806
 #, c-format
 msgid "Cannot convert to LUKS1 format - device uses wrapped key cipher %s."
 msgstr "无法转换为 LUKS1 格式 - 设备的加密算法%s使用包装密钥。"
 
-#: lib/luks2/luks2_luks1_convert.c:784
+#: lib/luks2/luks2_luks1_convert.c:811
 msgid "Cannot convert to LUKS1 format - device uses more segments."
 msgstr "无法转换为 LUKS1 格式 - 设备使用更多段。"
 
-#: lib/luks2/luks2_luks1_convert.c:792
+#: lib/luks2/luks2_luks1_convert.c:819
 #, c-format
 msgid "Cannot convert to LUKS1 format - LUKS2 header contains %u token(s)."
 msgstr "无法转换为 LUKS1 格式 - LUKS2 标头包含 %u 个令牌。"
 
-#: lib/luks2/luks2_luks1_convert.c:798
+#: lib/luks2/luks2_luks1_convert.c:825
 msgid "Cannot convert to LUKS1 format - there are no active keyslots."
 msgstr "无法转换为 LUKS1 格式 - 没有活动的密钥槽。"
 
-#: lib/luks2/luks2_luks1_convert.c:810
+#: lib/luks2/luks2_luks1_convert.c:837
 #, c-format
 msgid "Cannot convert to LUKS1 format - keyslot %u is in invalid state."
 msgstr "无法转换为 LUKS1 格式 - 密钥槽 %u 处于无效状态。"
 
-#: lib/luks2/luks2_luks1_convert.c:815
+#: lib/luks2/luks2_luks1_convert.c:842
 #, c-format
 msgid "Cannot convert to LUKS1 format - keyslot %u is unbound."
 msgstr "无法转换为 LUKS1 格式 - 密钥槽 %u 未绑定。"
 
-#: lib/luks2/luks2_luks1_convert.c:820
+#: lib/luks2/luks2_luks1_convert.c:847
 #, c-format
 msgid "Cannot convert to LUKS1 format - slot %u (over maximum slots) is still active."
 msgstr "无法转换为 LUKS1 格式 - 槽 %u（超过最大槽数）仍处于活动状态。"
 
-#: lib/luks2/luks2_luks1_convert.c:825
+#: lib/luks2/luks2_luks1_convert.c:852
 #, c-format
 msgid "Cannot convert to LUKS1 format - keyslot %u is not LUKS1 compatible."
 msgstr "无法转换为 LUKS1 格式 - 密钥槽 %u 与 LUKS1 不兼容。"
 
-#: lib/luks2/luks2_reencrypt.c:1199
+#: lib/luks2/luks2_reencrypt.c:1206
 #, c-format
 msgid "Hotzone size must be multiple of calculated zone alignment (%zu bytes)."
 msgstr "热区大小必须是计算出的区域对齐量（%zu 字节）的倍数。"
 
-#: lib/luks2/luks2_reencrypt.c:1204
+#: lib/luks2/luks2_reencrypt.c:1211
 #, c-format
 msgid "Device size must be multiple of calculated zone alignment (%zu bytes)."
 msgstr "设备大小必须是计算出的区域对齐量（%zu 字节）的倍数。"
 
-#: lib/luks2/luks2_reencrypt.c:1411 lib/luks2/luks2_reencrypt.c:1597
-#: lib/luks2/luks2_reencrypt.c:1680 lib/luks2/luks2_reencrypt.c:1722
-#: lib/luks2/luks2_reencrypt.c:4081
+#: lib/luks2/luks2_reencrypt.c:1434 lib/luks2/luks2_reencrypt.c:1620
+#: lib/luks2/luks2_reencrypt.c:1703 lib/luks2/luks2_reencrypt.c:1745
+#: lib/luks2/luks2_reencrypt.c:4110
 msgid "Failed to initialize old segment storage wrapper."
 msgstr "未能初始化旧的 segment storage wrapper。"
 
-#: lib/luks2/luks2_reencrypt.c:1425 lib/luks2/luks2_reencrypt.c:1575
+#: lib/luks2/luks2_reencrypt.c:1448 lib/luks2/luks2_reencrypt.c:1598
 msgid "Failed to initialize new segment storage wrapper."
 msgstr "未能初始化新的 segment storage wrapper。"
 
-#: lib/luks2/luks2_reencrypt.c:1551 lib/luks2/luks2_reencrypt.c:4093
+#: lib/luks2/luks2_reencrypt.c:1574 lib/luks2/luks2_reencrypt.c:4122
 msgid "Failed to initialize hotzone protection."
 msgstr "未能初始化热区保护。"
 
-#: lib/luks2/luks2_reencrypt.c:1624
+#: lib/luks2/luks2_reencrypt.c:1647
 msgid "Failed to read checksums for current hotzone."
 msgstr "未能读取当前热区的校验和。"
 
-#: lib/luks2/luks2_reencrypt.c:1631 lib/luks2/luks2_reencrypt.c:4108
+#: lib/luks2/luks2_reencrypt.c:1654 lib/luks2/luks2_reencrypt.c:4137
 #, c-format
 msgid "Failed to read hotzone area starting at %<PRIu64>."
 msgstr "未能读取从 %<PRIu64> 开始的热区区域。"
 
 # stat() 主要就是出来一个各种文件信息……
-#: lib/luks2/luks2_reencrypt.c:1650
+#: lib/luks2/luks2_reencrypt.c:1673
 #, c-format
 msgid "Failed to decrypt sector %zu."
 msgstr "未能解密扇区 %zu。"
 
-#: lib/luks2/luks2_reencrypt.c:1656
+#: lib/luks2/luks2_reencrypt.c:1679
 #, c-format
 msgid "Failed to recover sector %zu."
 msgstr "未能恢复扇区 %zu。"
 
-#: lib/luks2/luks2_reencrypt.c:2209
+#: lib/luks2/luks2_reencrypt.c:2232
 #, c-format
 msgid "Source and target device sizes don't match. Source %<PRIu64>, target: %<PRIu64>."
 msgstr "源设备和目标设备大小不匹配。源：%<PRIu64>，目标：%<PRIu64>。"
 
-#: lib/luks2/luks2_reencrypt.c:2311
+#: lib/luks2/luks2_reencrypt.c:2334
 #, c-format
 msgid "Failed to activate hotzone device %s."
 msgstr "无法激活热区设备 %s。"
 
-#: lib/luks2/luks2_reencrypt.c:2323
+#: lib/luks2/luks2_reencrypt.c:2346
 #, c-format
 msgid "Failed to allocate hotzone device %s."
 msgstr "未能分配热区设备 %s。"
 
-#: lib/luks2/luks2_reencrypt.c:2340
+#: lib/luks2/luks2_reencrypt.c:2363
 #, c-format
 msgid "Failed to activate overlay device %s with actual origin table."
 msgstr "使用实际的原始（origin）表激活覆盖（overlay）设备 %s 失败。"
 
-#: lib/luks2/luks2_reencrypt.c:2347
+#: lib/luks2/luks2_reencrypt.c:2370
 #, c-format
 msgid "Failed to load new mapping for device %s."
 msgstr "未能为设备 %s 加载新映射。"
 
-#: lib/luks2/luks2_reencrypt.c:2419
+#: lib/luks2/luks2_reencrypt.c:2442
 msgid "Failed to refresh reencryption devices stack."
 msgstr "未能刷新重新加密设备栈。"
 
-#: lib/luks2/luks2_reencrypt.c:2616
+#: lib/luks2/luks2_reencrypt.c:2639
 msgid "Failed to set new keyslots area size."
 msgstr "未能设置新的密钥槽区域大小。"
 
-#: lib/luks2/luks2_reencrypt.c:2752
+#: lib/luks2/luks2_reencrypt.c:2775
 #, c-format
 msgid "Data shift value is not aligned to encryption sector size (%<PRIu32> bytes)."
 msgstr "数据移位值未按加密扇区大小（%<PRIu32> 字节）对齐。"
 
-#: lib/luks2/luks2_reencrypt.c:2789 src/utils_reencrypt.c:162
+#: lib/luks2/luks2_reencrypt.c:2812 src/utils_reencrypt.c:162
 #, c-format
 msgid "Unsupported resilience mode %s"
 msgstr "不支持的韧性（resilience）模式 %s"
 
-#: lib/luks2/luks2_reencrypt.c:2825
+#: lib/luks2/luks2_reencrypt.c:2848
 msgid "Moved segment size can not be greater than data shift value."
 msgstr "移动的段大小不能大于数据移位（data shift）值。"
 
-#: lib/luks2/luks2_reencrypt.c:2867
+#: lib/luks2/luks2_reencrypt.c:2890
 msgid "Invalid reencryption resilience parameters."
 msgstr "无效的重新加密韧性（resilience）参数。"
 
-#: lib/luks2/luks2_reencrypt.c:2889
+#: lib/luks2/luks2_reencrypt.c:2912
 #, c-format
 msgid "Moved segment too large. Requested size %<PRIu64>, available space for: %<PRIu64>."
 msgstr "移动的段过大。请求的大小为 %<PRIu64>，可用空间为：%<PRIu64>。"
 
 # stat() 主要就是出来一个各种文件信息……
-#: lib/luks2/luks2_reencrypt.c:2978
+#: lib/luks2/luks2_reencrypt.c:3001
 msgid "Failed to clear table."
 msgstr "无法清除表。"
 
-#: lib/luks2/luks2_reencrypt.c:3064
+#: lib/luks2/luks2_reencrypt.c:3087
 #, c-format
 msgid "Data shift (%<PRIu64> sectors) is less than future data offset (%<PRIu64> sectors)."
 msgstr "数据移位（%<PRIu64> 个扇区）小于将来的数据偏移量（%<PRIu64> 个扇区）。"
 
-#: lib/luks2/luks2_reencrypt.c:3079 lib/luks2/luks2_reencrypt.c:3086
+#: lib/luks2/luks2_reencrypt.c:3102 lib/luks2/luks2_reencrypt.c:3109
 msgid "Reduced data size is larger than real device size."
 msgstr "缩减的数据大小大于实际设备大小。"
 
-#: lib/luks2/luks2_reencrypt.c:3096
+#: lib/luks2/luks2_reencrypt.c:3119
 #, c-format
 msgid "Data device is not aligned to encryption sector size (%<PRIu32> bytes)."
 msgstr "设备大小没有和请求的扇区大小对齐（%<PRIu32> 字节）。"
 
-#: lib/luks2/luks2_reencrypt.c:3126 lib/luks2/luks2_reencrypt.c:3644
-#: lib/luks2/luks2_reencrypt.c:3665
+#: lib/luks2/luks2_reencrypt.c:3149 lib/luks2/luks2_reencrypt.c:3667
+#: lib/luks2/luks2_reencrypt.c:3688
 #, c-format
 msgid "Failed to open %s in exclusive mode (already mapped or mounted)."
 msgstr "无法在独占模式下打开 %s（已映射或挂载）。"
 
-#: lib/luks2/luks2_reencrypt.c:3333
+#: lib/luks2/luks2_reencrypt.c:3356
 msgid "Device not marked for LUKS2 reencryption."
 msgstr "设备未被标记为准备 LUKS2 重新加密。"
 
-#: lib/luks2/luks2_reencrypt.c:3350 lib/luks2/luks2_reencrypt.c:4404
+#: lib/luks2/luks2_reencrypt.c:3373 lib/luks2/luks2_reencrypt.c:4462
 msgid "Failed to load LUKS2 reencryption context."
 msgstr "未能加载 LUKS2 重新加密上下文。"
 
-#: lib/luks2/luks2_reencrypt.c:3445 lib/luks2/luks2_reencrypt.c:3785
+#: lib/luks2/luks2_reencrypt.c:3468 lib/luks2/luks2_reencrypt.c:3808
 msgid "Device is not in reencryption."
 msgstr "设备未处于重新加密过程中。"
 
-#: lib/luks2/luks2_reencrypt.c:3452 lib/luks2/luks2_reencrypt.c:3792
+#: lib/luks2/luks2_reencrypt.c:3475 lib/luks2/luks2_reencrypt.c:3815
 msgid "Reencryption process is already running."
 msgstr "重新加密进程已在运行。"
 
-#: lib/luks2/luks2_reencrypt.c:3454 lib/luks2/luks2_reencrypt.c:3794
+#: lib/luks2/luks2_reencrypt.c:3477 lib/luks2/luks2_reencrypt.c:3817
 msgid "Failed to acquire reencryption lock."
 msgstr "未能获取重新加密锁。"
 
-#: lib/luks2/luks2_reencrypt.c:3472
+#: lib/luks2/luks2_reencrypt.c:3495
 msgid "Cannot proceed with reencryption. Run reencryption recovery first."
 msgstr "无法继续重新加密。请先运行重新加密恢复。"
 
-#: lib/luks2/luks2_reencrypt.c:3608
+#: lib/luks2/luks2_reencrypt.c:3631
 msgid "Active device size and requested reencryption size don't match."
 msgstr "激活的设备大小与请求的重新加密大小不匹配。"
 
-#: lib/luks2/luks2_reencrypt.c:3622
+#: lib/luks2/luks2_reencrypt.c:3645
 msgid "Illegal device size requested in reencryption parameters."
 msgstr "重新加密参数中请求的设备大小非法。"
 
-#: lib/luks2/luks2_reencrypt.c:3724
+#: lib/luks2/luks2_reencrypt.c:3747
 msgid "Reencryption in-progress. Cannot perform recovery."
 msgstr "重新加密正在进行中。无法执行恢复。"
 
-#: lib/luks2/luks2_reencrypt.c:3745
+#: lib/luks2/luks2_reencrypt.c:3768
 msgid "LUKS2 reencryption recovery failed."
 msgstr "LUKS2 重加密恢复失败。"
 
-#: lib/luks2/luks2_reencrypt.c:3878 lib/luks2/luks2_reencrypt.c:4357
+#: lib/luks2/luks2_reencrypt.c:3899 src/utils_reencrypt.c:574
+msgid "Reencryption of device with integrity profile is not supported."
+msgstr "不支持带有完整性 profile 信息的设备的重加密。"
+
+#: lib/luks2/luks2_reencrypt.c:3906 lib/luks2/luks2_reencrypt.c:4415
 msgid "Failed to initialize reencryption device stack."
 msgstr "未能初始化重新加密设备栈。"
 
-#: lib/luks2/luks2_reencrypt.c:3911
+#: lib/luks2/luks2_reencrypt.c:3939
 msgid "LUKS2 reencryption already initialized in metadata."
 msgstr "元数据中已初始化 LUKS2 重新加密。"
 
-#: lib/luks2/luks2_reencrypt.c:3919
+#: lib/luks2/luks2_reencrypt.c:3947
 msgid "Failed to initialize LUKS2 reencryption in metadata."
 msgstr "未能在元数据中初始化 LUKS2 重新加密。"
 
-#: lib/luks2/luks2_reencrypt.c:3972 lib/luks2/luks2_reencrypt.c:4004
-#: lib/luks2/luks2_reencrypt.c:4034
+#: lib/luks2/luks2_reencrypt.c:4000 lib/luks2/luks2_reencrypt.c:4032
+#: lib/luks2/luks2_reencrypt.c:4062
 msgid "Reencryption is not supported for DAX (persistent memory) devices."
 msgstr "不支持对 DAX（持久内存）设备进行重新加密。"
 
-#: lib/luks2/luks2_reencrypt.c:4063
+#: lib/luks2/luks2_reencrypt.c:4091
 msgid "Failed to set device segments for next reencryption hotzone."
 msgstr "未能为下一个重新加密热区设置设备段。"
 
-#: lib/luks2/luks2_reencrypt.c:4116
+#: lib/luks2/luks2_reencrypt.c:4145
 msgid "Failed to write reencryption resilience metadata."
 msgstr "未能写入重新加密韧性（resilience）元数据。"
 
-#: lib/luks2/luks2_reencrypt.c:4123
+#: lib/luks2/luks2_reencrypt.c:4152
 msgid "Decryption failed."
 msgstr "解密失败。"
 
-#: lib/luks2/luks2_reencrypt.c:4128
+#: lib/luks2/luks2_reencrypt.c:4157
 #, c-format
 msgid "Failed to write hotzone area starting at %<PRIu64>."
 msgstr "未能写入从 %<PRIu64> 开始的热区区域。"
 
 # stat() 主要就是出来一个各种文件信息……
-#: lib/luks2/luks2_reencrypt.c:4133
+#: lib/luks2/luks2_reencrypt.c:4162
 msgid "Failed to sync data."
 msgstr "未能同步数据。"
 
-#: lib/luks2/luks2_reencrypt.c:4141
+#: lib/luks2/luks2_reencrypt.c:4170
 msgid "Failed to update metadata after current reencryption hotzone completed."
 msgstr "当前重新加密热区完成后更新元数据失败。"
 
-#: lib/luks2/luks2_reencrypt.c:4230
+#: lib/luks2/luks2_reencrypt.c:4279
 msgid "Failed to write LUKS2 metadata."
 msgstr "未能写入 LUKS2 元数据。"
 
-#: lib/luks2/luks2_reencrypt.c:4253
+#: lib/luks2/luks2_reencrypt.c:4302
 msgid "Failed to wipe unused data device area."
 msgstr "未能擦除数据设备上未使用的区域。"
 
-#: lib/luks2/luks2_reencrypt.c:4259
+#: lib/luks2/luks2_reencrypt.c:4308
 #, c-format
 msgid "Failed to remove unused (unbound) keyslot %d."
 msgstr "未能移除未使用的（未绑定的）密钥槽 %d。"
 
-#: lib/luks2/luks2_reencrypt.c:4269
+#: lib/luks2/luks2_reencrypt.c:4318
 msgid "Failed to remove reencryption keyslot."
 msgstr "未能移除重新加密密钥槽。"
 
-#: lib/luks2/luks2_reencrypt.c:4279
+#: lib/luks2/luks2_reencrypt.c:4328
 #, c-format
 msgid "Fatal error while reencrypting chunk starting at %<PRIu64>, %<PRIu64> sectors long."
 msgstr "重新加密从 %<PRIu64> 开始、长 %<PRIu64> 个扇区的数据块时发生致命错误。"
 
-#: lib/luks2/luks2_reencrypt.c:4283
+#: lib/luks2/luks2_reencrypt.c:4332
 msgid "Online reencryption failed."
 msgstr "在线重新加密失败。"
 
-#: lib/luks2/luks2_reencrypt.c:4288
+#: lib/luks2/luks2_reencrypt.c:4337
 msgid "Do not resume the device unless replaced with error target manually."
 msgstr "除非已手动替换为 error 目标，否则请勿恢复（resume）该设备。"
 
-#: lib/luks2/luks2_reencrypt.c:4340
+#: lib/luks2/luks2_reencrypt.c:4390
 msgid "Cannot proceed with reencryption. Unexpected reencryption status."
 msgstr "无法继续重新加密。重新加密状态异常。"
 
-#: lib/luks2/luks2_reencrypt.c:4346
+#: lib/luks2/luks2_reencrypt.c:4396 lib/luks2/luks2_reencrypt.c:4403
 msgid "Missing or invalid reencrypt context."
 msgstr "重新加密上下文缺失或无效。"
 
-#: lib/luks2/luks2_reencrypt.c:4380 lib/luks2/luks2_reencrypt.c:4417
+#: lib/luks2/luks2_reencrypt.c:4438 lib/luks2/luks2_reencrypt.c:4475
 msgid "Failed to update reencryption context."
 msgstr "未能更新重新加密上下文。"
 
@@ -2120,22 +2163,22 @@ msgstr "未能更新重新加密上下文。"
 msgid "Reencryption metadata is invalid."
 msgstr "重加密元数据无效。"
 
-#: lib/luks2/hw_opal/hw_opal.c:335
+#: lib/luks2/hw_opal/hw_opal.c:337
 #, c-format
 msgid "OPAL range %d offset %<PRIu64> does not match expected values %<PRIu64>."
 msgstr "OPAL 锁定范围 %d 的偏移量 %<PRIu64> 与预期值 %<PRIu64> 不匹配。"
 
-#: lib/luks2/hw_opal/hw_opal.c:342
+#: lib/luks2/hw_opal/hw_opal.c:344
 #, c-format
 msgid "OPAL range %d length %<PRIu64> does not match device length %<PRIu64>."
 msgstr "OPAL 锁定范围 %d 的长度 %<PRIu64> 与设备长度 %<PRIu64> 不匹配。"
 
-#: lib/luks2/hw_opal/hw_opal.c:348
+#: lib/luks2/hw_opal/hw_opal.c:350
 #, c-format
 msgid "OPAL range %d locking is disabled."
 msgstr "OPAL 锁定范围 %d 的锁定已被禁用。"
 
-#: lib/luks2/hw_opal/hw_opal.c:358 lib/luks2/hw_opal/hw_opal.c:365
+#: lib/luks2/hw_opal/hw_opal.c:360 lib/luks2/hw_opal/hw_opal.c:367
 #, c-format
 msgid "Unexpected OPAL range %d lock state."
 msgstr "OPAL 锁定范围 %d 的锁定状态异常。"
@@ -2148,9 +2191,9 @@ msgstr "密钥槽加密参数只能为 LUKS2 设备设置。"
 msgid "Keyslot encryption parameters are not compatible with LUKS2 keyslot encryption."
 msgstr "密钥槽加密参数与 LUKS2 密钥槽加密不兼容。"
 
-#: src/cryptsetup.c:150 src/cryptsetup.c:1180 src/cryptsetup.c:1545
-#: src/utils_reencrypt.c:1890 src/utils_reencrypt_luks1.c:502
-#: src/utils_reencrypt_luks1.c:565
+#: src/cryptsetup.c:150 src/cryptsetup.c:1185 src/cryptsetup.c:1599
+#: src/utils_reencrypt.c:1916 src/utils_reencrypt_luks1.c:515
+#: src/utils_reencrypt_luks1.c:578
 msgid "No known cipher specification pattern detected."
 msgstr "未探测到已知的加密方法特征。"
 
@@ -2176,8 +2219,8 @@ msgstr "警告：在纯文本模式下指定密钥文件时将忽略参数 --has
 msgid "WARNING: The --keyfile-size option is being ignored, the read size is the same as the encryption key size.\n"
 msgstr "警告：将忽略参数 --keyfile-size，读取大小应与加密密钥大小一致。\n"
 
-#: src/cryptsetup.c:226 src/cryptsetup.c:1375 src/cryptsetup.c:1598
-#: src/integritysetup.c:189 src/utils_reencrypt.c:2141
+#: src/cryptsetup.c:226 src/cryptsetup.c:1424 src/cryptsetup.c:1652
+#: src/integritysetup.c:190 src/utils_reencrypt.c:2167
 #, c-format
 msgid "Blkid scan failed for %s."
 msgstr "%s 的 blkid 扫描失败。"
@@ -2187,10 +2230,10 @@ msgstr "%s 的 blkid 扫描失败。"
 msgid "Detected device signature(s) on %s. Proceeding further may damage existing data."
 msgstr "在 %s 上检测到设备签名。继续操作可能会损坏现有数据。"
 
-#: src/cryptsetup.c:238 src/cryptsetup.c:1261 src/cryptsetup.c:1309
-#: src/cryptsetup.c:1382 src/cryptsetup.c:1522 src/cryptsetup.c:1610
-#: src/cryptsetup.c:2495 src/cryptsetup.c:2925 src/integritysetup.c:179
-#: src/utils_reencrypt.c:111 src/utils_reencrypt.c:459
+#: src/cryptsetup.c:238 src/cryptsetup.c:1266 src/cryptsetup.c:1314
+#: src/cryptsetup.c:1368 src/cryptsetup.c:1431 src/cryptsetup.c:1576
+#: src/cryptsetup.c:1664 src/cryptsetup.c:2554 src/cryptsetup.c:2984
+#: src/integritysetup.c:180 src/utils_reencrypt.c:111 src/utils_reencrypt.c:459
 #: src/utils_reencrypt.c:927
 msgid "Operation aborted.\n"
 msgstr "操作中止。\n"
@@ -2238,7 +2281,7 @@ msgstr ""
 "它使得无需口令即可访问加密分区。\n"
 "此类导出应始终以加密形式存放在安全的位置。"
 
-#: src/cryptsetup.c:614 src/cryptsetup.c:700 src/cryptsetup.c:2520
+#: src/cryptsetup.c:614 src/cryptsetup.c:700 src/cryptsetup.c:2579
 msgid ""
 "The header dump with volume key is sensitive information\n"
 "that allows access to encrypted partition without a passphrase.\n"
@@ -2248,89 +2291,89 @@ msgstr ""
 "它使得无需口令即可访问加密分区。\n"
 "此类导出应以加密形式存放在安全的位置。"
 
-#: src/cryptsetup.c:755 src/cryptsetup.c:787
+#: src/cryptsetup.c:760 src/cryptsetup.c:792
 #, c-format
 msgid "Device %s is not a valid FVAULT2 device."
 msgstr "%s 不是有效的 FVAULT2 设备。"
 
-#: src/cryptsetup.c:795
+#: src/cryptsetup.c:800
 msgid "Cannot determine volume key size for FVAULT2, please use --key-size option."
 msgstr "无法确定 FVAULT2 的卷密钥大小，请使用 --key-size 选项。"
 
-#: src/cryptsetup.c:849 src/veritysetup.c:317 src/integritysetup.c:422
+#: src/cryptsetup.c:854 src/veritysetup.c:319 src/integritysetup.c:425
 #, c-format
 msgid "Device %s is still active and scheduled for deferred removal.\n"
 msgstr "设备 %s 仍处于激活状态，且已计划延迟删除。\n"
 
 # stat() 主要就是出来一个各种文件信息……
-#: src/cryptsetup.c:882 src/cryptsetup.c:1808 src/cryptsetup.c:2082
-#: src/cryptsetup.c:2229 src/cryptsetup.c:2648 src/cryptsetup.c:2730
-#: src/cryptsetup.c:3263
+#: src/cryptsetup.c:887 src/cryptsetup.c:1862 src/cryptsetup.c:2141
+#: src/cryptsetup.c:2288 src/cryptsetup.c:2707 src/cryptsetup.c:2789
+#: src/cryptsetup.c:3326
 #, c-format
 msgid "Failed to set external tokens path %s."
 msgstr "未能设置外部令牌路径 %s。"
 
-#: src/cryptsetup.c:891
+#: src/cryptsetup.c:896
 msgid "Resize of active device requires volume key in keyring but --disable-keyring option is set."
 msgstr "调整激活设备的大小需要密钥环中的卷密钥，但已设置 --disable-keyring 选项。"
 
-#: src/cryptsetup.c:1058
+#: src/cryptsetup.c:1063
 msgid "Benchmark interrupted."
 msgstr "基准测试已中断。"
 
-#: src/cryptsetup.c:1079
+#: src/cryptsetup.c:1084
 #, c-format
 msgid "PBKDF2-%-9s     N/A\n"
 msgstr "PBKDF2-%-9s     N/A\n"
 
-#: src/cryptsetup.c:1081
+#: src/cryptsetup.c:1086
 #, c-format
 msgid "PBKDF2-%-9s %7u iterations per second for %zu-bit key\n"
 msgstr "PBKDF2-%-9s %7u 迭代/秒，对于 %zu 位密钥\n"
 
-#: src/cryptsetup.c:1095
+#: src/cryptsetup.c:1100
 #, c-format
 msgid "%-10s N/A\n"
 msgstr "%-10s N/A\n"
 
-#: src/cryptsetup.c:1097
+#: src/cryptsetup.c:1102
 #, c-format
 msgid "%-10s %4u iterations, %5u memory, %1u parallel threads (CPUs) for %zu-bit key (requested %u ms time)\n"
 msgstr "%-10s %4u 次迭代、%5u 内存、%1u 并行线程（CPU），对于 %zu 位密钥（请求了 %u 毫秒时间）\n"
 
-#: src/cryptsetup.c:1121
+#: src/cryptsetup.c:1126
 msgid "Result of benchmark is not reliable."
 msgstr "基准测试结果不可靠。"
 
-#: src/cryptsetup.c:1172
+#: src/cryptsetup.c:1177
 msgid "# Tests are approximate using memory only (no storage IO).\n"
 msgstr "# 测试仅使用内存（无存储 IO）。\n"
 
 #. TRANSLATORS: The string is header of a table and must be exactly (right side) aligned.
-#: src/cryptsetup.c:1197
+#: src/cryptsetup.c:1202
 #, c-format
 msgid "#%*s Algorithm |       Key |      Encryption |      Decryption\n"
 msgstr "#%*s算法       |      密钥 | 加密            | 解密\n"
 
-#: src/cryptsetup.c:1205
+#: src/cryptsetup.c:1210
 #, c-format
 msgid "Cipher %s (with %i bits key) is not available."
 msgstr "加密方法 %s（%i 位密钥）不可用。"
 
 #. TRANSLATORS: The string is header of a table and must be exactly (right side) aligned.
-#: src/cryptsetup.c:1226
+#: src/cryptsetup.c:1231
 msgid "#     Algorithm |       Key |      Encryption |      Decryption\n"
 msgstr "#     算法      |      密钥 |    加密         |      解密\n"
 
-#: src/cryptsetup.c:1239
+#: src/cryptsetup.c:1244
 msgid "N/A"
 msgstr "不可用"
 
-#: src/cryptsetup.c:1242
+#: src/cryptsetup.c:1247
 msgid "# Cipher speed test is not available.\n"
 msgstr "# 加密算法速度测试不可用。\n"
 
-#: src/cryptsetup.c:1258
+#: src/cryptsetup.c:1263
 msgid ""
 "Unprotected LUKS2 reencryption metadata detected. Please verify the reencryption operation is desirable (see luksDump output)\n"
 "and continue (upgrade metadata) only if you acknowledge the operation as genuine."
@@ -2338,27 +2381,41 @@ msgstr ""
 "检测到未受保护的 LUKS2 重新加密元数据。请确认此重新加密操作确为您所需（参见 luksDump 输出），\n"
 "只有在您确认该操作确实由您发起时才继续（升级元数据）。"
 
-#: src/cryptsetup.c:1264
+#: src/cryptsetup.c:1269
 msgid "Enter passphrase to protect and upgrade reencryption metadata: "
 msgstr "输入用于保护并升级重新加密元数据的口令: "
 
-#: src/cryptsetup.c:1308
+#: src/cryptsetup.c:1313
 msgid "Really proceed with LUKS2 reencryption recovery?"
 msgstr "确定要继续进行 LUKS2 重新加密恢复吗？"
 
-#: src/cryptsetup.c:1317
+#: src/cryptsetup.c:1322
 msgid "Enter passphrase to verify reencryption metadata digest: "
 msgstr "输入用于校验重新加密元数据摘要的口令: "
 
-#: src/cryptsetup.c:1319
+#: src/cryptsetup.c:1324
 msgid "Enter passphrase for reencryption recovery: "
 msgstr "输入用于重新加密恢复的口令: "
 
-#: src/cryptsetup.c:1381
+#: src/cryptsetup.c:1365
+msgid ""
+"Legacy LUKS2 OPAL metadata without authentication detected.\n"
+"This command will upgrade the metadata to authenticated metadata.\n"
+"Continue ONLY if you are sure that this device uses OPAL HW encryption."
+msgstr ""
+"检测到未经认证的旧版 LUKS2 OPAL 元数据。\n"
+"此命令会将元数据升级为经认证的元数据。\n"
+"【仅当】您确定此设备使用 OPAL 硬件加密时才继续。"
+
+#: src/cryptsetup.c:1371
+msgid "Enter passphrase to upgrade OPAL metadata: "
+msgstr "输入用于升级 OPAL 元数据的口令: "
+
+#: src/cryptsetup.c:1430
 msgid "Really try to repair LUKS device header?"
 msgstr "确定要尝试修复 LUKS 设备标头吗？"
 
-#: src/cryptsetup.c:1409 src/integritysetup.c:76 src/integritysetup.c:246
+#: src/cryptsetup.c:1463 src/integritysetup.c:77 src/integritysetup.c:247
 msgid ""
 "\n"
 "Wipe interrupted."
@@ -2366,7 +2423,7 @@ msgstr ""
 "\n"
 "擦除被打断。"
 
-#: src/cryptsetup.c:1414 src/integritysetup.c:81 src/integritysetup.c:291
+#: src/cryptsetup.c:1468 src/integritysetup.c:82 src/integritysetup.c:292
 msgid ""
 "Wiping device to initialize integrity checksum.\n"
 "You can interrupt this by pressing CTRL+c (rest of not wiped device will contain invalid checksum).\n"
@@ -2374,168 +2431,168 @@ msgstr ""
 "正在擦除设备以初始化完整性校验和。\n"
 "您可以按 CTRL+c 中断此操作（设备中未被擦除的部分将含有无效的校验和）。\n"
 
-#: src/cryptsetup.c:1436 src/integritysetup.c:103
+#: src/cryptsetup.c:1490 src/integritysetup.c:104
 #, c-format
 msgid "Cannot deactivate temporary device %s."
 msgstr "无法停用临时设备 %s。"
 
-#: src/cryptsetup.c:1484
+#: src/cryptsetup.c:1538
 msgid "OPAL hw-only encryption does not support --cipher and --key-size, options ignored."
 msgstr "OPAL 纯硬件加密不支持 --cipher 和 --key-size，已忽略这些选项。"
 
-#: src/cryptsetup.c:1497
+#: src/cryptsetup.c:1551
 msgid "Integrity option can be used only for LUKS2 format."
 msgstr "数据完整性选项只能用于 LUKS2 格式。"
 
-#: src/cryptsetup.c:1502 src/cryptsetup.c:1582
+#: src/cryptsetup.c:1556 src/cryptsetup.c:1636
 msgid "Unsupported LUKS2 metadata size options."
 msgstr "不支持的 LUKS2 元数据大小选项。"
 
-#: src/cryptsetup.c:1507
+#: src/cryptsetup.c:1561
 msgid "OPAL is supported only for LUKS2 format."
 msgstr "只有 LUKS2 格式支持 OPAL。"
 
-#: src/cryptsetup.c:1512
+#: src/cryptsetup.c:1566
 msgid "Inline hw tags are supported only for LUKS2 format."
 msgstr "只有 LUKS2 格式支持内联硬件标签。"
 
-#: src/cryptsetup.c:1521
+#: src/cryptsetup.c:1575
 msgid "Header file does not exist, do you want to create it?"
 msgstr "标头文件不存在，是否要创建它？"
 
-#: src/cryptsetup.c:1529
+#: src/cryptsetup.c:1583
 #, c-format
 msgid "Cannot create header file %s."
 msgstr "无法创建标头文件 %s。"
 
-#: src/cryptsetup.c:1555 src/integritysetup.c:127 src/integritysetup.c:142
-#: src/integritysetup.c:151 src/integritysetup.c:330 src/integritysetup.c:338
-#: src/integritysetup.c:348
+#: src/cryptsetup.c:1609 src/integritysetup.c:128 src/integritysetup.c:143
+#: src/integritysetup.c:152 src/integritysetup.c:331 src/integritysetup.c:339
+#: src/integritysetup.c:349
 msgid "No known integrity specification pattern detected."
 msgstr "未探测到已知的完整性校验规格特征。"
 
-#: src/cryptsetup.c:1557
+#: src/cryptsetup.c:1611
 msgid "Cannot use specified integrity key size."
 msgstr "无法使用指定的完整性校验密钥大小。"
 
-#: src/cryptsetup.c:1575
+#: src/cryptsetup.c:1629
 #, c-format
 msgid "Cannot use %s as on-disk header."
 msgstr "无法将 %s 作为磁盘上的标头使用。"
 
-#: src/cryptsetup.c:1604 src/integritysetup.c:173
+#: src/cryptsetup.c:1658 src/integritysetup.c:174
 #, c-format
 msgid "This will overwrite data on %s irrevocably."
 msgstr "这将覆盖 %s 上的数据，该动作不可取消。"
 
-#: src/cryptsetup.c:1641
+#: src/cryptsetup.c:1695
 msgid "OPAL Admin password cannot be empty."
 msgstr "OPAL 管理员密码不能为空。"
 
 # stat() 主要就是出来一个各种文件信息……
-#: src/cryptsetup.c:1655 src/cryptsetup.c:2099 src/cryptsetup.c:2242
-#: src/cryptsetup.c:2377 src/cryptsetup.c:2443 src/utils_reencrypt_luks1.c:428
+#: src/cryptsetup.c:1709 src/cryptsetup.c:2158 src/cryptsetup.c:2301
+#: src/cryptsetup.c:2436 src/cryptsetup.c:2502 src/utils_reencrypt_luks1.c:441
 msgid "Failed to set pbkdf parameters."
 msgstr "设置 pbkdf 参数失败。"
 
-#: src/cryptsetup.c:1786
+#: src/cryptsetup.c:1840
 msgid "Reduced data offset is allowed only for detached LUKS header."
 msgstr "只有分离的 LUKS 标头才允许使用缩减的数据偏移量。"
 
-#: src/cryptsetup.c:1793
+#: src/cryptsetup.c:1847
 #, c-format
 msgid "LUKS file container %s is too small for activation, there is no remaining space for data."
 msgstr "LUKS 文件容器 %s 太小，无法激活，没有剩余空间存放数据。"
 
-#: src/cryptsetup.c:1835 src/cryptsetup.c:2248 src/utils_reencrypt.c:278
-#: src/utils_reencrypt.c:371 src/utils_reencrypt.c:1910
+#: src/cryptsetup.c:1889 src/cryptsetup.c:2307 src/utils_reencrypt.c:278
+#: src/utils_reencrypt.c:371 src/utils_reencrypt.c:1936
 msgid "Cannot determine volume key size for LUKS without keyslots, please use --key-size option."
 msgstr "无法确定不含密钥槽的 LUKS 的卷密钥大小，请使用 --key-size 选项。"
 
-#: src/cryptsetup.c:1854 src/utils_reencrypt.c:304
+#: src/cryptsetup.c:1908 src/utils_reencrypt.c:304
 msgid "Device requires two volume keys."
 msgstr "设备需要两个卷密钥。"
 
-#: src/cryptsetup.c:1889
+#: src/cryptsetup.c:1943
 msgid "Some specified activation parameters were ignored with OPAL hw-only encryption."
 msgstr "在 OPAL 纯硬件加密下，部分指定的激活参数已被忽略。"
 
-#: src/cryptsetup.c:1894
+#: src/cryptsetup.c:1948
 msgid "Device activated but cannot make flags persistent."
 msgstr "设备已激活，但无法将旗标设为持久。"
 
-#: src/cryptsetup.c:1974 src/cryptsetup.c:2042
+#: src/cryptsetup.c:2029 src/cryptsetup.c:2099
 #, c-format
 msgid "Keyslot %d is selected for deletion."
 msgstr "已选中密钥槽 %d 进行删除。"
 
-#: src/cryptsetup.c:1986 src/cryptsetup.c:2046
+#: src/cryptsetup.c:2041 src/cryptsetup.c:2103
 msgid "This is the last keyslot. Device will become unusable after purging this key."
 msgstr "这是最后一个密钥槽。设备在清空此密钥后将不可用。"
 
-#: src/cryptsetup.c:1987
+#: src/cryptsetup.c:2042
 msgid "Enter any remaining passphrase: "
 msgstr "输入任意剩余的口令: "
 
-#: src/cryptsetup.c:1988 src/cryptsetup.c:2048
+#: src/cryptsetup.c:2043 src/cryptsetup.c:2105
 msgid "Operation aborted, the keyslot was NOT wiped.\n"
 msgstr "操作中止，密钥槽【未被】擦除。\n"
 
-#: src/cryptsetup.c:2024
+#: src/cryptsetup.c:2081
 msgid "Enter passphrase to be deleted: "
 msgstr "输入要移除的口令: "
 
-#: src/cryptsetup.c:2074 src/cryptsetup.c:2426 src/cryptsetup.c:3087
-#: src/cryptsetup.c:3254
+#: src/cryptsetup.c:2133 src/cryptsetup.c:2485 src/cryptsetup.c:3150
+#: src/cryptsetup.c:3317
 #, c-format
 msgid "Device %s is not a valid LUKS2 device."
 msgstr "设备 %s 不是有效的 LUKS2 设备。"
 
-#: src/cryptsetup.c:2113 src/cryptsetup.c:2312
+#: src/cryptsetup.c:2172 src/cryptsetup.c:2371
 msgid "Enter new passphrase for key slot: "
 msgstr "输入密钥槽的新口令: "
 
-#: src/cryptsetup.c:2147 src/utils_luks.c:342
+#: src/cryptsetup.c:2206 src/utils_luks.c:342
 #, c-format
 msgid "Enter token PIN: "
 msgstr "输入令牌 PIN："
 
-#: src/cryptsetup.c:2149 src/utils_luks.c:344
+#: src/cryptsetup.c:2208 src/utils_luks.c:344
 #, c-format
 msgid "Enter token %d PIN: "
 msgstr "输入令牌 %d PIN："
 
-#: src/cryptsetup.c:2208
+#: src/cryptsetup.c:2267
 msgid "WARNING: The --key-slot parameter is used for new keyslot number.\n"
 msgstr "警告：--key-slot 参数用于指定新的密钥槽编号。\n"
 
-#: src/cryptsetup.c:2285 src/utils_reencrypt_luks1.c:1094
+#: src/cryptsetup.c:2344 src/utils_reencrypt_luks1.c:1107
 #, c-format
 msgid "Enter any existing passphrase: "
 msgstr "输入任意已存在的口令: "
 
-#: src/cryptsetup.c:2381
+#: src/cryptsetup.c:2440
 msgid "Enter passphrase to be changed: "
 msgstr "输入要更改的口令: "
 
-#: src/cryptsetup.c:2397 src/utils_reencrypt_luks1.c:1080
+#: src/cryptsetup.c:2456 src/utils_reencrypt_luks1.c:1093
 msgid "Enter new passphrase: "
 msgstr "输入新口令: "
 
-#: src/cryptsetup.c:2447
+#: src/cryptsetup.c:2506
 msgid "Enter passphrase for keyslot to be converted: "
 msgstr "输入待转换密钥槽的口令: "
 
-#: src/cryptsetup.c:2471
+#: src/cryptsetup.c:2530
 msgid "Only one device argument for isLuks operation is supported."
 msgstr "isLuks 操作仅支持一个设备参数。"
 
-#: src/cryptsetup.c:2576
+#: src/cryptsetup.c:2635
 #, c-format
 msgid "Keyslot %d does not contain unbound key."
 msgstr "密钥槽 %d 不含未绑定的密钥。"
 
-#: src/cryptsetup.c:2581
+#: src/cryptsetup.c:2640
 msgid ""
 "The header dump with unbound key is sensitive information.\n"
 "This dump should be stored encrypted in a safe place."
@@ -2543,52 +2600,60 @@ msgstr ""
 "包含未绑定密钥的标头导出属于敏感信息。\n"
 "此类导出应以加密形式存放在安全的位置。"
 
-#: src/cryptsetup.c:2676 src/cryptsetup.c:2713
+#: src/cryptsetup.c:2735 src/cryptsetup.c:2772
 #, c-format
 msgid "%s is not active %s device name."
 msgstr "%s 不是已激活的 %s 设备名称。"
 
-#: src/cryptsetup.c:2708
+#: src/cryptsetup.c:2767
 #, c-format
 msgid "%s is not active LUKS device name or header is missing."
 msgstr "%s 不是已激活的 LUKS 设备名称，或者标头缺失。"
 
-#: src/cryptsetup.c:2785 src/cryptsetup.c:2804
+#: src/cryptsetup.c:2844 src/cryptsetup.c:2863
 msgid "Option --header-backup-file is required."
 msgstr "必须指定 --header-backup-file 选项。"
 
-#: src/cryptsetup.c:2835
+#: src/cryptsetup.c:2894
 #, c-format
 msgid "%s is not cryptsetup managed device."
 msgstr "%s 不是 cryptsetup 所管理的设备。"
 
-#: src/cryptsetup.c:2846
+#: src/cryptsetup.c:2905
 #, c-format
 msgid "Refresh is not supported for device type %s"
 msgstr "设备类型 %s 不支持刷新"
 
-#: src/cryptsetup.c:2896
+#: src/cryptsetup.c:2955
 #, c-format
 msgid "Unrecognized metadata device type %s."
 msgstr "未能识别的元数据设备类型 %s。"
 
-#: src/cryptsetup.c:2898
+#: src/cryptsetup.c:2957
 msgid "Command requires device and mapped name as arguments."
 msgstr "命令需要设备及映射名作为参数。"
 
-#: src/cryptsetup.c:2916
+#: src/cryptsetup.c:2975
 msgid "Enter OPAL PSID: "
 msgstr "输入 OPAL PSID："
 
-#: src/cryptsetup.c:2916
+#: src/cryptsetup.c:2975
 msgid "Enter OPAL Admin password: "
 msgstr "输入 OPAL 管理员密码: "
 
-#: src/cryptsetup.c:2924
+#: src/cryptsetup.c:2983
 msgid "WARNING: WHOLE disk will be factory reset and all data will be lost! Continue?"
 msgstr "警告：整个磁盘将恢复出厂设置，所有数据都会丢失！是否继续？"
 
-#: src/cryptsetup.c:2967
+#: src/cryptsetup.c:2992
+msgid "Invalid OPAL Admin password provided."
+msgstr "提供的 OPAL 管理员密码无效。"
+
+#: src/cryptsetup.c:2994
+msgid "OPAL erase failed."
+msgstr "OPAL 擦除失败。"
+
+#: src/cryptsetup.c:3030
 #, c-format
 msgid ""
 "This operation will erase all keyslots on device %s.\n"
@@ -2597,365 +2662,365 @@ msgstr ""
 "该操作将清空设备 %s 上所有的密钥槽。\n"
 "设备在此操作后将不可用。"
 
-#: src/cryptsetup.c:2974
+#: src/cryptsetup.c:3037
 msgid "Operation aborted, keyslots were NOT wiped.\n"
 msgstr "操作已中止，密钥槽没有被擦除。\n"
 
-#: src/cryptsetup.c:3013
+#: src/cryptsetup.c:3076
 msgid "Invalid LUKS type, only luks1 and luks2 are supported."
 msgstr "无效的 LUKS 类型，只支持 luks1 和 luks2。"
 
-#: src/cryptsetup.c:3029
+#: src/cryptsetup.c:3092
 #, c-format
 msgid "Device is already %s type."
 msgstr "设备已为 %s 类型。"
 
-#: src/cryptsetup.c:3036
+#: src/cryptsetup.c:3099
 #, c-format
 msgid "This operation will convert %s to %s format.\n"
 msgstr "此操作会将 %s 转换为 %s 格式。\n"
 
-#: src/cryptsetup.c:3039
+#: src/cryptsetup.c:3102
 msgid "Operation aborted, device was NOT converted.\n"
 msgstr "操作已中止，设备未被转换。\n"
 
-#: src/cryptsetup.c:3079
+#: src/cryptsetup.c:3142
 msgid "Option --priority, --label or --subsystem is missing."
 msgstr "选项 --priority、--label 或 --subsystem 缺失。"
 
-#: src/cryptsetup.c:3113 src/cryptsetup.c:3153 src/cryptsetup.c:3173
+#: src/cryptsetup.c:3176 src/cryptsetup.c:3216 src/cryptsetup.c:3236
 #, c-format
 msgid "Token %d is invalid."
 msgstr "令牌 %d 无效。"
 
-#: src/cryptsetup.c:3116 src/cryptsetup.c:3176
+#: src/cryptsetup.c:3179 src/cryptsetup.c:3239
 #, c-format
 msgid "Token %d in use."
 msgstr "令牌 %d 正在使用中。"
 
 # stat() 主要就是出来一个各种文件信息……
-#: src/cryptsetup.c:3128
+#: src/cryptsetup.c:3191
 #, c-format
 msgid "Failed to add luks2-keyring token %d."
 msgstr "未能添加 luks2-keyring 令牌 %d。"
 
-#: src/cryptsetup.c:3139 src/cryptsetup.c:3202
+#: src/cryptsetup.c:3202 src/cryptsetup.c:3265
 #, c-format
 msgid "Failed to assign token %d to keyslot %d."
 msgstr "未能将令牌 %d 分配给密钥槽 %d。"
 
-#: src/cryptsetup.c:3156
+#: src/cryptsetup.c:3219
 #, c-format
 msgid "Token %d is not in use."
 msgstr "令牌 %d 未使用。"
 
-#: src/cryptsetup.c:3193
+#: src/cryptsetup.c:3256
 msgid "Failed to import token from file."
 msgstr "未能从文件导入令牌。"
 
-#: src/cryptsetup.c:3218
+#: src/cryptsetup.c:3281
 #, c-format
 msgid "Failed to get token %d for export."
 msgstr "未能获取要导出的令牌 %d。"
 
-#: src/cryptsetup.c:3231
+#: src/cryptsetup.c:3294
 #, c-format
 msgid "Token %d is not assigned to keyslot %d."
 msgstr "令牌 %d 未分配给密钥槽 %d。"
 
-#: src/cryptsetup.c:3233 src/cryptsetup.c:3240
+#: src/cryptsetup.c:3296 src/cryptsetup.c:3303
 #, c-format
 msgid "Failed to unassign token %d from keyslot %d."
 msgstr "未能将令牌 %d 从密钥槽 %d 解除分配。"
 
-#: src/cryptsetup.c:3299
+#: src/cryptsetup.c:3362
 msgid "Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only for TCRYPT device."
 msgstr "选项 --tcrypt-hidden, --tcrypt-system 或 --tcrypt-backup 只支持 TCRYPT 设备。"
 
-#: src/cryptsetup.c:3302
+#: src/cryptsetup.c:3365
 msgid "Option --veracrypt or --disable-veracrypt is supported only for TCRYPT device type."
 msgstr "选项 --veracrypt、--disable-veracrypt 只支持 TCRYPT 设备类型。"
 
-#: src/cryptsetup.c:3305
+#: src/cryptsetup.c:3368
 msgid "Option --veracrypt-pim is supported only for VeraCrypt compatible devices."
 msgstr "选项 --veracrypt-pim 只支持兼容 VeraCrypt 的设备。"
 
-#: src/cryptsetup.c:3309
+#: src/cryptsetup.c:3372
 msgid "Option --veracrypt-query-pim is supported only for VeraCrypt compatible devices."
 msgstr "选项 --veracrypt-query-pim 只支持兼容 VeraCrypt 的设备。"
 
-#: src/cryptsetup.c:3311
+#: src/cryptsetup.c:3374
 msgid "The options --veracrypt-pim and --veracrypt-query-pim are mutually exclusive."
 msgstr "选项 --veracrypt-pim、--veracrypt-query-pim 互斥。"
 
-#: src/cryptsetup.c:3320
+#: src/cryptsetup.c:3383
 msgid "Option --persistent is not allowed with --test-passphrase."
 msgstr "不允许将选项 --persistent 与 --test-passphrase 一起使用。"
 
-#: src/cryptsetup.c:3323
+#: src/cryptsetup.c:3386
 msgid "Options --refresh and --test-passphrase are mutually exclusive."
 msgstr "选项 --refresh、--test-passphrase 互斥。"
 
-#: src/cryptsetup.c:3326
+#: src/cryptsetup.c:3389
 msgid "Option --shared is allowed only for open of plain device."
 msgstr "选项 --shared 只适用于打开纯（plain）设备。"
 
-#: src/cryptsetup.c:3329
+#: src/cryptsetup.c:3392
 msgid "Option --skip is supported only for open of plain and loopaes devices."
 msgstr "选项 --skip 只适用于打开纯（plain）设备和 loopaes 设备。"
 
-#: src/cryptsetup.c:3332
+#: src/cryptsetup.c:3395
 msgid "Option --offset with open action is only supported for plain and loopaes devices."
 msgstr "选项 --offset 只适用于打开纯（plain）设备和 loopaes 设备。"
 
-#: src/cryptsetup.c:3335
+#: src/cryptsetup.c:3398
 msgid "Option --tcrypt-hidden cannot be combined with --allow-discards."
 msgstr "选项 --tcrypt-hidden 不能与 --allow-discards 共用。"
 
-#: src/cryptsetup.c:3339
+#: src/cryptsetup.c:3402
 msgid "Sector size option with open action is supported only for plain devices."
 msgstr "只有纯（plain）设备可以在打开时指定扇区大小。"
 
-#: src/cryptsetup.c:3343
+#: src/cryptsetup.c:3406
 msgid "Large IV sectors option is supported only for opening plain type device with sector size larger than 512 bytes."
 msgstr "只有扇区大小超过512字节的纯（plain）设备可以使用大IV扇区选项。"
 
-#: src/cryptsetup.c:3348
+#: src/cryptsetup.c:3411
 msgid "Option --test-passphrase is allowed only for open of LUKS, TCRYPT, BITLK and FVAULT2 devices."
 msgstr "选项 --test-passphrase 只能用于打开 LUKS、TCRYPT、BITLK、FVAULT2 设备。"
 
-#: src/cryptsetup.c:3351 src/cryptsetup.c:3381
+#: src/cryptsetup.c:3414 src/cryptsetup.c:3444
 msgid "Options --device-size and --size cannot be combined."
 msgstr "选项 --device-size 和 --size 不能组合使用。"
 
-#: src/cryptsetup.c:3354
+#: src/cryptsetup.c:3417
 msgid "Option --unbound is allowed only for open of luks device."
 msgstr "选项 --unbound 只适用于打开 luks 设备。"
 
-#: src/cryptsetup.c:3357
+#: src/cryptsetup.c:3420
 msgid "Option --unbound cannot be used without --test-passphrase."
 msgstr "选项 --unbound 不能在没有 --test-passphrase 的情况下使用。"
 
-#: src/cryptsetup.c:3361
+#: src/cryptsetup.c:3424
 msgid "Option --volume-key-keyring cannot be combined with --hash or --volume-key-file."
 msgstr "选项 --volume-key-keyring 不能与 --hash 或 --volume-key-file 组合使用。"
 
-#: src/cryptsetup.c:3364
+#: src/cryptsetup.c:3427
 msgid "Both --volume-key-file options must be paired with respective --key-size options."
 msgstr "两个 --volume-key-file 选项都必须与各自对应的 --key-size 选项配对使用。"
 
-#: src/cryptsetup.c:3373 src/veritysetup.c:673 src/integritysetup.c:793
+#: src/cryptsetup.c:3436 src/veritysetup.c:675 src/integritysetup.c:801
 msgid "Options --cancel-deferred and --deferred cannot be used at the same time."
 msgstr "选项 --cancel-deferred 和 --deferred 不能一起使用。"
 
-#: src/cryptsetup.c:3389
+#: src/cryptsetup.c:3452
 msgid "Option --active-name can be set only for LUKS2 device."
 msgstr "选项 --active-name 只能为 LUKS2 设备设置。"
 
-#: src/cryptsetup.c:3392
+#: src/cryptsetup.c:3455
 msgid "Options --active-name and --force-offline-reencrypt cannot be combined."
 msgstr "选项 --active-name 和 --force-offline-reencrypt 不能组合使用。"
 
-#: src/cryptsetup.c:3395
+#: src/cryptsetup.c:3458
 msgid "Options --new-volume-key-file and --keep-key cannot be combined."
 msgstr "选项 --new-volume-key-file 和 --keep-key 不能组合使用。"
 
-#: src/cryptsetup.c:3398
+#: src/cryptsetup.c:3461
 msgid "Options --new-volume-key-keyring and --keep-key cannot be combined."
 msgstr "选项 --new-volume-key-keyring 和 --keep-key 不能组合使用。"
 
-#: src/cryptsetup.c:3406 src/cryptsetup.c:3436
+#: src/cryptsetup.c:3469 src/cryptsetup.c:3499
 msgid "Keyslot specification is required."
 msgstr "必须指定密钥槽。"
 
-#: src/cryptsetup.c:3414
+#: src/cryptsetup.c:3477
 msgid "Options --align-payload and --offset cannot be combined."
 msgstr "选项 --align-payload 和 --offset 不能组合使用。"
 
-#: src/cryptsetup.c:3417
+#: src/cryptsetup.c:3480
 msgid "Option --integrity-no-wipe can be used only for format action with integrity extension."
 msgstr "选项 --integrity-no-wipe 只能用于带完整性校验扩展的 format 动作。"
 
-#: src/cryptsetup.c:3420
+#: src/cryptsetup.c:3483
 msgid "Only one of --use-[u]random options is allowed."
 msgstr "--use-[u]random 选项只能用一处。"
 
-#: src/cryptsetup.c:3428
+#: src/cryptsetup.c:3491
 msgid "Key size is required with --unbound option."
 msgstr "使用 --unbound 选项时必须指定密钥大小。"
 
-#: src/cryptsetup.c:3448
+#: src/cryptsetup.c:3511
 msgid "Invalid token action."
 msgstr "无效的令牌动作。"
 
-#: src/cryptsetup.c:3451
+#: src/cryptsetup.c:3514
 msgid "--key-description parameter is mandatory for token add action."
 msgstr "对于 token add 动作，--key-description 参数是必需的。"
 
-#: src/cryptsetup.c:3455 src/cryptsetup.c:3468
+#: src/cryptsetup.c:3518 src/cryptsetup.c:3531
 msgid "Action requires specific token. Use --token-id parameter."
 msgstr "此动作需要指定具体的令牌。请使用 --token-id 参数。"
 
-#: src/cryptsetup.c:3459
+#: src/cryptsetup.c:3522
 msgid "Option --unbound is valid only with token add action."
 msgstr "选项 --unbound 仅在 token add 动作中有效。"
 
-#: src/cryptsetup.c:3461
+#: src/cryptsetup.c:3524
 msgid "Options --key-slot and --unbound cannot be combined."
 msgstr "选项 --key-slot 和 --unbound 不能组合使用。"
 
-#: src/cryptsetup.c:3466
+#: src/cryptsetup.c:3529
 msgid "Action requires specific keyslot. Use --key-slot parameter."
 msgstr "此动作需要指定具体的密钥槽。请使用 --key-slot 参数。"
 
-#: src/cryptsetup.c:3482
+#: src/cryptsetup.c:3545
 msgid "<device> [--type <type>] [<name>]"
 msgstr "<设备> [--type <类型>] [<名称>]"
 
-#: src/cryptsetup.c:3482 src/veritysetup.c:487 src/integritysetup.c:560
+#: src/cryptsetup.c:3545 src/veritysetup.c:489 src/integritysetup.c:564
 msgid "open device as <name>"
 msgstr "以 <名称> 打开设备"
 
-#: src/cryptsetup.c:3483 src/cryptsetup.c:3484 src/cryptsetup.c:3485
-#: src/veritysetup.c:488 src/veritysetup.c:489 src/integritysetup.c:561
-#: src/integritysetup.c:562 src/integritysetup.c:564
+#: src/cryptsetup.c:3546 src/cryptsetup.c:3547 src/cryptsetup.c:3548
+#: src/veritysetup.c:490 src/veritysetup.c:491 src/integritysetup.c:565
+#: src/integritysetup.c:566 src/integritysetup.c:568
 msgid "<name>"
 msgstr "<名称>"
 
-#: src/cryptsetup.c:3483 src/veritysetup.c:488 src/integritysetup.c:561
+#: src/cryptsetup.c:3546 src/veritysetup.c:490 src/integritysetup.c:565
 msgid "close device (remove mapping)"
 msgstr "关闭设备（移除映射）"
 
-#: src/cryptsetup.c:3484 src/integritysetup.c:564
+#: src/cryptsetup.c:3547 src/integritysetup.c:568
 msgid "resize active device"
 msgstr "改变活动设备大小"
 
-#: src/cryptsetup.c:3485
+#: src/cryptsetup.c:3548
 msgid "show device status"
 msgstr "显示设备状态"
 
-#: src/cryptsetup.c:3486
+#: src/cryptsetup.c:3549
 msgid "[--cipher <cipher>]"
 msgstr "[--cipher <加密算法>]"
 
-#: src/cryptsetup.c:3486
+#: src/cryptsetup.c:3549
 msgid "benchmark cipher"
 msgstr "基准测试加密方法"
 
-#: src/cryptsetup.c:3487 src/cryptsetup.c:3488 src/cryptsetup.c:3489
-#: src/cryptsetup.c:3490 src/cryptsetup.c:3491 src/cryptsetup.c:3498
-#: src/cryptsetup.c:3499 src/cryptsetup.c:3500 src/cryptsetup.c:3501
-#: src/cryptsetup.c:3502 src/cryptsetup.c:3503 src/cryptsetup.c:3504
-#: src/cryptsetup.c:3505 src/cryptsetup.c:3506 src/cryptsetup.c:3507
+#: src/cryptsetup.c:3550 src/cryptsetup.c:3551 src/cryptsetup.c:3552
+#: src/cryptsetup.c:3553 src/cryptsetup.c:3554 src/cryptsetup.c:3561
+#: src/cryptsetup.c:3562 src/cryptsetup.c:3563 src/cryptsetup.c:3564
+#: src/cryptsetup.c:3565 src/cryptsetup.c:3566 src/cryptsetup.c:3567
+#: src/cryptsetup.c:3568 src/cryptsetup.c:3569 src/cryptsetup.c:3570
 msgid "<device>"
 msgstr "<设备>"
 
-#: src/cryptsetup.c:3487
+#: src/cryptsetup.c:3550
 msgid "try to repair on-disk metadata"
 msgstr "尝试修复磁盘上的元数据"
 
-#: src/cryptsetup.c:3488
+#: src/cryptsetup.c:3551
 msgid "reencrypt LUKS2 device"
 msgstr "重加密 LUKS2 设备"
 
-#: src/cryptsetup.c:3489
+#: src/cryptsetup.c:3552
 msgid "erase all keyslots (remove encryption key)"
 msgstr "清空所有密钥槽（移除加密密钥）"
 
-#: src/cryptsetup.c:3490
+#: src/cryptsetup.c:3553
 msgid "convert LUKS from/to LUKS2 format"
 msgstr "在 LUKS 和 LUKS2 格式之间转换"
 
-#: src/cryptsetup.c:3491
+#: src/cryptsetup.c:3554
 msgid "set permanent configuration options for LUKS2"
 msgstr "为 LUKS2 设置永久配置选项"
 
-#: src/cryptsetup.c:3492 src/cryptsetup.c:3493
+#: src/cryptsetup.c:3555 src/cryptsetup.c:3556
 msgid "<device> [<new key file>]"
 msgstr "<设备> [<新密钥文件>]"
 
-#: src/cryptsetup.c:3492
+#: src/cryptsetup.c:3555
 msgid "formats a LUKS device"
 msgstr "格式化一个 LUKS 设备"
 
-#: src/cryptsetup.c:3493
+#: src/cryptsetup.c:3556
 msgid "add key to LUKS device"
 msgstr "向 LUKS 设备添加密钥"
 
-#: src/cryptsetup.c:3494 src/cryptsetup.c:3495 src/cryptsetup.c:3496
+#: src/cryptsetup.c:3557 src/cryptsetup.c:3558 src/cryptsetup.c:3559
 msgid "<device> [<key file>]"
 msgstr "<设备> [<密钥文件>]"
 
-#: src/cryptsetup.c:3494
+#: src/cryptsetup.c:3557
 msgid "removes supplied key or key file from LUKS device"
 msgstr "移除 LUKS 设备中指定的密钥或密钥文件"
 
-#: src/cryptsetup.c:3495
+#: src/cryptsetup.c:3558
 msgid "changes supplied key or key file of LUKS device"
 msgstr "更改 LUKS 设备中指定的密钥或密钥文件"
 
 # stat() 主要就是出来一个各种文件信息……
-#: src/cryptsetup.c:3496
+#: src/cryptsetup.c:3559
 msgid "converts a key to new pbkdf parameters"
 msgstr "将密钥转换到新的 pbkdf 参数"
 
-#: src/cryptsetup.c:3497
+#: src/cryptsetup.c:3560
 msgid "<device> <key slot>"
 msgstr "<设备> <密钥槽>"
 
-#: src/cryptsetup.c:3497
+#: src/cryptsetup.c:3560
 msgid "wipes key with number <key slot> from LUKS device"
 msgstr "从 LUKS 设备清理标号为 <key slot> 的密钥"
 
-#: src/cryptsetup.c:3498
+#: src/cryptsetup.c:3561
 msgid "print UUID of LUKS device"
 msgstr "输出 LUKS 设备的 UUID（唯一标识符）"
 
-#: src/cryptsetup.c:3499
+#: src/cryptsetup.c:3562
 msgid "tests <device> for LUKS partition header"
 msgstr "从 <设备> 探测 LUKS 分区标头"
 
-#: src/cryptsetup.c:3500
+#: src/cryptsetup.c:3563
 msgid "dump LUKS partition information"
 msgstr "调出 LUKS 分区信息"
 
-#: src/cryptsetup.c:3501
+#: src/cryptsetup.c:3564
 msgid "dump TCRYPT device information"
 msgstr "调出 TCRYPT 设备信息"
 
-#: src/cryptsetup.c:3502
+#: src/cryptsetup.c:3565
 msgid "dump BITLK device information"
 msgstr "调出 BITLK 设备信息"
 
-#: src/cryptsetup.c:3503
+#: src/cryptsetup.c:3566
 msgid "dump FVAULT2 device information"
 msgstr "调出 FVAULT2 设备信息"
 
-#: src/cryptsetup.c:3504
+#: src/cryptsetup.c:3567
 msgid "Suspend LUKS device and wipe key (all IOs are frozen)"
 msgstr "挂起 LUKS 设备并清除密钥（冻结所有 IO 操作）"
 
-#: src/cryptsetup.c:3505
+#: src/cryptsetup.c:3568
 msgid "Resume suspended LUKS device"
 msgstr "恢复已挂起的 LUKS 设备"
 
-#: src/cryptsetup.c:3506
+#: src/cryptsetup.c:3569
 msgid "Backup LUKS device header and keyslots"
 msgstr "备份 LUKS 设备标头和密钥槽"
 
-#: src/cryptsetup.c:3507
+#: src/cryptsetup.c:3570
 msgid "Restore LUKS device header and keyslots"
 msgstr "恢复 LUKS 设备标头和密钥槽"
 
-#: src/cryptsetup.c:3508
+#: src/cryptsetup.c:3571
 msgid "<add|remove|import|export> <device>"
 msgstr "<add|remove|import|export> <设备>"
 
-#: src/cryptsetup.c:3508
+#: src/cryptsetup.c:3571
 msgid "Manipulate LUKS2 tokens"
 msgstr "操作 LUKS2 令牌"
 
-#: src/cryptsetup.c:3527 src/veritysetup.c:505 src/integritysetup.c:579
+#: src/cryptsetup.c:3590 src/veritysetup.c:507 src/integritysetup.c:583
 msgid ""
 "\n"
 "<action> is one of:\n"
@@ -2963,7 +3028,7 @@ msgstr ""
 "\n"
 "<动作> 为其中之一：\n"
 
-#: src/cryptsetup.c:3533
+#: src/cryptsetup.c:3596
 msgid ""
 "\n"
 "You can also use old <action> syntax aliases:\n"
@@ -2975,7 +3040,7 @@ msgstr ""
 "\topen: create (plainOpen), luksOpen, loopaesOpen, tcryptOpen, bitlkOpen, fvault2Open\n"
 "\tclose: remove (plainClose), luksClose, loopaesClose, tcryptClose, bitlkClose, fvault2Close\n"
 
-#: src/cryptsetup.c:3537
+#: src/cryptsetup.c:3600
 #, c-format
 msgid ""
 "\n"
@@ -2990,7 +3055,7 @@ msgstr ""
 "<key slot> 为需要更改的 LUKS 密钥槽\n"
 "<key file> 提供给 luksAddKey 动作的密钥文件\n"
 
-#: src/cryptsetup.c:3544
+#: src/cryptsetup.c:3607
 #, c-format
 msgid ""
 "\n"
@@ -2999,7 +3064,7 @@ msgstr ""
 "\n"
 "编译时内置的默认元数据格式为 %s（用于 luksFormat 动作）。\n"
 
-#: src/cryptsetup.c:3549
+#: src/cryptsetup.c:3612
 msgid ""
 "\n"
 "LUKS2 external token plugin support is enabled.\n"
@@ -3007,12 +3072,12 @@ msgstr ""
 "\n"
 "已启用 LUKS2 外部令牌插件支持。\n"
 
-#: src/cryptsetup.c:3550
+#: src/cryptsetup.c:3613
 #, c-format
 msgid "LUKS2 external token plugin path: %s.\n"
 msgstr "LUKS2 外部令牌插件路径：%s。\n"
 
-#: src/cryptsetup.c:3552
+#: src/cryptsetup.c:3615
 msgid ""
 "\n"
 "LUKS2 external token plugin support is disabled.\n"
@@ -3020,7 +3085,7 @@ msgstr ""
 "\n"
 "已禁用 LUKS2 外部令牌插件支持。\n"
 
-#: src/cryptsetup.c:3556
+#: src/cryptsetup.c:3619
 #, c-format
 msgid ""
 "\n"
@@ -3038,7 +3103,7 @@ msgstr ""
 "\t迭代时间：%d，内存需求：%dkB，线程数：%d\n"
 "\n"
 
-#: src/cryptsetup.c:3567
+#: src/cryptsetup.c:3630
 #, c-format
 msgid ""
 "\n"
@@ -3053,126 +3118,126 @@ msgstr ""
 "\tplain：%s, 密钥：%d 位, 密码哈希：%s\n"
 "\tLUKS1：%s, 密钥：%d bits, LUKS 数据头哈希：%s, RNG：%s\n"
 
-#: src/cryptsetup.c:3576
+#: src/cryptsetup.c:3639
 msgid "\tLUKS: Default keysize with XTS mode (two internal keys) will be doubled.\n"
 msgstr "\tLUKS：XTS 模式（两个内部密钥）下的默认密钥大小将翻倍。\n"
 
-#: src/cryptsetup.c:3594 src/veritysetup.c:647 src/integritysetup.c:739
+#: src/cryptsetup.c:3657 src/veritysetup.c:649 src/integritysetup.c:743
 #, c-format
 msgid "%s: requires %s as arguments"
 msgstr "%s: 需要 %s 作为参数"
 
-#: src/cryptsetup.c:3634 src/utils_reencrypt_luks1.c:1143
+#: src/cryptsetup.c:3697 src/cryptsetup.c:3991 src/utils_reencrypt_luks1.c:1156
 msgid "Key slot is invalid."
 msgstr "密钥槽无效。"
 
-#: src/cryptsetup.c:3662
+#: src/cryptsetup.c:3725
 msgid "Device size must be multiple of 512 bytes sector."
 msgstr "设备大小必须为 512 字节扇区的倍数。"
 
-#: src/cryptsetup.c:3667
+#: src/cryptsetup.c:3730
 msgid "Invalid max reencryption hotzone size specification."
 msgstr "无效的最大重新加密热区大小指标。"
 
-#: src/cryptsetup.c:3681 src/cryptsetup.c:3698 src/cryptsetup.c:3710
+#: src/cryptsetup.c:3744 src/cryptsetup.c:3761 src/cryptsetup.c:3773
 msgid "Key size must be a multiple of 8 bits"
 msgstr "密钥尺寸必须是 8 的倍数"
 
-#: src/cryptsetup.c:3688
+#: src/cryptsetup.c:3751
 msgid "At most 2 key size specifications can be supplied."
 msgstr "最多只能提供 2 个密钥大小规格。"
 
-#: src/cryptsetup.c:3717 src/cryptsetup.c:3728
+#: src/cryptsetup.c:3780 src/cryptsetup.c:3791
 #, c-format
 msgid "At most %d volume key specifications can be supplied."
 msgstr "最多只能提供 %d 个卷密钥规格。"
 
-#: src/cryptsetup.c:3740
+#: src/cryptsetup.c:3803
 #, c-format
 msgid "At most %d keyring link specifications can be supplied."
 msgstr "最多只能提供 %d 个密钥环链接规格。"
 
-#: src/cryptsetup.c:3749
+#: src/cryptsetup.c:3812
 msgid "Maximum device reduce size is 1 GiB."
 msgstr "最大设备缩减大小为 1 GiB。"
 
-#: src/cryptsetup.c:3752
+#: src/cryptsetup.c:3815
 msgid "Reduce size must be multiple of 512 bytes sector."
 msgstr "缩减大小必须为 512 字节扇区的倍数。"
 
-#: src/cryptsetup.c:3769
+#: src/cryptsetup.c:3832
 msgid "Option --priority can be only ignore/normal/prefer."
 msgstr "选项 --priority 只能为 ignore/normal/prefer。"
 
-#: src/cryptsetup.c:3774
+#: src/cryptsetup.c:3837
 msgid "Invalid maximal tries specification."
 msgstr "无效的最大尝试次数指标。"
 
-#: src/cryptsetup.c:3793 src/veritysetup.c:568 src/integritysetup.c:659
+#: src/cryptsetup.c:3856 src/veritysetup.c:570 src/integritysetup.c:663
 msgid "Show this help message"
 msgstr "显示此帮助"
 
-#: src/cryptsetup.c:3794 src/veritysetup.c:569 src/integritysetup.c:660
+#: src/cryptsetup.c:3857 src/veritysetup.c:571 src/integritysetup.c:664
 msgid "Display brief usage"
 msgstr "显示简短用法"
 
-#: src/cryptsetup.c:3795 src/veritysetup.c:570 src/integritysetup.c:661
+#: src/cryptsetup.c:3858 src/veritysetup.c:572 src/integritysetup.c:665
 msgid "Print package version"
 msgstr "打印软件包版本"
 
-#: src/cryptsetup.c:3806 src/veritysetup.c:581 src/integritysetup.c:672
+#: src/cryptsetup.c:3869 src/veritysetup.c:583 src/integritysetup.c:676
 msgid "Help options:"
 msgstr "帮助选项："
 
-#: src/cryptsetup.c:3829 src/veritysetup.c:602 src/integritysetup.c:692
+#: src/cryptsetup.c:3892 src/veritysetup.c:604 src/integritysetup.c:696
 msgid "[OPTION...] <action> <action-specific>"
 msgstr "[选项…] <动作> <动作特定参数>"
 
-#: src/cryptsetup.c:3838 src/veritysetup.c:611 src/integritysetup.c:703
+#: src/cryptsetup.c:3901 src/veritysetup.c:613 src/integritysetup.c:707
 msgid "Argument <action> missing."
 msgstr "缺失参数 <动作>。"
 
-#: src/cryptsetup.c:3917 src/veritysetup.c:642 src/integritysetup.c:734
+#: src/cryptsetup.c:3980 src/veritysetup.c:644 src/integritysetup.c:738
 msgid "Unknown action."
 msgstr "未知动作。"
 
-#: src/cryptsetup.c:3935
+#: src/cryptsetup.c:4001
 msgid "Option --key-file takes precedence over specified key file argument."
 msgstr "选项 --key-file 的优先级高于指定的密钥文件参数。"
 
-#: src/cryptsetup.c:3941
+#: src/cryptsetup.c:4007
 msgid "Only one --key-file argument is allowed."
 msgstr "只允许存在一个 --key-file 选项。"
 
-#: src/cryptsetup.c:3946
+#: src/cryptsetup.c:4012
 msgid "Password-based key derivation function (PBKDF) can be only pbkdf2 or argon2i/argon2id."
 msgstr "基于口令的密钥派生函数（PBKDF）只能是 pbkdf2 或 argon2i/argon2id。"
 
-#: src/cryptsetup.c:3951
+#: src/cryptsetup.c:4017
 msgid "PBKDF forced iterations cannot be combined with iteration time option."
 msgstr "PBKDF 强制迭代次数不能与迭代时间选项组合使用。"
 
-#: src/cryptsetup.c:3956
+#: src/cryptsetup.c:4022
 msgid "Cannot link volume key to a keyring when keyring is disabled."
 msgstr "密钥环已禁用时无法将卷密钥链入密钥环。"
 
-#: src/cryptsetup.c:3961
+#: src/cryptsetup.c:4027
 msgid "Cannot use keyring key description when keyring is disabled."
 msgstr "密钥环已禁用时无法使用密钥环的密钥描述。"
 
-#: src/cryptsetup.c:3966
+#: src/cryptsetup.c:4032
 msgid "Inline integrity must be used together with --integrity option."
 msgstr "内联完整性校验必须与 --integrity 选项一同使用。"
 
-#: src/cryptsetup.c:3977
+#: src/cryptsetup.c:4043
 msgid "Options --keyslot-cipher and --keyslot-key-size must be used together."
 msgstr "选项 --keyslot-cipher 和 --keyslot-key-size 必须一起使用。"
 
-#: src/cryptsetup.c:3985
+#: src/cryptsetup.c:4051
 msgid "No action taken. Invoked with --test-args option.\n"
 msgstr "未执行任何动作。调用时带有 --test-args 选项。\n"
 
-#: src/cryptsetup.c:3998
+#: src/cryptsetup.c:4064
 msgid "Cannot disable metadata locking."
 msgstr "无法禁用元数据锁定。"
 
@@ -3200,72 +3265,72 @@ msgstr "无法为创建根哈希文件 %s 以供写入。"
 msgid "Cannot write to root hash file %s."
 msgstr "无法写入根哈希文件 %s。"
 
-#: src/veritysetup.c:189 src/veritysetup.c:472
+#: src/veritysetup.c:189 src/veritysetup.c:474
 #, c-format
 msgid "Device %s is not a valid VERITY device."
 msgstr "%s 不是有效的 VERITY 设备。"
 
-#: src/veritysetup.c:206 src/veritysetup.c:223
+#: src/veritysetup.c:206 src/veritysetup.c:224
 #, c-format
 msgid "Cannot read root hash file %s."
 msgstr "无法读取根哈希文件 %s。"
 
-#: src/veritysetup.c:211
+#: src/veritysetup.c:212
 #, c-format
 msgid "Invalid root hash file %s."
 msgstr "无效的根哈希值文件 %s。"
 
-#: src/veritysetup.c:232
+#: src/veritysetup.c:234
 msgid "Invalid root hash string specified."
 msgstr "指定了无效的根哈希值字串。"
 
-#: src/veritysetup.c:240
+#: src/veritysetup.c:242
 #, c-format
 msgid "Invalid signature file %s."
 msgstr "签名文件 %s 无效。"
 
-#: src/veritysetup.c:247
+#: src/veritysetup.c:249
 #, c-format
 msgid "Cannot read signature file %s."
 msgstr "无法读取签名文件 %s。"
 
-#: src/veritysetup.c:270 src/veritysetup.c:287
+#: src/veritysetup.c:272 src/veritysetup.c:289
 msgid "Command requires <root_hash> or --root-hash-file option as argument."
 msgstr "此命令需要 <根哈希> 或 --root-hash-file 选项作为参数。"
 
-#: src/veritysetup.c:485
+#: src/veritysetup.c:487
 msgid "<data_device> <hash_device>"
 msgstr "<数据设备> <哈希设备>"
 
-#: src/veritysetup.c:485 src/integritysetup.c:559
+#: src/veritysetup.c:487 src/integritysetup.c:563
 msgid "format device"
 msgstr "格式化设备"
 
-#: src/veritysetup.c:486
+#: src/veritysetup.c:488
 msgid "<data_device> <hash_device> [<root_hash>]"
 msgstr "<数据设备> <哈希设备> [<根哈希值>]"
 
-#: src/veritysetup.c:486
+#: src/veritysetup.c:488
 msgid "verify device"
 msgstr "验证设备"
 
-#: src/veritysetup.c:487
+#: src/veritysetup.c:489
 msgid "<data_device> <name> <hash_device> [<root_hash>]"
 msgstr "<数据设备> <名称> <哈希设备> [<根哈希值>]"
 
-#: src/veritysetup.c:489 src/integritysetup.c:562
+#: src/veritysetup.c:491 src/integritysetup.c:566
 msgid "show active device status"
 msgstr "显示已激活的设备信息"
 
-#: src/veritysetup.c:490
+#: src/veritysetup.c:492
 msgid "<hash_device>"
 msgstr "<哈希设备>"
 
-#: src/veritysetup.c:490 src/integritysetup.c:563
+#: src/veritysetup.c:492 src/integritysetup.c:567
 msgid "show on-disk information"
 msgstr "显示磁盘上的信息"
 
-#: src/veritysetup.c:509
+#: src/veritysetup.c:511
 #, c-format
 msgid ""
 "\n"
@@ -3280,7 +3345,7 @@ msgstr ""
 "<哈希设备> 是含有验证信息的设备\n"
 "<根哈希值> 是 <哈希设备> 根节点的哈希值\n"
 
-#: src/veritysetup.c:516
+#: src/veritysetup.c:518
 #, c-format
 msgid ""
 "\n"
@@ -3291,19 +3356,19 @@ msgstr ""
 "编译时决定的默认 dm-verify 参数：\n"
 "\t哈希: %s, 数据块 (字节): %u, 哈希块 (字节): %u, 盐大小: %u, 哈希格式: %u\n"
 
-#: src/veritysetup.c:657
+#: src/veritysetup.c:659
 msgid "Option --ignore-corruption and --restart-on-corruption cannot be used together."
 msgstr "选项 --ignore-corruption 和 --restart-on-corruption 不能一起使用。"
 
-#: src/veritysetup.c:662
+#: src/veritysetup.c:664
 msgid "Option --panic-on-corruption and --restart-on-corruption cannot be used together."
 msgstr "选项 --panic-on-corruption 和 --restart-on-corruption 不能一起使用。"
 
-#: src/veritysetup.c:668
+#: src/veritysetup.c:670
 msgid "Option --error-as-corruption must be used with --panic-on-corruption or --restart-on-corruption."
 msgstr "选项 --error-as-corruption 必须与 --panic-on-corruption 或 --restart-on-corruption 一起使用。"
 
-#: src/integritysetup.c:169
+#: src/integritysetup.c:170
 #, c-format
 msgid ""
 "This will overwrite data on %s and %s irrevocably.\n"
@@ -3312,33 +3377,33 @@ msgstr ""
 "这将覆盖 %s 和 %s 上的数据，该动作不可取消。\n"
 "若要保留数据设备，请使用 --no-wipe 选项（随后用 --integrity-recalculate 激活）。"
 
-#: src/integritysetup.c:215
+#: src/integritysetup.c:216
 #, c-format
 msgid "Formatted with tag size %u%s, internal integrity %s.\n"
 msgstr "已格式化，标签大小为 %u%s，内部完整性校验为 %s。\n"
 
-#: src/integritysetup.c:216
+#: src/integritysetup.c:217
 msgid " (inline hw tags)"
 msgstr "（内联硬件标签）"
 
-#: src/integritysetup.c:305
+#: src/integritysetup.c:306
 msgid "Setting recalculate flag is not supported, you may consider using --wipe instead."
 msgstr "不支持设置重新计算旗标，您可以考虑改用 --wipe。"
 
-#: src/integritysetup.c:382 src/integritysetup.c:546
+#: src/integritysetup.c:383 src/integritysetup.c:550
 #, c-format
 msgid "Device %s is not a valid INTEGRITY device."
 msgstr "设备 %s 不是有效的 INTEGRITY 设备。"
 
-#: src/integritysetup.c:559 src/integritysetup.c:563
+#: src/integritysetup.c:563 src/integritysetup.c:567
 msgid "<integrity_device>"
 msgstr "<完整性设备>"
 
-#: src/integritysetup.c:560
+#: src/integritysetup.c:564
 msgid "<integrity_device> <name>"
 msgstr "<完整性设备> <名称>"
 
-#: src/integritysetup.c:583
+#: src/integritysetup.c:587
 #, c-format
 msgid ""
 "\n"
@@ -3349,7 +3414,7 @@ msgstr ""
 "<名称> 为要在 %s 下创建的设备\n"
 "<完整性设备> 为含有完整性标签数据的设备\n"
 
-#: src/integritysetup.c:588
+#: src/integritysetup.c:592
 #, c-format
 msgid ""
 "\n"
@@ -3362,50 +3427,54 @@ msgstr ""
 "\t校验和算法：%s\n"
 "\t密钥文件的最大大小：%dkB\n"
 
-#: src/integritysetup.c:645
+#: src/integritysetup.c:649
 #, c-format
 msgid "Invalid --%s size. Maximum is %u bytes."
 msgstr "--%s 的大小无效。最大为 %u 字节。"
 
-#: src/integritysetup.c:748
+#: src/integritysetup.c:752
 msgid "Both key file and key size options must be specified."
 msgstr "密钥文件和密钥大小选项均必须指定。"
 
-#: src/integritysetup.c:752
+#: src/integritysetup.c:756
 msgid "Both journal integrity key file and key size options must be specified."
 msgstr "日志完整性校验密钥文件和密钥大小选项均必须指定。"
 
-#: src/integritysetup.c:755
+#: src/integritysetup.c:759
 msgid "Journal integrity algorithm must be specified if journal integrity key is used."
 msgstr "如果使用了日志加密密钥，则必须指定日志完整性校验算法。"
 
-#: src/integritysetup.c:759
+#: src/integritysetup.c:763
 msgid "Both journal encryption key file and key size options must be specified."
 msgstr "日志加密密钥文件和密钥大小选项均必须指定。"
 
-#: src/integritysetup.c:762
+#: src/integritysetup.c:766
 msgid "Journal encryption algorithm must be specified if journal encryption key is used."
 msgstr "如果使用了日志加密密钥，则必须指定日志加密算法。"
 
-#: src/integritysetup.c:766
+#: src/integritysetup.c:770
 msgid "Recovery and bitmap mode options are mutually exclusive."
 msgstr "恢复模式与位图模式选项互斥。"
 
-#: src/integritysetup.c:773
+#: src/integritysetup.c:777
 msgid "Journal options cannot be used in bitmap mode."
 msgstr "位图模式下不能使用日志选项。"
 
-#: src/integritysetup.c:778
+#: src/integritysetup.c:782
 msgid "Bitmap options can be used only in bitmap mode."
 msgstr "位图选项只能在位图模式下使用。"
 
-#: src/integritysetup.c:784
+#: src/integritysetup.c:788
 msgid "Inline mode cannot be combined with journal or bitmap options."
 msgstr "内联模式不能与日志或位图选项组合使用。"
 
-#: src/integritysetup.c:788
+#: src/integritysetup.c:792
 msgid "Inline mode cannot be combined with separate data device."
 msgstr "内联模式不能与独立的数据设备组合使用。"
+
+#: src/integritysetup.c:796
+msgid "Keyed discards can be enabled only with keyed algorithms like HMAC."
+msgstr "带密钥的 discard 只能与 HMAC 等带密钥的算法一起启用。"
 
 #: src/utils_tools.c:105
 msgid ""
@@ -3554,11 +3623,11 @@ msgstr "无法打开密钥文件 %s 以供写入。"
 msgid "Cannot write to keyfile %s."
 msgstr "无法写入密钥文件 %s。"
 
-#: src/utils_tools.c:468
+#: src/utils_tools.c:472
 msgid "Name is too long."
 msgstr "名称过长。"
 
-#: src/utils_tools.c:471
+#: src/utils_tools.c:475
 msgid "Name must not contain '/' character."
 msgstr "名称不能包含“/”字符。"
 
@@ -3703,6 +3772,11 @@ msgstr ""
 msgid "Failed to write JSON file."
 msgstr "写入 JSON 文件失败。"
 
+#: src/utils_luks.c:476
+#, c-format
+msgid "Cannot wipe temporary header file %s."
+msgstr "无法擦除临时标头文件 %s。"
+
 #: src/utils_reencrypt.c:93
 #, c-format
 msgid "Auto-detected active dm device '%s' for data device %s.\n"
@@ -3757,7 +3831,7 @@ msgstr "设备未处于 LUKS2 解密过程中。选项 --decrypt 冲突。"
 msgid "Device is in reencryption using datashift resilience. Requested --resilience option cannot be applied."
 msgstr "设备正在使用 datashift 韧性（resilience）模式进行重新加密。请求的 --resilience 选项无法应用。"
 
-#: src/utils_reencrypt.c:283 src/utils_reencrypt.c:1927
+#: src/utils_reencrypt.c:283 src/utils_reencrypt.c:1953
 msgid "Cannot determine volume key size for LUKS without keyslots, please use --new-key-size option."
 msgstr "无法确定不含密钥槽的 LUKS 的卷密钥大小，请使用 --new-key-size 选项。"
 
@@ -3778,10 +3852,6 @@ msgstr "不再支持旧版 LUKS2 重新加密。"
 msgid "Can not reencrypt LUKS2 device configured to use OPAL."
 msgstr "无法对配置为使用 OPAL 的 LUKS2 设备进行重新加密。"
 
-#: src/utils_reencrypt.c:574
-msgid "Reencryption of device with integrity profile is not supported."
-msgstr "不支持带有完整性 profile 信息的设备的重加密。"
-
 #: src/utils_reencrypt.c:611
 #, c-format
 msgid ""
@@ -3791,7 +3861,7 @@ msgstr ""
 "请求的 --sector-size %1$<PRIu32> 与设备 %4$s 上检测到的 %2$s 超级块\n"
 "（块大小：%3$<PRIu32> 字节）不兼容。"
 
-#: src/utils_reencrypt.c:680 src/utils_reencrypt.c:2207
+#: src/utils_reencrypt.c:680 src/utils_reencrypt.c:2233
 msgid "Encryption without detached header (--header) is not possible without data device size reduction (--reduce-device-size)."
 msgstr "若不缩减数据设备的大小（--reduce-device-size），则无法在没有分离标头（--header）的情况下进行加密。"
 
@@ -3859,42 +3929,43 @@ msgstr "重新加密初始化失败。标头备份位于 %s。"
 msgid "LUKS2 decryption is supported with detached header device only (with data offset set to 0)."
 msgstr "LUKS2 解密仅支持分离标头设备（且数据偏移量设为 0）。"
 
-#: src/utils_reencrypt.c:1490
-msgid "No token could unlock the device."
-msgstr "没有令牌能解锁该设备。"
-
-#: src/utils_reencrypt.c:1522 src/utils_reencrypt.c:1531
+#: src/utils_reencrypt.c:1506 src/utils_reencrypt.c:1531
+#: src/utils_reencrypt.c:1548 src/utils_reencrypt.c:1557
 msgid "Not enough free keyslots for reencryption."
 msgstr "没有足够的空闲密钥槽用于重新加密。"
 
-#: src/utils_reencrypt.c:1562
+#: src/utils_reencrypt.c:1513
+msgid "No token could unlock the device."
+msgstr "没有令牌能解锁该设备。"
+
+#: src/utils_reencrypt.c:1588
 msgid "Key file or keyring key description can be used only with --key-slot or with exactly one key slot active."
 msgstr "密钥文件或密钥环密钥描述只能在指定 --key-slot 时、或有且只有一个密钥槽处于活动状态时使用。"
 
-#: src/utils_reencrypt.c:1569 src/utils_reencrypt.c:1582
-#: src/utils_reencrypt_luks1.c:1092 src/utils_reencrypt_luks1.c:1103
+#: src/utils_reencrypt.c:1595 src/utils_reencrypt.c:1608
+#: src/utils_reencrypt_luks1.c:1105 src/utils_reencrypt_luks1.c:1116
 #, c-format
 msgid "Enter passphrase for key slot %d: "
 msgstr "输入密钥槽 %d 的口令: "
 
-#: src/utils_reencrypt.c:1879
+#: src/utils_reencrypt.c:1905
 #, c-format
 msgid "Switching data encryption cipher to %s.\n"
 msgstr "将数据加密方法切换为 %s。\n"
 
-#: src/utils_reencrypt.c:1980 src/utils_reencrypt.c:2001
+#: src/utils_reencrypt.c:2006 src/utils_reencrypt.c:2027
 msgid "Use --force-no-keyslots to reencrypt device with active keyslots by passing volume keys directly."
 msgstr "若要通过直接传入卷密钥来重新加密带有活动密钥槽的设备，请使用 --force-no-keyslots。"
 
-#: src/utils_reencrypt.c:1996
+#: src/utils_reencrypt.c:2022
 msgid "Option --new-volume-key-file must be paired with --new-key-size"
 msgstr "选项 --new-volume-key-file 必须与 --new-key-size 配对使用"
 
-#: src/utils_reencrypt.c:2038
+#: src/utils_reencrypt.c:2064
 msgid "No data segment parameters changed. Reencryption aborted."
 msgstr "数据段参数没有变化。重新加密已中止。"
 
-#: src/utils_reencrypt.c:2075
+#: src/utils_reencrypt.c:2101
 msgid ""
 "Encryption sector size increase on offline device is not supported.\n"
 "Activate the device first or use --force-offline-reencrypt option (dangerous!)."
@@ -3902,8 +3973,8 @@ msgstr ""
 "不支持在离线设备上增大加密扇区大小。\n"
 "请先激活该设备，或使用 --force-offline-reencrypt 选项（危险！）。"
 
-#: src/utils_reencrypt.c:2117 src/utils_reencrypt_luks1.c:688
-#: src/utils_reencrypt_luks1.c:759
+#: src/utils_reencrypt.c:2143 src/utils_reencrypt_luks1.c:701
+#: src/utils_reencrypt_luks1.c:772
 msgid ""
 "\n"
 "Reencryption interrupted."
@@ -3911,58 +3982,58 @@ msgstr ""
 "\n"
 "重加密被中断。"
 
-#: src/utils_reencrypt.c:2122
+#: src/utils_reencrypt.c:2148
 msgid "Resuming LUKS reencryption in forced offline mode.\n"
 msgstr "正在强制脱机模式下恢复 LUKS 重新加密。\n"
 
-#: src/utils_reencrypt.c:2145
+#: src/utils_reencrypt.c:2171
 #, c-format
 msgid "Device %s contains broken LUKS metadata. Aborting operation."
 msgstr "设备 %s 包含损坏的 LUKS 元数据。中止操作。"
 
-#: src/utils_reencrypt.c:2161 src/utils_reencrypt.c:2183
+#: src/utils_reencrypt.c:2187 src/utils_reencrypt.c:2209
 #, c-format
 msgid "Device %s is already LUKS device. Aborting operation."
 msgstr "设备 %s 已经是 LUKS 设备。中止操作。"
 
-#: src/utils_reencrypt.c:2189
+#: src/utils_reencrypt.c:2215
 #, c-format
 msgid "Device %s is already in LUKS reencryption. Aborting operation."
 msgstr "设备 %s 已处于 LUKS 重新加密状态。中止操作。"
 
-#: src/utils_reencrypt.c:2272
+#: src/utils_reencrypt.c:2298
 msgid "LUKS2 decryption requires --header option."
 msgstr "LUKS2 解密需要 --header 选项。"
 
-#: src/utils_reencrypt.c:2320
+#: src/utils_reencrypt.c:2346
 msgid "Command requires device as argument."
 msgstr "命令需要设备及映射名作为参数。"
 
-#: src/utils_reencrypt.c:2333
+#: src/utils_reencrypt.c:2359
 #, c-format
 msgid "Conflicting versions. Device %s is LUKS1."
 msgstr "版本冲突。设备 %s 为 LUKS1。"
 
-#: src/utils_reencrypt.c:2339
+#: src/utils_reencrypt.c:2365
 #, c-format
 msgid "Conflicting versions. Device %s is in LUKS1 reencryption."
 msgstr "版本冲突。设备 %s 处于 LUKS1 重新加密状态。"
 
-#: src/utils_reencrypt.c:2345
+#: src/utils_reencrypt.c:2371
 #, c-format
 msgid "Conflicting versions. Device %s is LUKS2."
 msgstr "版本冲突。设备 %s 是 LUKS2。"
 
-#: src/utils_reencrypt.c:2351
+#: src/utils_reencrypt.c:2377
 #, c-format
 msgid "Conflicting versions. Device %s is in LUKS2 reencryption."
 msgstr "版本冲突。设备 %s 处于 LUKS2 重新加密状态。"
 
-#: src/utils_reencrypt.c:2357
+#: src/utils_reencrypt.c:2383
 msgid "LUKS2 reencryption already initialized. Aborting operation."
 msgstr "LUKS2 重新加密过程已初始化。正在中止操作。"
 
-#: src/utils_reencrypt.c:2364
+#: src/utils_reencrypt.c:2390
 msgid "Device reencryption not in progress."
 msgstr "未在进行设备重加密。"
 
@@ -3971,7 +4042,7 @@ msgstr "未在进行设备重加密。"
 msgid "Cannot exclusively open %s, device in use."
 msgstr "无法独占打开 %s，设备正在使用中。"
 
-#: src/utils_reencrypt_luks1.c:130 src/utils_reencrypt_luks1.c:883
+#: src/utils_reencrypt_luks1.c:130 src/utils_reencrypt_luks1.c:896
 msgid "Allocation of aligned memory failed."
 msgstr "分配对齐内存失败。"
 
@@ -3994,107 +4065,107 @@ msgstr "无法写入设备 %s。"
 msgid "Cannot write reencryption log file."
 msgstr "无法写入重加密日志文件。"
 
-#: src/utils_reencrypt_luks1.c:268
+#: src/utils_reencrypt_luks1.c:270
 msgid "Cannot read reencryption log file."
 msgstr "无法读取重加密日志文件。"
 
-#: src/utils_reencrypt_luks1.c:279
+#: src/utils_reencrypt_luks1.c:281 src/utils_reencrypt_luks1.c:290
 msgid "Wrong log format."
 msgstr "错误的日志格式。"
 
-#: src/utils_reencrypt_luks1.c:307
+#: src/utils_reencrypt_luks1.c:315
 #, c-format
 msgid "Log file %s exists, resuming reencryption.\n"
 msgstr "日志文件 %s 存在，继续重加密。\n"
 
-#: src/utils_reencrypt_luks1.c:354
+#: src/utils_reencrypt_luks1.c:367
 msgid "Activating temporary device using old LUKS header."
 msgstr "正使用旧 LUKS 标头激活临时设备。"
 
-#: src/utils_reencrypt_luks1.c:364
+#: src/utils_reencrypt_luks1.c:377
 msgid "Activating temporary device using new LUKS header."
 msgstr "正使用新 LUKS 标头激活临时设备。"
 
-#: src/utils_reencrypt_luks1.c:374
+#: src/utils_reencrypt_luks1.c:387
 msgid "Activation of temporary devices failed."
 msgstr "激活临时设备失败。"
 
 # stat() 主要就是出来一个各种文件信息……
-#: src/utils_reencrypt_luks1.c:434
+#: src/utils_reencrypt_luks1.c:447
 msgid "Failed to set data offset."
 msgstr "数据偏移设置失败。"
 
 # stat() 主要就是出来一个各种文件信息……
-#: src/utils_reencrypt_luks1.c:440
+#: src/utils_reencrypt_luks1.c:453
 msgid "Failed to set metadata size."
 msgstr "元数据大小设置失败。"
 
-#: src/utils_reencrypt_luks1.c:448
+#: src/utils_reencrypt_luks1.c:461
 #, c-format
 msgid "New LUKS header for device %s created."
 msgstr "已创建设备 %s 的新 LUKS 标头。"
 
-#: src/utils_reencrypt_luks1.c:485
+#: src/utils_reencrypt_luks1.c:498
 #, c-format
 msgid "%s header backup of device %s created."
 msgstr "已创建 %s 标头备份（对应设备 %s）。"
 
-#: src/utils_reencrypt_luks1.c:541
+#: src/utils_reencrypt_luks1.c:554
 msgid "Creation of LUKS backup headers failed."
 msgstr "LUKS 备份标头创建失败。"
 
-#: src/utils_reencrypt_luks1.c:670
+#: src/utils_reencrypt_luks1.c:683
 #, c-format
 msgid "Cannot restore %s header on device %s."
 msgstr "无法恢复 %s 标头（在设备 %s 上）。"
 
-#: src/utils_reencrypt_luks1.c:672
+#: src/utils_reencrypt_luks1.c:685
 #, c-format
 msgid "%s header on device %s restored."
 msgstr "已恢复 %s 标头（在设备 %s 上）。"
 
-#: src/utils_reencrypt_luks1.c:855 src/utils_reencrypt_luks1.c:861
+#: src/utils_reencrypt_luks1.c:868 src/utils_reencrypt_luks1.c:874
 msgid "Cannot open temporary LUKS device."
 msgstr "无法打开临时 LUKS 设备。"
 
-#: src/utils_reencrypt_luks1.c:866 src/utils_reencrypt_luks1.c:871
+#: src/utils_reencrypt_luks1.c:879 src/utils_reencrypt_luks1.c:884
 msgid "Cannot get device size."
 msgstr "无法获取设备大小。"
 
-#: src/utils_reencrypt_luks1.c:913
+#: src/utils_reencrypt_luks1.c:926
 msgid "IO error during reencryption."
 msgstr "重加密时发生 IO 错误。"
 
-#: src/utils_reencrypt_luks1.c:943
+#: src/utils_reencrypt_luks1.c:956
 msgid "Provided UUID is invalid."
 msgstr "提供的 UUID 无效。"
 
-#: src/utils_reencrypt_luks1.c:1045
+#: src/utils_reencrypt_luks1.c:1058
 msgid "Key file can be used only with --key-slot or with exactly one key slot active."
 msgstr "密钥文件只能在指定 --key-slot 时或有且只有一个槽启用时使用。"
 
-#: src/utils_reencrypt_luks1.c:1169
+#: src/utils_reencrypt_luks1.c:1182
 msgid "Cannot open reencryption log file."
 msgstr "无法打开重加密日志文件。"
 
-#: src/utils_reencrypt_luks1.c:1175
+#: src/utils_reencrypt_luks1.c:1188
 msgid "No decryption in progress, provided UUID can be used only to resume suspended decryption process."
 msgstr "没有正在进行中的解密操作，提供的 UUID 仅能用于继续已挂起的解密操作。"
 
-#: src/utils_reencrypt_luks1.c:1231
+#: src/utils_reencrypt_luks1.c:1244
 #, c-format
 msgid "Reencryption will change: %s%s%s%s%s%s."
 msgstr "重加密会改变：%s%s%s%s%s%s。"
 
-#: src/utils_reencrypt_luks1.c:1232
+#: src/utils_reencrypt_luks1.c:1245
 msgid "volume key"
 msgstr "卷密钥"
 
-#: src/utils_reencrypt_luks1.c:1234
+#: src/utils_reencrypt_luks1.c:1247
 msgid "set hash to "
 msgstr "设置哈希值为 "
 
-#: src/utils_reencrypt_luks1.c:1235
+#: src/utils_reencrypt_luks1.c:1248
 msgid ", set cipher to "
 msgstr "，设定加密方法为 "
 
@@ -4186,12 +4257,13 @@ msgstr "  可疑的偏移量：0x%<PRIx64>\n"
 msgid "  Subsequent suspected offsets are suppressed.\n"
 msgstr "  后续的可疑偏移量已省略。\n"
 
-#: src/utils_keyslot_check.c:178 src/utils_keyslot_check.c:183
+#: src/utils_keyslot_check.c:174 src/utils_keyslot_check.c:183
+#: src/utils_keyslot_check.c:188
 #, c-format
 msgid "Keyslot %d cannot be read from the device."
 msgstr "无法从设备读取密钥槽 %d。"
 
-#: src/utils_keyslot_check.c:194
+#: src/utils_keyslot_check.c:199
 #, c-format
 msgid "You can use hexdump -v -C -n 128 -s <offset_0xXXXX> \"%s\" to inspect the data.\n"
 msgstr "您可以使用 hexdump -v -C -n 128 -s <offset_0xXXXX> \"%s\" 来检查数据。\n"
