@@ -9,10 +9,25 @@ DEVSIZE=$((DEVSIZEMB*$MB_BYTES))
 
 HASH_EMPTY=2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74
 
+# $1 path to scsi debug bdev
+scsi_debug_teardown() {
+	local _tries=15;
+
+	while [ -b "$1" -a $_tries -gt 0 ]; do
+		rmmod scsi_debug >/dev/null 2>&1
+		if [ -b "$1" ]; then
+			sleep .1
+			_tries=$((_tries-1))
+		fi
+	done
+
+	test ! -b "$1" || rmmod scsi_debug >/dev/null 2>&1
+}
+
 cleanup() {
 	rm -f $FILE $FILE_RAND 2> /dev/null
 	sleep 1
-	rmmod scsi_debug >/dev/null 2>&1
+	scsi_debug_teardown "$DEV"
 }
 
 fail()
@@ -36,7 +51,7 @@ skip()
 
 add_device()
 {
-	rmmod scsi_debug >/dev/null 2>&1
+	scsi_debug_teardown "$DEV"
 	if [ -d /sys/module/scsi_debug ] ; then
 		skip "Cannot use scsi_debug module (in use or compiled-in)."
 	fi

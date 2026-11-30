@@ -33,6 +33,21 @@ else
 	CRYPTSETUP_LIB_VALGRIND=../.libs
 fi
 
+# $1 path to scsi debug bdev
+scsi_debug_teardown() {
+	local _tries=15;
+
+	while [ -b "$1" -a $_tries -gt 0 ]; do
+		rmmod scsi_debug >/dev/null 2>&1
+		if [ -b "$1" ]; then
+			sleep .1
+			_tries=$((_tries-1))
+		fi
+	done
+
+	test ! -b "$1" || rmmod scsi_debug >/dev/null 2>&1
+}
+
 remove_mapping()
 {
 	[ -b /dev/mapper/$NAME ] && dmsetup remove --retry $NAME
@@ -40,7 +55,7 @@ remove_mapping()
 	# unlink whole test keyring
 	[ -n "$TEST_KEYRING" ] && keyctl unlink $TEST_KEYRING >/dev/null
 
-	rmmod scsi_debug >/dev/null 2>&1
+	scsi_debug_teardown "$DEV"
 
 	rm -f $CHKS_DMCRYPT $CHKS_KEYRING
 }
@@ -130,7 +145,7 @@ fips_mode_kernel()
 }
 
 add_device() {
-	rmmod scsi_debug >/dev/null 2>&1
+	scsi_debug_teardown "$DEV"
 	if [ -d /sys/module/scsi_debug ] ; then
 		echo "Cannot use scsi_debug module (in use or compiled-in), test skipped."
 		exit 77
