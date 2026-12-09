@@ -273,6 +273,7 @@ for file in $(ls $TST_DIR/sys_[tv]c_*) ; do
 	else
 		LOOP_PART="$LOOP_SYS"p1
 	fi
+	udevadm wait --settle --timeout=5 "$LOOP_PART" >/dev/null 2>&1
 	if [ ! -b "$LOOP_PART" ]; then
 		echo " [N/A]"
 		losetup -d $LOOP_SYS

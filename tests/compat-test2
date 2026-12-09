@@ -105,7 +105,6 @@ remove_mapping()
 	fi
 
 	remove_foreign_keyring $FOREIGN_KEYRING_NAME
-	rmmod scsi_debug >/dev/null 2>&1
 	scsi_debug_teardown $DEV
 }
 

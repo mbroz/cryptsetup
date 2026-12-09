@@ -3,6 +3,7 @@
 [ -z "$CRYPTSETUP_PATH" ] && CRYPTSETUP_PATH=".."
 CRYPTSETUP=$CRYPTSETUP_PATH/cryptsetup
 DEV=""
+SCSI_DEV=""
 DEV_STACKED="luks0xbabe"
 DEV_NAME="dummyalign"
 MNT_DIR="./mnt_luks"
@@ -27,6 +28,21 @@ fips_mode()
 	./crypto-check fips_mode
 }
 
+# $1 path to scsi debug bdev
+scsi_debug_teardown() {
+	local _tries=15;
+
+	while [ -b "$1" -a $_tries -gt 0 ]; do
+		rmmod scsi_debug >/dev/null 2>&1
+		if [ -b "$1" ]; then
+			sleep .1
+			_tries=$((_tries-1))
+		fi
+	done
+
+	test ! -b "$1" || rmmod scsi_debug >/dev/null 2>&1
+}
+
 cleanup() {
 	udevadm settle >/dev/null 2>&1
 	if [ -d "$MNT_DIR" ] ; then
@@ -37,7 +53,7 @@ cleanup() {
 	[ -b /dev/mapper/$DEV_NAME ] && dmsetup remove --retry $DEV_NAME >/dev/null 2>&1
 	# FIXME scsi_debug sometimes in-use here
 	sleep 1
-	rmmod scsi_debug >/dev/null 2>&1
+	scsi_debug_teardown "$SCSI_DEV"
 	sleep 1
 }
 
@@ -107,6 +123,7 @@ add_device() {
 
 	sleep 1
 	DEV=$(grep -l -e scsi_debug /sys/block/*/device/model | cut -f4 -d /)
+	SCSI_DEV="/dev/$DEV"
 
 	if [ ! -e /sys/block/$DEV/alignment_offset ] ; then
 		echo "This kernel seems to not support topology info, test skipped."

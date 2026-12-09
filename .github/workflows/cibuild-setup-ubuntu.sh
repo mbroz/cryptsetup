@@ -33,3 +33,8 @@ fi
 apt-get -y update --fix-missing
 apt-get -y install "${PACKAGES[@]}"
 apt-get -y build-dep cryptsetup
+
+# Temporary fix for dd incompatibility https://github.com/uutils/coreutils/issues/12085
+if apt-cache show coreutils-from-gnu >/dev/null 2>&1; then
+    apt-get -y install --allow-remove-essential coreutils-from-gnu coreutils-from-uutils-
+fi
