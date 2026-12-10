@@ -46,12 +46,6 @@ if EXTERNAL_TOKENS
 TESTS += systemd-test-plugin
 endif
 
-systemd-test-plugin: fake_systemd_tpm_path.so
-
-fake_systemd_tpm_path.so: fake_systemd_tpm_path.c
-	$(CC) $(LDFLAGS) -fPIC -shared -D_GNU_SOURCE -o fake_systemd_tpm_path.so \
-	$(top_srcdir)/tests/fake_systemd_tpm_path.c
-
 EXTRA_DIST = compatimage.img.xz compatv10image.img.xz \
 	compatimage2.img.xz \
 	conversion_imgs.tar.xz \
@@ -100,12 +94,11 @@ EXTRA_DIST = compatimage.img.xz compatv10image.img.xz \
 	ssh-test-plugin \
 	generate-symbols-list \
 	run-all-symbols \
-	fake_systemd_tpm_path.c \
 	unit-wipe-test \
 	systemd-test-plugin \
 	LUKS-d238e48a-0ed3-4169-b841-f26b44693134.tar.xz
 
-CLEANFILES = cryptsetup-tst* valglog* *-fail-*.log test-symbols-list.h fake_systemd_tpm_path.so
+CLEANFILES = cryptsetup-tst* valglog* *-fail-*.log test-symbols-list.h
 clean-local:
 	-rm -rf tcrypt-images luks1-images luks2-images bitlk-images fvault2-images conversion_imgs \
 	luks2_valid_hdr.img blkid-luks2-pv-img blkid-luks2-pv-img.bcp external-tokens luks2_invalid_cipher.img
@@ -169,7 +162,7 @@ all_symbols_test_CPPFLAGS = $(AM_CPPFLAGS) -D_GNU_SOURCE
 
 check_PROGRAMS = api-test api-test-2 differ crypto-check vectors-test unit-utils-io unit-utils-crypt-test unit-wipe all-symbols-test
 
-check-programs: test-symbols-list.h $(check_PROGRAMS) fake_systemd_tpm_path.so
+check-programs: test-symbols-list.h $(check_PROGRAMS)
 
 conversion_imgs:
 	@tar xJf conversion_imgs.tar.xz

@@ -141,13 +141,6 @@ all_symbols_test = executable('all-symbols-test',
     ],
     include_directories: includes_lib)
 
-fake_systemd_tpm_path = shared_library('fake_systemd_tpm_path',
-    [
-        'fake_systemd_tpm_path.c',
-    ],
-    name_prefix: '',
-    build_by_default: not enable_static)
-
 tests_env = environment()
 tests_env.set('CRYPTSETUP_PATH', src_build_dir)
 tests_env.set('LIBCRYPTSETUP_DIR', lib_build_dir)
@@ -497,10 +490,7 @@ if get_option('external-tokens') and get_option('systemd-tokens-test') and not e
         workdir: meson.current_build_dir(),
         timeout: 14400,
         is_parallel: false,
-        suite: 'not-in-valgrind',
-        depends: [
-            fake_systemd_tpm_path,
-        ])
+        suite: 'not-in-valgrind')
 endif
 
 subdir('fuzz')

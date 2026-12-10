@@ -156,12 +156,8 @@ CRYPTSETUP=$CRYPTSETUP_PATH/cryptsetup
     echo "Virtual TPM set up at $TPM_PATH"
 }
 
-FAKE_TPM_PATH="$(pwd)/fake_systemd_tpm_path.so"
-[ ! -z "$CRYPTSETUP_TESTS_RUN_IN_MESON" ] && FAKE_TPM_PATH="$CRYPTSETUP_PATH/../tests/fake_systemd_tpm_path.so"
-[ -f $FAKE_TPM_PATH ] || skip "Please compile $FAKE_TPM_PATH."
-export LD_PRELOAD="$LD_PRELOAD:$FAKE_TPM_PATH"
-
-export TPM_PATH=$TPM_PATH
+# Select TPM2 device for the systemd-tpm2 token plugin (no device is stored in token).
+export SYSTEMD_TPM2_DEVICE=$TPM_PATH
 echo "TPM path is $TPM_PATH"
 
 if [ -z "$CRYPTSETUP_TOKENS_PATH" ]; then
@@ -169,6 +165,10 @@ if [ -z "$CRYPTSETUP_TOKENS_PATH" ]; then
 	CRYPTSETUP_EXTERNAL_PATH_PARAM=
 else
 	CRYPTSETUP_EXTERNAL_PATH_PARAM="--external-tokens-path $CRYPTSETUP_TOKENS_PATH"
+	# systemd-cryptenroll validates the new token through libcryptsetup token plugin.
+	# Do not let it load plugin installed in the system, it is linked to a different
+	# version of libsystemd-shared and these cannot be mixed in one process.
+	export SYSTEMD_CRYPTSETUP_TOKEN_PATH=$CRYPTSETUP_TOKENS_PATH
 fi
 
 dd if=/dev/zero of=$IMG bs=1M count=32 >/dev/null 2>&1
