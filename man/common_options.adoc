@@ -534,6 +534,7 @@ The argument has to be a multiple of 8.
 This option is required when the parameter --volume-key-file is used to provide current volume key.
 ifdef::ACTION_LUKSADDKEY[]
 Also, it is used when a new unbound keyslot is created by specifying --unbound parameter.
+The minimal LUKS2 volume key size stored in a keyslot (including an unbound keyslot) is 64 bits.
 endif::[]
 endif::[]
 ifdef::ACTION_OPEN[]
@@ -599,6 +600,7 @@ endif::[]
 ifdef::ACTION_LUKSFORMAT,ACTION_LUKSADDKEY,ACTION_LUKSCHANGEKEY,ACTION_LUKSCONVERTKEY,ACTION_REENCRYPT,ACTION_LUKSCHANGEHWKEY[]
 *--keyslot-key-size* _<bits>_::
 This option can be used to set a specific key size for the LUKS2 keyslot area.
+The minimal keyslot area key size is 64 bits.
 endif::[]
 
 ifdef::ACTION_LUKSFORMAT,ACTION_CONFIG,ACTION_REENCRYPT[]

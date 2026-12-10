@@ -24,6 +24,7 @@ The new passphrase to be added can be specified interactively, read from the fil
 The --unbound option creates a new unbound LUKS2 keyslot.
 An unbound keyslot stores an independent key that cannot be used for device activation.
 A new random key is generated if you don't pass a new key via the --volume-key-file option.
+The unbound key size must be at least 64 bits.
 The existing passphrase for any active keyslot is not required.
 
 Some parameters are effective only if used with the LUKS2 format that supports per-keyslot parameters.

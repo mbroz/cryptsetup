@@ -679,6 +679,11 @@ static int luks2_keyslot_validate(struct crypt_device *cd, json_object *jobj_key
 	    !(jobj_area = json_contains(cd, jobj_keyslot, "", "keyslot", "area", json_type_object)))
 		return -EINVAL;
 
+	/* Volume key stored in keyslot must not be too small */
+	if (!(jobj1 = json_contains(cd, jobj_keyslot, "", "keyslot", "key_size", json_type_int)) ||
+	    json_object_get_int(jobj1) < LUKS2_MIN_KEYSLOT_KEY_BYTES)
+		return -EINVAL;
+
 	count = json_object_object_length(jobj_kdf);
 
 	jobj1 = json_contains_string(cd, jobj_kdf, "", "kdf section", "type");
