@@ -115,7 +115,7 @@ static int test_read_blockwise(void)
 	}
 
 
-	ret = read_blockwise(fd, test_bsize, test_mem_alignment, buffer, test_length);
+	ret = read_blockwise(fd, test_bsize, test_mem_alignment, buffer, test_length, false);
 	if (ret < 0)
 		goto out;
 
@@ -146,7 +146,7 @@ static int test_write_blockwise(void)
 		goto out;
 	}
 
-	ret = write_blockwise(fd, test_bsize, test_mem_alignment, buffer, test_length);
+	ret = write_blockwise(fd, test_bsize, test_mem_alignment, buffer, test_length, false);
 	if (ret < 0)
 		goto out;
 
@@ -177,7 +177,7 @@ static int test_read_lseek_blockwise(void)
 		goto out;
 	}
 
-	ret = read_lseek_blockwise(fd, test_bsize, test_mem_alignment, buffer, test_length, test_offset);
+	ret = read_lseek_blockwise(fd, test_bsize, test_mem_alignment, buffer, test_length, test_offset, false);
 	if (ret < 0)
 		goto out;
 
@@ -208,7 +208,7 @@ static int test_write_lseek_blockwise(void)
 		goto out;
 	}
 
-	ret = write_lseek_blockwise(fd, test_bsize, test_mem_alignment, buffer, test_length, test_offset);
+	ret = write_lseek_blockwise(fd, test_bsize, test_mem_alignment, buffer, test_length, test_offset, false);
 	if (ret < 0)
 		goto out;
 

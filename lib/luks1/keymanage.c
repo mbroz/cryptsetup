@@ -244,7 +244,7 @@ int LUKS_hdr_backup(const char *backup_file, struct crypt_device *ctx)
 	}
 
 	if (read_lseek_blockwise(devfd, device_block_size(ctx, device), device_alignment(device),
-			   buffer, hdr_size, 0) < (ssize_t)hdr_size) {
+			   buffer, hdr_size, 0, false) < (ssize_t)hdr_size) {
 		r = -EIO;
 		goto out;
 	}
@@ -316,7 +316,7 @@ int LUKS_hdr_restore(
 	}
 
 	ret = read_lseek_blockwise(fd, device_block_size(ctx, backup_device),
-			   device_alignment(backup_device), buffer, buffer_size, 0);
+			   device_alignment(backup_device), buffer, buffer_size, 0, false);
 	if (ret < buffer_size) {
 		log_err(ctx, _("Cannot read header backup file %s."), device_path(backup_device));
 		r = -EIO;
@@ -364,7 +364,7 @@ int LUKS_hdr_restore(
 	}
 
 	if (write_lseek_blockwise(devfd, device_block_size(ctx, device), device_alignment(device),
-			    buffer, buffer_size, 0) < buffer_size) {
+			    buffer, buffer_size, 0, false) < buffer_size) {
 		r = -EIO;
 		goto out;
 	}
@@ -596,7 +596,7 @@ int LUKS_read_phdr_backup(struct device *backup_device,
 	}
 
 	if (read_lseek_blockwise(devfd, device_block_size(ctx, backup_device),
-			   device_alignment(backup_device), hdr, hdr_size, 0) < hdr_size)
+			   device_alignment(backup_device), hdr, hdr_size, 0, false) < hdr_size)
 		return -EIO;
 
 	return _check_and_convert_hdr(backup_device, hdr, require_luks_device, 0, ctx);
@@ -630,7 +630,7 @@ int LUKS_read_phdr(struct luks_phdr *hdr,
 	}
 
 	if (read_lseek_blockwise(devfd, device_block_size(ctx, device), device_alignment(device),
-			   hdr, hdr_size, 0) < hdr_size)
+			   hdr, hdr_size, 0, false) < hdr_size)
 		r = -EIO;
 	else
 		r = _check_and_convert_hdr(device, hdr, require_luks_device, repair, ctx);
@@ -694,7 +694,7 @@ int LUKS_write_phdr(struct luks_phdr *hdr,
 	}
 
 	r = write_lseek_blockwise(devfd, device_block_size(ctx, device), device_alignment(device),
-			    &convHdr, hdr_size, 0) < hdr_size ? -EIO : 0;
+			    &convHdr, hdr_size, 0, false) < hdr_size ? -EIO : 0;
 	if (r)
 		log_err(ctx, _("Error during update of LUKS header on device %s."), device_path(device));
 

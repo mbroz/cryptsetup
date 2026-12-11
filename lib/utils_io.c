@@ -17,6 +17,9 @@
 
 #include "utils_io.h"
 
+/* libcryptsetup.h */
+extern void crypt_safe_memzero(void *data, size_t size);
+
 /* coverity[ -taint_source : arg-1 ] */
 static ssize_t _read_buffer(int fd, void *buf, size_t length, volatile int *quit)
 {
@@ -84,8 +87,13 @@ ssize_t write_buffer_intr(int fd, const void *buf, size_t length, volatile int *
 	return _write_buffer(fd, buf, length, quit);
 }
 
+/*
+ * Blockwise functions use temporary buffers for unaligned I/O.
+ * If wipe is set, these buffers are wiped before release.
+ * Use it if the data are sensitive (unencrypted keyslot content).
+ */
 ssize_t write_blockwise(int fd, size_t bsize, size_t alignment,
-			void *orig_buf, size_t length)
+			void *orig_buf, size_t length, bool wipe)
 {
 	void *hangover_buf = NULL, *buf = NULL;
 	size_t hangover, solid;
@@ -130,14 +138,19 @@ ssize_t write_blockwise(int fd, size_t bsize, size_t alignment,
 	}
 	ret = length;
 out:
+	if (wipe)
+		crypt_safe_memzero(hangover_buf, bsize);
 	free(hangover_buf);
-	if (buf != orig_buf)
+	if (buf != orig_buf) {
+		if (wipe)
+			crypt_safe_memzero(buf, length);
 		free(buf);
+	}
 	return ret;
 }
 
 ssize_t read_blockwise(int fd, size_t bsize, size_t alignment,
-		       void *orig_buf, size_t length)
+		       void *orig_buf, size_t length, bool wipe)
 {
 	void *hangover_buf = NULL, *buf = NULL;
 	size_t hangover, solid;
@@ -170,10 +183,14 @@ ssize_t read_blockwise(int fd, size_t bsize, size_t alignment,
 	}
 	ret = length;
 out:
+	if (wipe)
+		crypt_safe_memzero(hangover_buf, bsize);
 	free(hangover_buf);
 	if (buf != orig_buf) {
 		if (ret != -1)
 			memcpy(orig_buf, buf, length);
+		if (wipe)
+			crypt_safe_memzero(buf, length);
 		free(buf);
 	}
 	return ret;
@@ -186,7 +203,7 @@ out:
  * boundaries. Hence, we combine llseek with write.
  */
 ssize_t write_lseek_blockwise(int fd, size_t bsize, size_t alignment,
-			      void *buf, size_t length, off_t offset)
+			      void *buf, size_t length, off_t offset, bool wipe)
 {
 	void *frontPadBuf = NULL;
 	size_t frontHang, innerCount = 0;
@@ -232,16 +249,18 @@ ssize_t write_lseek_blockwise(int fd, size_t bsize, size_t alignment,
 		length -= innerCount;
 	}
 
-	ret = length ? write_blockwise(fd, bsize, alignment, buf, length) : 0;
+	ret = length ? write_blockwise(fd, bsize, alignment, buf, length, wipe) : 0;
 	if (ret >= 0)
 		ret += innerCount;
 out:
+	if (wipe)
+		crypt_safe_memzero(frontPadBuf, bsize);
 	free(frontPadBuf);
 	return ret;
 }
 
 ssize_t read_lseek_blockwise(int fd, size_t bsize, size_t alignment,
-			     void *buf, size_t length, off_t offset)
+			     void *buf, size_t length, off_t offset, bool wipe)
 {
 	void *frontPadBuf = NULL;
 	size_t frontHang, innerCount = 0;
@@ -279,10 +298,12 @@ ssize_t read_lseek_blockwise(int fd, size_t bsize, size_t alignment,
 		length -= innerCount;
 	}
 
-	ret = length ? read_blockwise(fd, bsize, alignment, buf, length) : 0;
+	ret = length ? read_blockwise(fd, bsize, alignment, buf, length, wipe) : 0;
 	if (ret >= 0)
 		ret += innerCount;
 out:
+	if (wipe)
+		crypt_safe_memzero(frontPadBuf, bsize);
 	free(frontPadBuf);
 	return ret;
 }

@@ -38,7 +38,7 @@ static int LUKS_endec_template(char *src, size_t srcLength,
 			       const char *cipher, const char *cipher_mode,
 			       struct volume_key *vk,
 			       unsigned int sector,
-			       ssize_t (*func)(int, size_t, size_t, void *, size_t),
+			       ssize_t (*func)(int, size_t, size_t, void *, size_t, bool),
 			       int mode,
 			       struct crypt_device *ctx)
 {
@@ -110,7 +110,8 @@ static int LUKS_endec_template(char *src, size_t srcLength,
 		goto out;
 	}
 
-	r = func(devfd, bsize, alignment, src, srcLength);
+	/* Unencrypted keyslot content, wipe temporary buffers */
+	r = func(devfd, bsize, alignment, src, srcLength, true);
 	if (r < 0) {
 		log_err(ctx, _("Failed to access temporary keystore device."));
 		r = -EIO;
@@ -179,7 +180,7 @@ int LUKS_encrypt_to_storage(char *src, size_t srcLength,
 
 	if (write_lseek_blockwise(devfd, device_block_size(ctx, device),
 				  device_alignment(device), src, srcLength,
-				  (uint64_t)sector * SECTOR_SIZE) < 0)
+				  (uint64_t)sector * SECTOR_SIZE, false) < 0)
 		goto out;
 
 	r = 0;
@@ -240,7 +241,7 @@ int LUKS_decrypt_from_storage(char *dst, size_t dstLength,
 
 	if (read_lseek_blockwise(devfd, device_block_size(ctx, device),
 				 device_alignment(device), dst, dstLength,
-				 (uint64_t)sector * SECTOR_SIZE) < 0) {
+				 (uint64_t)sector * SECTOR_SIZE, false) < 0) {
 		if (!fstat(devfd, &st) && (st.st_size < (off_t)dstLength))
 			log_err(ctx, _("Device %s is too small."), device_path(device));
 		else

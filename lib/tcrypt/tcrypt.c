@@ -693,32 +693,32 @@ int TCRYPT_read_phdr(struct crypt_device *cd,
 	if (params->flags & CRYPT_TCRYPT_SYSTEM_HEADER) {
 		if (read_lseek_blockwise(devfd, device_block_size(cd, device),
 			device_alignment(device), hdr, hdr_size,
-			TCRYPT_HDR_SYSTEM_OFFSET) == hdr_size) {
+			TCRYPT_HDR_SYSTEM_OFFSET, false) == hdr_size) {
 			r = TCRYPT_init_hdr(cd, hdr, params);
 		}
 	} else if (params->flags & CRYPT_TCRYPT_HIDDEN_HEADER) {
 		if (params->flags & CRYPT_TCRYPT_BACKUP_HEADER) {
 			if (read_lseek_blockwise(devfd, device_block_size(cd, device),
 				device_alignment(device), hdr, hdr_size,
-				TCRYPT_HDR_HIDDEN_OFFSET_BCK) == hdr_size)
+				TCRYPT_HDR_HIDDEN_OFFSET_BCK, false) == hdr_size)
 				r = TCRYPT_init_hdr(cd, hdr, params);
 		} else {
 			if (read_lseek_blockwise(devfd, device_block_size(cd, device),
 				device_alignment(device), hdr, hdr_size,
-				TCRYPT_HDR_HIDDEN_OFFSET) == hdr_size)
+				TCRYPT_HDR_HIDDEN_OFFSET, false) == hdr_size)
 				r = TCRYPT_init_hdr(cd, hdr, params);
 			if (r && read_lseek_blockwise(devfd, device_block_size(cd, device),
 				device_alignment(device), hdr, hdr_size,
-				TCRYPT_HDR_HIDDEN_OFFSET_OLD) == hdr_size)
+				TCRYPT_HDR_HIDDEN_OFFSET_OLD, false) == hdr_size)
 				r = TCRYPT_init_hdr(cd, hdr, params);
 		}
 	} else if (params->flags & CRYPT_TCRYPT_BACKUP_HEADER) {
 		if (read_lseek_blockwise(devfd, device_block_size(cd, device),
 			device_alignment(device), hdr, hdr_size,
-			TCRYPT_HDR_OFFSET_BCK) == hdr_size)
+			TCRYPT_HDR_OFFSET_BCK, false) == hdr_size)
 			r = TCRYPT_init_hdr(cd, hdr, params);
 	} else if (read_lseek_blockwise(devfd, device_block_size(cd, device),
-			device_alignment(device), hdr, hdr_size, 0) == hdr_size)
+			device_alignment(device), hdr, hdr_size, 0, false) == hdr_size)
 		r = TCRYPT_init_hdr(cd, hdr, params);
 
 	device_free(cd, base_device);

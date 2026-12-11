@@ -236,7 +236,7 @@ ssize_t crypt_storage_wrapper_read(struct crypt_storage_wrapper *cw,
 			cw->mem_alignment,
 			buffer,
 			buffer_length,
-			cw->data_offset + offset);
+			cw->data_offset + offset, false);
 }
 
 ssize_t crypt_storage_wrapper_read_decrypt(struct crypt_storage_wrapper *cw,
@@ -251,14 +251,14 @@ ssize_t crypt_storage_wrapper_read_decrypt(struct crypt_storage_wrapper *cw,
 				cw->mem_alignment,
 				buffer,
 				buffer_length,
-				offset);
+				offset, true);
 
 	read = read_lseek_blockwise(cw->dev_fd,
 			cw->block_size,
 			cw->mem_alignment,
 			buffer,
 			buffer_length,
-			cw->data_offset + offset);
+			cw->data_offset + offset, false);
 	if (cw->type == NONE || read < 0)
 		return read;
 
@@ -307,7 +307,7 @@ ssize_t crypt_storage_wrapper_write(struct crypt_storage_wrapper *cw,
 			cw->mem_alignment,
 			buffer,
 			buffer_length,
-			cw->data_offset + offset);
+			cw->data_offset + offset, false);
 }
 
 ssize_t crypt_storage_wrapper_encrypt_write(struct crypt_storage_wrapper *cw,
@@ -319,7 +319,7 @@ ssize_t crypt_storage_wrapper_encrypt_write(struct crypt_storage_wrapper *cw,
 				cw->mem_alignment,
 				buffer,
 				buffer_length,
-				offset);
+				offset, true);
 
 	if (cw->type == USPACE &&
 	    crypt_storage_encrypt(cw->u.cb.s,
@@ -332,7 +332,7 @@ ssize_t crypt_storage_wrapper_encrypt_write(struct crypt_storage_wrapper *cw,
 			cw->mem_alignment,
 			buffer,
 			buffer_length,
-			cw->data_offset + offset);
+			cw->data_offset + offset, false);
 }
 
 void crypt_storage_wrapper_destroy(struct crypt_storage_wrapper *cw)

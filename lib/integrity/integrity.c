@@ -38,7 +38,7 @@ static int INTEGRITY_read_superblock(struct crypt_device *cd,
 		return -EINVAL;
 
 	if (read_lseek_blockwise(devfd, device_block_size(cd, device),
-	    device_alignment(device), sb, sizeof(*sb), offset) != sizeof(*sb)) {
+	    device_alignment(device), sb, sizeof(*sb), offset, false) != sizeof(*sb)) {
 		log_dbg(cd, "Cannot read kernel dm-integrity metadata on %s.", device_path(device));
 		return -EINVAL;
 	}

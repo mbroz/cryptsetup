@@ -514,7 +514,7 @@ int BITLK_read_sb(struct crypt_device *cd, struct bitlk_metadata *params)
 
 	/* read and check the signature */
 	if (read_lseek_blockwise(devfd, device_block_size(cd, device),
-		device_alignment(device), &sig, sizeof(sig), 0) != sizeof(sig)) {
+		device_alignment(device), &sig, sizeof(sig), 0, false) != sizeof(sig)) {
 		log_dbg(cd, "Failed to read BITLK signature from %s.", device_path(device));
 		r = -EIO;
 		goto out;
@@ -558,7 +558,7 @@ int BITLK_read_sb(struct crypt_device *cd, struct bitlk_metadata *params)
 
 	/* read GUID and FVE metadata offsets */
 	if (read_lseek_blockwise(devfd, device_block_size(cd, device),
-		device_alignment(device), &sb, sizeof(sb), fve_offset) != sizeof(sb)) {
+		device_alignment(device), &sb, sizeof(sb), fve_offset, false) != sizeof(sb)) {
 		log_err(cd, _("Failed to read BITLK header from %s."), device_path(device));
 		r = -EINVAL;
 		goto out;
@@ -588,14 +588,14 @@ int BITLK_read_sb(struct crypt_device *cd, struct bitlk_metadata *params)
 			i, sizeof(fve), device_path(device), params->metadata_offset[i]);
 
 		if (read_lseek_blockwise(devfd, device_block_size(cd, device),
-			device_alignment(device), &fve, sizeof(fve), params->metadata_offset[i]) != sizeof(fve) ||
+			device_alignment(device), &fve, sizeof(fve), params->metadata_offset[i], false) != sizeof(fve) ||
 			!check_fve_metadata(&fve) ||
 			(fve_size_real = le16_to_cpu(fve.fve_size) << 4, read_lseek_blockwise(devfd, device_block_size(cd, device),
-			device_alignment(device), &validation, sizeof(validation), params->metadata_offset[i] + fve_size_real) != sizeof(validation)) ||
+			device_alignment(device), &validation, sizeof(validation), params->metadata_offset[i] + fve_size_real, false) != sizeof(validation)) ||
 			!check_fve_metadata_validation(&validation) ||
 			/* double-fetch is here, but we aren't validating MAC */
 			read_lseek_blockwise(devfd, device_block_size(cd, device), device_alignment(device), fve_validated_block, fve_size_real,
-			params->metadata_offset[i]) != fve_size_real ||
+			params->metadata_offset[i], false) != fve_size_real ||
 			(crypt_crc32(~0, fve_validated_block, fve_size_real) ^ ~0) != le32_to_cpu(validation.fve_crc32)) {
 			/* found an invalid FVE metadata copy, log and skip */
 			log_dbg(cd, "Failed to read or validate BITLK FVE metadata copy #%d from %s.", i, device_path(device));
