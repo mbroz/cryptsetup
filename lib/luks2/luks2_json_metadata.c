@@ -561,6 +561,11 @@ static int hdr_validate_crypt_segment(struct crypt_device *cd, json_object *jobj
 	if (crypt_is_cipher_multikey(json_object_get_string(jobj_encryption)))
 		return 1;
 
+	if (crypt_is_cipher_mode_unsupported(json_object_get_string(jobj_encryption))) {
+		log_dbg(cd, "Segment encryption %s uses unsupported mode.", json_object_get_string(jobj_encryption));
+		return 1;
+	}
+
 	/* Encryption must not include nested integrity algorithm */
 	if (strstr(json_object_get_string(jobj_encryption), "authenc"))
 		return 1;
