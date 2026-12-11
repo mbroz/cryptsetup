@@ -865,6 +865,8 @@ int TCRYPT_activate(struct crypt_device *cd,
 	if (r)
 		goto out;
 
+	flags |= (dmd.flags & CRYPT_ACTIVATE_READONLY);
+
 	/* From here, key size for every cipher must be the same */
 	vk = crypt_alloc_volume_key(algs->cipher[0].key_size +
 				    algs->cipher[0].key_extra_size, NULL);
