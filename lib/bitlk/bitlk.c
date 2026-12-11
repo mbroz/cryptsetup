@@ -340,6 +340,9 @@ static int parse_vmk_entry(struct crypt_device *cd, uint8_t *data, int start, in
 		/* optional hint (?) string (masked email?), we can safely ignore it */
 		} else if (key_entry_value == BITLK_ENTRY_VALUE_HINT) {
 			;
+		/* undocumented property in clear key protected VMK, key is authenticated by AES-CCM anyway */
+		} else if (key_entry_value == BITLK_ENTRY_VALUE_CLEAR_KEY_PROP && (*vmk)->protection == BITLK_PROTECTION_CLEAR_KEY) {
+			;
 		} else if (key_entry_value == BITLK_ENTRY_VALUE_STRING) {
 			if (key_entry_size < BITLK_ENTRY_HEADER_LEN)
 				return -EINVAL;
