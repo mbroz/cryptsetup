@@ -934,6 +934,17 @@ int TCRYPT_activate(struct crypt_device *cd,
 			break;
 	}
 
+	/* Try to remove already activated stacked devices (in top-down order) */
+	if (r < 0) {
+		for (; i < algs->chain_count; i++) {
+			if (snprintf(dm_name, sizeof(dm_name), "%s_%d", name, i) < 0)
+				break;
+			log_dbg(cd, "Removing TCRYPT device %s.", dm_name);
+			if (dm_remove_device(cd, dm_name, CRYPT_DEACTIVATE_FORCE) < 0)
+				break;
+		}
+	}
+
 	if (r < 0 &&
 	    (dm_flags(cd, DM_CRYPT, &dmc_flags) || ((dmc_flags & req_flags) != req_flags))) {
 		log_err(cd, _("Kernel does not support TCRYPT compatible mapping."));
