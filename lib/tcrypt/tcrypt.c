@@ -640,10 +640,11 @@ static int TCRYPT_init_hdr(struct crypt_device *cd,
 	if (!r) {
 		log_dbg(cd, "TCRYPT: Magic: %s, Header version: %d, req. %d, sector %d"
 			", mk_offset %" PRIu64 ", hidden_size %" PRIu64
-			", volume size %" PRIu64, tcrypt_kdf[i].veracrypt ?
-			VCRYPT_HDR_MAGIC : TCRYPT_HDR_MAGIC,
+			", volume size %" PRIu64 ", mk_size %" PRIu64 ", flags 0x%x",
+			tcrypt_kdf[i].veracrypt ? VCRYPT_HDR_MAGIC : TCRYPT_HDR_MAGIC,
 			(int)hdr->d.version, (int)hdr->d.version_tc, (int)hdr->d.sector_size,
-			hdr->d.mk_offset, hdr->d.hidden_volume_size, hdr->d.volume_size);
+			hdr->d.mk_offset, hdr->d.hidden_volume_size, hdr->d.volume_size,
+			hdr->d.mk_size, hdr->d.flags);
 		log_dbg(cd, "TCRYPT: Header cipher %s-%s, key size %zu",
 			params->cipher, params->mode, params->key_size);
 	}
@@ -787,6 +788,12 @@ int TCRYPT_activate(struct crypt_device *cd,
 	algs = TCRYPT_get_algs(params->cipher, params->mode);
 	if (!algs)
 		return -EINVAL;
+
+	/* In-place encryption not finished, the rest of the device is not encrypted. */
+	if (hdr->d.mk_size < hdr->d.volume_size) {
+		log_err(cd, _("Activation of partially encrypted TCRYPT device is not supported."));
+		return -ENOTSUP;
+	}
 
 	if (params->flags & CRYPT_TCRYPT_SYSTEM_HEADER)
 		dmd.size = 0;
