@@ -2318,6 +2318,12 @@ static int opal_topology_alignment(struct crypt_device *cd,
 		return 0;
 	}
 
+	if (!opal_alignment_granularity_blocks || NOTPOW2(opal_alignment_granularity_blocks) ||
+	    opal_alignment_granularity_blocks > SIZE_MAX / opal_block_bytes) {
+		log_err(cd, _("Bogus OPAL alignment granularity."));
+		return -EINVAL;
+	}
+
 	if (data_offset_sectors) {
 		if (MISALIGNED((((data_offset_sectors + partition_offset_sectors) * SECTOR_SIZE) / opal_block_bytes) - opal_lowest_lba_blocks,
 			       opal_alignment_granularity_blocks)) {
