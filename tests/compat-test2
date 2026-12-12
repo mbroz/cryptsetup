@@ -1582,7 +1582,7 @@ echo $PWD3 | $CRYPTSETUP luksConvertKey $FAST_PBKDF_OPT --key-slot 22 $LOOPDEV -
 [ "$($CRYPTSETUP luksDump $IMG | grep -A8 -m1 "22: luks2" | grep "Cipher key:"| sed -e 's/[[:space:]]\+Cipher\ key:\ \+//g')" = "128 bits" ] || fail
 
 prepare "[42] Some encryption compatibility mode tests" wipe
-CIPHERS="aes-ecb aes-cbc-null aes-cbc-plain64 aes-cbc-essiv:sha256 aes-xts-plain64"
+CIPHERS="aes-cbc-null aes-cbc-plain64 aes-cbc-essiv:sha256 aes-xts-plain64"
 key_size=256
 for cipher in $CIPHERS ; do
 	echo -n "[$cipher/$key_size]"
@@ -1590,7 +1590,7 @@ for cipher in $CIPHERS ; do
 done
 echo
 # unsupported modes
-for cipher in aes-ctr-plain64 aes-ctr-null aes-xctr-plain64 ; do
+for cipher in aes-ctr-plain64 aes-ctr-null aes-xctr-plain64 aes-ecb ; do
 	$CRYPTSETUP -q luksFormat --type luks2 $LOOPDEV $KEY1 $FAST_PBKDF_OPT --cipher $cipher --key-size $key_size 2>/dev/null && fail
 	$CRYPTSETUP -q luksFormat --type luks2 $LOOPDEV $KEY1 $FAST_PBKDF_OPT --keyslot-cipher $cipher --keyslot-key-size $key_size 2>/dev/null && fail
 done
@@ -1679,9 +1679,9 @@ if dm_crypt_capi_support; then
 	prepare "[44] LUKS2 invalid cipher (kernel cipher driver name)" wipe
 	xz -dk $HEADER_LUKS2_INV.xz
 	dd if=$HEADER_LUKS2_INV of=$IMG conv=notrunc >/dev/null 2>&1
-	$CRYPTSETUP -q luksDump $LOOPDEV | grep -q "capi:xts(ecb(aes-generic))-plain64" || fail
-	echo $PWD1 | $CRYPTSETUP open $LOOPDEV --test-passphrase || fail
-	echo $PWD1 | $CRYPTSETUP open $LOOPDEV $DEV_NAME 2>&1 | grep -q "No known cipher specification pattern" || fail
+	# capi:xts(ecb(aes-generic))-plain64, ECB mode is rejected on header load
+	$CRYPTSETUP -q luksDump $LOOPDEV >/dev/null 2>&1 && fail
+	echo $PWD1 | $CRYPTSETUP open $LOOPDEV --test-passphrase 2>/dev/null && fail
 	echo $PWD1 | $CRYPTSETUP reencrypt $LOOPDEV >/dev/null 2>&1 && fail
 fi
 
