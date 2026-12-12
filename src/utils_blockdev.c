@@ -260,7 +260,7 @@ int tools_wipe_all_signatures(const char *path, bool exclusive, bool only_luks)
 {
 	int fd, flags, r;
 	blk_probe_status pr;
-	struct stat st;
+	struct stat st, st_fd;
 	struct blkid_handle *h = NULL;
 
 	if (!blk_supported()) {
@@ -286,6 +286,13 @@ int tools_wipe_all_signatures(const char *path, bool exclusive, bool only_luks)
 		else
 			log_err(_("Failed to open file %s in read/write mode."), path);
 		return -EINVAL;
+	}
+
+	/* path could be replaced after stat(), never wipe a block device opened without O_EXCL */
+	if (fstat(fd, &st_fd) || S_ISBLK(st_fd.st_mode) != S_ISBLK(st.st_mode)) {
+		log_err(_("Failed to open file %s in read/write mode."), path);
+		r = -EINVAL;
+		goto out;
 	}
 
 	if ((r = blk_init_by_fd(&h, fd))) {
