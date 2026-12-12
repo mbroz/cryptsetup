@@ -118,7 +118,7 @@ static int action_format(void)
 		if (r < 0)
 			goto out;
 
-		root_hash_fd = open(ARG_STR(OPT_ROOT_HASH_FILE_ID), O_WRONLY | O_TRUNC | O_CREAT, S_IRUSR | S_IWUSR);
+		root_hash_fd = open(ARG_STR(OPT_ROOT_HASH_FILE_ID), O_WRONLY | O_TRUNC | O_CREAT | O_NOFOLLOW, S_IRUSR | S_IWUSR);
 		if (root_hash_fd == -1) {
 			log_err(_("Cannot create root hash file %s for writing."), ARG_STR(OPT_ROOT_HASH_FILE_ID));
 			r = -EINVAL;

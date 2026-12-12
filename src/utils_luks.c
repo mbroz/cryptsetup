@@ -239,7 +239,7 @@ int tools_write_json_file(const char *file, const char *json)
 		log_dbg("STDOUT descriptor JSON write requested.");
 	} else {
 		log_dbg("File descriptor JSON write requested.");
-		fd = open(file, O_CREAT | O_WRONLY, S_IRUSR | S_IWUSR);
+		fd = open(file, O_CREAT | O_TRUNC | O_NOFOLLOW | O_WRONLY, S_IRUSR | S_IWUSR);
 	}
 
 	if (fd < 0) {
