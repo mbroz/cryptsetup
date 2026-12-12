@@ -380,7 +380,7 @@ static int tcrypt_load(struct crypt_device *cd, struct crypt_params_tcrypt *para
 					&tmp_pim_size, 0, 0, keyfile_stdin, ARG_UINT32(OPT_TIMEOUT_ID),
 					verify_passphrase(0), 0, cd);
 			if (r < 0)
-				continue;
+				goto next;
 
 			tmp_pim_ull = strtoull(tmp_pim_nptr, &tmp_pim_end, 10);
 			if (*tmp_pim_nptr == '\0' || !tmp_pim_end || *tmp_pim_end != '\0') {
@@ -395,7 +395,7 @@ static int tcrypt_load(struct crypt_device *cd, struct crypt_params_tcrypt *para
 			}
 			crypt_safe_free(tmp_pim_nptr);
 			if (r < 0)
-				continue;
+				goto next;
 
 			params->veracrypt_pim = (uint32_t)tmp_pim_ull;
 			crypt_safe_memzero(&tmp_pim_ull, sizeof(tmp_pim_ull));
@@ -417,6 +417,8 @@ static int tcrypt_load(struct crypt_device *cd, struct crypt_params_tcrypt *para
 			eperm = 1;
 		}
 
+next:
+		/* Wipe passphrase on any failure, including PIM query errors. */
 		if (r < 0) {
 			crypt_safe_free(CONST_CAST(char*)params->passphrase);
 			params->passphrase = NULL;
