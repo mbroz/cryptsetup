@@ -2014,7 +2014,8 @@ static int reencrypt_luks2_init(struct crypt_device *cd, const char *data_device
 	if (vk_change && ARG_SET(OPT_NEW_VOLUME_KEY_KEYRING_ID)) {
 		if (active_slots && old_key_kc && !ARG_SET(OPT_FORCE_NO_KEYSLOTS_ID)) {
 			log_err(_("Use --force-no-keyslots to reencrypt device with active keyslots by passing volume keys directly."));
-			return -EINVAL;
+			r = -EINVAL;
+			goto out;
 		}
 
 		r = tools_parse_vk_description(ARG_STR(OPT_NEW_VOLUME_KEY_KEYRING_ID), &vk_description);
@@ -2035,7 +2036,8 @@ static int reencrypt_luks2_init(struct crypt_device *cd, const char *data_device
 		}
 		if (active_slots && old_key_kc && !ARG_SET(OPT_FORCE_NO_KEYSLOTS_ID)) {
 			log_err(_("Use --force-no-keyslots to reencrypt device with active keyslots by passing volume keys directly."));
-			return -EINVAL;
+			r = -EINVAL;
+			goto out;
 		}
 
 		r = tools_read_vk(ARG_STR(OPT_NEW_VOLUME_KEY_FILE_ID), &vk_new, new_key_size);
