@@ -1051,6 +1051,14 @@ static int _crypt_load_integrity(struct crypt_device *cd,
 
 	// FIXME: add checks for fields in integrity sb vs params
 
+	if (params && params->tag_size &&
+	    params->tag_size != cd->u.integrity.params.tag_size) {
+		log_err(cd, _("Requested tag size %" PRIu32 " bytes does not match tag size %" PRIu32 " bytes in superblock."),
+			params->tag_size, cd->u.integrity.params.tag_size);
+		r = -EINVAL;
+		goto out;
+	}
+
 	r = -ENOMEM;
 	if (params) {
 		cd->u.integrity.params.journal_watermark = params->journal_watermark;
