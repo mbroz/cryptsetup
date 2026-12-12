@@ -5334,7 +5334,11 @@ int create_or_reload_device(struct crypt_device *cd, const char *name,
 		return r;
 
 	if (dmd->flags & CRYPT_ACTIVATE_REFRESH) {
-		/* Refresh and recalculate means increasing dm-integrity device */
+		/*
+		 * Refresh and recalculate means increasing dm-integrity device.
+		 * Note: if recalculation was not enabled before, the kernel
+		 * recalculates tags for the whole device, not only for the new area.
+		 */
 		if (tgt->type == DM_INTEGRITY && dmd->flags & CRYPT_ACTIVATE_RECALCULATE)
 			dmflags = DM_SUSPEND_SKIP_LOCKFS | DM_SUSPEND_NOFLUSH;
 		r = _reload_device(cd, name, dmd, dmflags);
