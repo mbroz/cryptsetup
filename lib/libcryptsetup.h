@@ -1828,6 +1828,9 @@ int crypt_activate_by_keyfile(struct crypt_device *cd,
  * @note For BITLK the name cannot be @e NULL checking volume key is not
  * 	 supported for BITLK, the device will be activated even if the
  * 	 provided key is not correct.
+ * @note For FVAULT2 the volume key cannot be fully verified against the
+ * 	 header, only the second half of the XTS key is checked to be derived
+ * 	 from the first half and the volume family UUID.
  */
 int crypt_activate_by_volume_key(struct crypt_device *cd,
 	const char *name,

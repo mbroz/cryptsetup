@@ -43,6 +43,11 @@ int FVAULT2_get_volume_key(
 	const struct fvault2_params *params,
 	struct volume_key **r_vol_key);
 
+int FVAULT2_verify_volume_key(
+	struct crypt_device *cd,
+	const struct volume_key *vk,
+	const struct fvault2_params *params);
+
 int FVAULT2_dump(
 	struct crypt_device *cd,
 	struct device *device,

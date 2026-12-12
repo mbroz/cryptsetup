@@ -5661,7 +5661,7 @@ static int _verify_key(struct crypt_device *cd,
 		r = KEY_VERIFIED;
 	else if (isFVAULT2(cd->type)) {
 		if (vk && crypt_volume_key_length(vk) == FVAULT2_volume_key_size())
-			r = KEY_VERIFIED;
+			r = FVAULT2_verify_volume_key(cd, vk, &cd->u.fvault2.params);
 	} else
 		log_err(cd, _("Device type is not properly initialized."));
 

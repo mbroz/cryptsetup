@@ -140,5 +140,8 @@ Opens the FVAULT2 (a FileVault2 compatible) <device> and sets up a mapping <name
 
 *<options>* can be [--key-file, --keyfile-offset, --keyfile-size, --key-size, --readonly, --test-passphrase, --allow-discards --volume-key-file, --tries, --timeout, --verify-passphrase].
 
+*NOTE:* The volume key specified with --volume-key-file cannot be fully verified.
+Only the second half of the key is checked to be derived from the first half and the volume family UUID.
+
 include::man/common_options.adoc[]
 include::man/common_footer.adoc[]
