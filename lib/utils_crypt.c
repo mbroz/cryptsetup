@@ -375,6 +375,7 @@ bool crypt_is_cipher_multikey(const char *cipher_spec)
  */
 static const char *unsupported_cipher_modes[] = {
 	"ctr",
+	"ecb",
 	NULL
 };
 
@@ -390,7 +391,8 @@ bool crypt_is_cipher_mode_unsupported(const char *cipher_spec)
 	size_t len;
 	unsigned int i;
 
-	if (!cipher_spec)
+	/* Null cipher is always cipher_null-ecb */
+	if (!cipher_spec || crypt_is_cipher_null(cipher_spec))
 		return false;
 
 	for (i = 0; unsupported_cipher_modes[i]; i++) {
