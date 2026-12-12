@@ -3499,16 +3499,13 @@ static int _compare_device_types(struct crypt_device *cd,
 	return 0;
 }
 
-static int _compare_crypt_devices(struct crypt_device *cd,
+/* compare dm-crypt parameters except volume key and data device */
+static int _compare_crypt_params(struct crypt_device *cd,
 			       const struct dm_target *src,
 			       const struct dm_target *tgt)
 {
 	char *src_cipher = NULL, *src_integrity = NULL;
 	int r = -EINVAL;
-
-	/* for crypt devices keys are mandatory */
-	if (!src->u.crypt.vk || !tgt->u.crypt.vk)
-		return -EINVAL;
 
 	/* CIPHER checks */
 	if (!src->u.crypt.cipher || !tgt->u.crypt.cipher)
@@ -3527,18 +3524,6 @@ static int _compare_crypt_devices(struct crypt_device *cd,
 		goto out;
 	}
 
-	if (crypt_volume_key_length(tgt->u.crypt.vk) == 0 && crypt_is_cipher_null(tgt->u.crypt.cipher))
-		log_dbg(cd, "Existing device uses cipher null. Skipping key comparison.");
-	else if (cd && isLUKS2(cd->type)) {
-		if (_compare_volume_keys_luks2(src->u.crypt.vk, tgt->u.crypt.vk)) {
-			log_dbg(cd, "Keys in LUKS2 context and target device do not match.");
-			goto out;
-		}
-	} else if (_compare_volume_keys(src->u.crypt.vk, tgt->u.crypt.vk)) {
-		log_dbg(cd, "Keys in context and target device do not match.");
-		goto out;
-	}
-
 	if (crypt_strcmp(src_integrity, tgt->u.crypt.integrity)) {
 		log_dbg(cd, "Integrity parameters do not match.");
 		goto out;
@@ -3547,13 +3532,8 @@ static int _compare_crypt_devices(struct crypt_device *cd,
 	if (src->u.crypt.offset      != tgt->u.crypt.offset ||
 	    src->u.crypt.sector_size != tgt->u.crypt.sector_size ||
 	    src->u.crypt.iv_offset   != tgt->u.crypt.iv_offset ||
-	    src->u.crypt.tag_size    != tgt->u.crypt.tag_size) {
+	    src->u.crypt.tag_size    != tgt->u.crypt.tag_size)
 		log_dbg(cd, "Integer parameters do not match.");
-		goto out;
-	}
-
-	if (device_is_identical(src->data_device, tgt->data_device) <= 0)
-		log_dbg(cd, "Data devices do not match.");
 	else
 		r = 0;
 
@@ -3562,6 +3542,37 @@ out:
 	free(src_integrity);
 
 	return r;
+}
+
+static int _compare_crypt_devices(struct crypt_device *cd,
+			       const struct dm_target *src,
+			       const struct dm_target *tgt)
+{
+	/* for crypt devices keys are mandatory */
+	if (!src->u.crypt.vk || !tgt->u.crypt.vk)
+		return -EINVAL;
+
+	if (_compare_crypt_params(cd, src, tgt))
+		return -EINVAL;
+
+	if (crypt_volume_key_length(tgt->u.crypt.vk) == 0 && crypt_is_cipher_null(tgt->u.crypt.cipher))
+		log_dbg(cd, "Existing device uses cipher null. Skipping key comparison.");
+	else if (cd && isLUKS2(cd->type)) {
+		if (_compare_volume_keys_luks2(src->u.crypt.vk, tgt->u.crypt.vk)) {
+			log_dbg(cd, "Keys in LUKS2 context and target device do not match.");
+			return -EINVAL;
+		}
+	} else if (_compare_volume_keys(src->u.crypt.vk, tgt->u.crypt.vk)) {
+		log_dbg(cd, "Keys in context and target device do not match.");
+		return -EINVAL;
+	}
+
+	if (device_is_identical(src->data_device, tgt->data_device) <= 0) {
+		log_dbg(cd, "Data devices do not match.");
+		return -EINVAL;
+	}
+
+	return 0;
 }
 
 static int _compare_integrity_devices(struct crypt_device *cd,
@@ -4318,6 +4329,66 @@ void crypt_free(struct crypt_device *cd)
 	free(cd);
 }
 
+/*
+ * Check that active device matches LUKS metadata in context.
+ * Volume key is not available here, only key size is checked.
+ */
+static int _suspend_check_active_device(struct crypt_device *cd,
+				const struct crypt_dm_active_device *dmd,
+				bool dm_integrity)
+{
+	int r, key_size, opal_key_size;
+	const struct dm_target *tgt = &dmd->segment;
+	struct crypt_dm_active_device sdmd = {};
+
+	if (!single_segment(dmd)) {
+		log_dbg(cd, "Unexpected segments count in active device.");
+		return -EINVAL;
+	}
+
+	/* HW OPAL only encryption does not use dm-crypt target */
+	if (isLUKS2(cd->type) && LUKS2_segment_is_hw_opal_only(&cd->u.luks2.hdr, CRYPT_DEFAULT_SEGMENT))
+		return tgt->type == DM_LINEAR ? 0 : -EINVAL;
+
+	if (tgt->type != DM_CRYPT || !tgt->u.crypt.cipher || !crypt_get_cipher_spec(cd)) {
+		log_dbg(cd, "Unexpected segment type in active device.");
+		return -EINVAL;
+	}
+
+	/* The same parameters as in LUKS device activation, data offset is in dm-integrity device */
+	r = dm_crypt_target_set(&sdmd.segment, 0, 0, NULL, NULL,
+				crypt_get_cipher_spec(cd), crypt_get_iv_offset(cd),
+				dm_integrity ? 0 : crypt_get_data_offset(cd),
+				crypt_get_integrity(cd) ?: "none", 0,
+				crypt_get_integrity_tag_size(cd), crypt_get_sector_size(cd));
+	if (r < 0)
+		return r;
+
+	r = _compare_crypt_params(cd, &sdmd.segment, tgt);
+	dm_targets_free(cd, &sdmd);
+	if (r)
+		return r;
+
+	/*
+	 * Volume key size is unknown for LUKS2 without keyslot, null cipher uses empty key.
+	 * For HW OPAL with dm-crypt, volume key contains also OPAL key not used in dm-crypt.
+	 */
+	key_size = crypt_get_volume_key_size(cd);
+	opal_key_size = crypt_get_hw_encryption_key_size(cd);
+	if (key_size > opal_key_size)
+		key_size -= opal_key_size;
+	else
+		key_size = 0;
+
+	if (key_size && !crypt_is_cipher_null(tgt->u.crypt.cipher) &&
+	    (size_t)key_size != crypt_volume_key_length(tgt->u.crypt.vk)) {
+		log_dbg(cd, "Volume key size does not match.");
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 int crypt_suspend(struct crypt_device *cd,
 		  const char *name)
 {
@@ -4346,7 +4417,8 @@ int crypt_suspend(struct crypt_device *cd,
 	}
 
 	r = dm_query_device(cd, name,
-			    DM_ACTIVE_UUID | DM_ACTIVE_CRYPT_KEY | DM_ACTIVE_CRYPT_KEYSIZE,
+			    DM_ACTIVE_UUID | DM_ACTIVE_CRYPT_CIPHER |
+			    DM_ACTIVE_CRYPT_KEY | DM_ACTIVE_CRYPT_KEYSIZE,
 			    &dmd);
 	if (r < 0)
 		return r;
@@ -4390,6 +4462,12 @@ int crypt_suspend(struct crypt_device *cd,
 	/* check UUID of integrity device underneath crypt device */
 	if (crypt_get_integrity_tag_size(cd))
 	    iname = dm_get_active_iname(cd, name);
+
+	/* LUKS metadata decides about key wipe, active device must match it */
+	if (cd->type && (r = _suspend_check_active_device(cd, &dmd, iname != NULL)) < 0) {
+		log_err(cd, _("Mismatching parameters on device %s."), name);
+		goto out;
+	}
 
 	r = dm_status_suspended(cd, name);
 	if (r < 0)
