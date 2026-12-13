@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
-#include <sys/select.h>
+#include <poll.h>
 
 #include "libcryptsetup.h"
 #include "internal.h"
@@ -71,19 +71,12 @@ static int _get_random(struct crypt_device *ctx, char *buf, size_t len)
 	int r, warn_once = 1;
 	size_t n, old_len = len;
 	char *old_buf = buf;
-	fd_set fds;
-	struct timeval tv;
+	struct pollfd pfd = { .fd = random_fd, .events = POLLIN };
 
 	assert(random_fd != -1);
 
 	while (len) {
-		FD_ZERO(&fds);
-		FD_SET(random_fd, &fds);
-
-		tv.tv_sec = RANDOM_DEVICE_TIMEOUT;
-		tv.tv_usec = 0;
-
-		r = select(random_fd + 1, &fds, NULL, NULL, &tv);
+		r = poll(&pfd, 1, RANDOM_DEVICE_TIMEOUT * 1000);
 		if(r == -1)
 			return -EINVAL;
 
