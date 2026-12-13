@@ -638,7 +638,12 @@ static int crypt_check_data_device_size(struct crypt_device *cd)
 	return r;
 }
 
-static int _crypt_set_data_device(struct crypt_device *cd, const char *device)
+/*
+ * The new device must be allocated before the old one is released,
+ * the device name can point to the path stored in the old device
+ * (e.g. if it was obtained by crypt_get_device_name() call).
+ */
+static int _crypt_replace_data_device(struct crypt_device *cd, const char *device)
 {
 	struct device *dev = NULL;
 	int r;
@@ -653,6 +658,17 @@ static int _crypt_set_data_device(struct crypt_device *cd, const char *device)
 		device_free(cd, cd->device);
 
 	cd->device = dev;
+
+	return 0;
+}
+
+static int _crypt_set_data_device(struct crypt_device *cd, const char *device)
+{
+	int r;
+
+	r = _crypt_replace_data_device(cd, device);
+	if (r < 0)
+		return r;
 
 	r = crypt_check_data_device_size(cd);
 	if (!r && isLUKS2(cd->type))
@@ -1820,15 +1836,9 @@ static int _crypt_format_luks1(struct crypt_device *cd,
 			return -ENOMEM;
 	}
 
-	if (params && params->data_device) {
-		if (!cd->metadata_device)
-			cd->metadata_device = cd->device;
-		else
-			device_free(cd, cd->device);
-		cd->device = NULL;
-		if (device_alloc(cd, &cd->device, params->data_device) < 0)
-			return -ENOMEM;
-	}
+	if (params && params->data_device &&
+	    _crypt_replace_data_device(cd, params->data_device) < 0)
+		return -ENOMEM;
 
 	if (device_is_dax(crypt_data_device(cd)) > 0)
 		log_std(cd, _("WARNING: DAX device can corrupt data as it does not guarantee atomic sector updates.\n"));
@@ -2051,15 +2061,9 @@ static int _crypt_format_luks2(struct crypt_device *cd,
 	if (params && params->sector_size)
 		sector_size_autodetect = false;
 
-	if (params && params->data_device) {
-		if (!cd->metadata_device)
-			cd->metadata_device = cd->device;
-		else
-			device_free(cd, cd->device);
-		cd->device = NULL;
-		if (device_alloc(cd, &cd->device, params->data_device) < 0)
-			return -ENOMEM;
-	}
+	if (params && params->data_device &&
+	    _crypt_replace_data_device(cd, params->data_device) < 0)
+		return -ENOMEM;
 
 	if (device_is_dax(crypt_data_device(cd)) > 0)
 		log_std(cd, _("WARNING: DAX device can corrupt data as it does not guarantee atomic sector updates.\n"));
@@ -2434,15 +2438,9 @@ int crypt_format_luks2_opal(struct crypt_device *cd,
 		return -EINVAL;
 	}
 
-	if (params->data_device) {
-		if (!cd->metadata_device)
-			cd->metadata_device = cd->device;
-		else
-			device_free(cd, cd->device);
-		cd->device = NULL;
-		if (device_alloc(cd, &cd->device, params->data_device) < 0)
-			return -ENOMEM;
-	}
+	if (params->data_device &&
+	    _crypt_replace_data_device(cd, params->data_device) < 0)
+		return -ENOMEM;
 
 	r = crypt_opal_supported(cd, crypt_data_device(cd));
 	if (r < 0)
@@ -3150,15 +3148,9 @@ int crypt_format_inline(struct crypt_device *cd,
 		lparams = params;
 		iparams = lparams->integrity_params;
 
-		if (lparams->data_device) {
-			if (!cd->metadata_device)
-				cd->metadata_device = cd->device;
-			else
-				device_free(cd, cd->device);
-			cd->device = NULL;
-			if (device_alloc(cd, &cd->device, lparams->data_device) < 0)
-				return -ENOMEM;
-		}
+		if (lparams->data_device &&
+		    _crypt_replace_data_device(cd, lparams->data_device) < 0)
+			return -ENOMEM;
 
 		idevice = crypt_data_device(cd);
 		required_sector_size = lparams->sector_size;
