@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
+#include <string.h>
 #include <libssh/libssh.h>
 #include <libssh/sftp.h>
 #include <fcntl.h>
@@ -91,16 +92,49 @@ out:
 	return r == SSH_OK ? 0 : -EINVAL;
 }
 
+/*
+ * The user name can come from (unauthenticated) LUKS2 token metadata
+ * and libssh expands it (%r) in ProxyCommand and Match exec options
+ * of the ssh client configuration, which are run by a shell.
+ * Allow only a safe set of characters here.
+ */
+static int sshplugin_user_valid(const char *user)
+{
+	if (!user || !*user || *user == '-')
+		return 0;
+
+	return user[strspn(user, "abcdefghijklmnopqrstuvwxyz"
+				 "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+				 "0123456789._-@")] == '\0';
+}
+
 ssh_session sshplugin_session_init(struct crypt_device *cd, const char *host, const char *user)
 {
 	int r, port = 22;
-	ssh_session ssh = ssh_new();
+	ssh_session ssh;
+
+	if (!sshplugin_user_valid(user)) {
+		crypt_log(cd, CRYPT_LOG_ERROR, _("Invalid SSH user name.\n"));
+		return NULL;
+	}
+
+	ssh = ssh_new();
 	if (!ssh)
 		return NULL;
 
-	ssh_options_set(ssh, SSH_OPTIONS_HOST, host);
-	ssh_options_set(ssh, SSH_OPTIONS_USER, user);
-	ssh_options_set(ssh, SSH_OPTIONS_PORT, &port);
+	/*
+	 * libssh can keep a value it has just refused, never ignore errors.
+	 * Set the user after the host, the host is parsed as [user@]host.
+	 */
+	r = ssh_options_set(ssh, SSH_OPTIONS_HOST, host);
+	if (r == SSH_OK)
+		r = ssh_options_set(ssh, SSH_OPTIONS_USER, user);
+	if (r == SSH_OK)
+		r = ssh_options_set(ssh, SSH_OPTIONS_PORT, &port);
+	if (r != SSH_OK) {
+		crypt_log(cd, CRYPT_LOG_ERROR, _("Cannot set SSH session options: "));
+		goto out;
+	}
 
 	crypt_log(cd, CRYPT_LOG_NORMAL, "SSH token initiating ssh session.\n");
 
