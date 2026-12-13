@@ -275,6 +275,7 @@ Use inefficient legacy padding.
 
 *--integrity-legacy-hmac*::
 Use old flawed HMAC calculation (also does not protect superblock).
+A device with journal HMAC formatted in this mode (or by an old kernel) can be activated only with this option.
 
 *--integrity-legacy-recalculate*::
 Allow insecure recalculating of volumes with HMAC keys (recalculation offset in superblock is not protected).
