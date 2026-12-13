@@ -1196,6 +1196,14 @@ $CRYPTSETUP -q convert --type luks2 $LOOPDEV || fail
 echo $PWD1 | $CRYPTSETUP -q open --test-passphrase $LOOPDEV || fail
 echo $PWD2 | $CRYPTSETUP -q open --test-passphrase $LOOPDEV || fail
 
+# refused conversion (device too small for LUKS2 keyslots area) must not move LUKS1 keyslots
+$CRYPTSETUP -q luksFormat $FAST_PBKDF_OPT --type luks1 --key-size 256 $LOOPDEV $KEY5 || fail
+truncate -s 1228800 $IMG || fail
+losetup -c $LOOPDEV || fail
+$CRYPTSETUP -q convert --type luks2 $LOOPDEV >/dev/null 2>&1 && fail
+$CRYPTSETUP isLuks --type luks1 $LOOPDEV || fail
+$CRYPTSETUP luksOpen $LOOPDEV --test-passphrase -d $KEY5 || fail
+
 if dm_crypt_keyring_flawed; then
 	prepare "[31] LUKS2 keyring dm-crypt bug" wipe
 	echo $PWD1 | $CRYPTSETUP luksFormat $FAST_PBKDF_OPT --type luks2 $LOOPDEV --header $HEADER_IMG || fail
