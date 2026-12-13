@@ -263,6 +263,7 @@ int INTEGRITY_create_dmd_device(struct crypt_device *cd,
 		       struct crypt_dm_active_device *dmd,
 		       uint32_t flags, uint32_t sb_flags)
 {
+	struct superblock sb;
 	int r;
 
 	if (!dmd)
@@ -279,10 +280,27 @@ int INTEGRITY_create_dmd_device(struct crypt_device *cd,
 	if (sb_flags & SB_FLAG_INLINE)
 		dmd->flags |= (CRYPT_ACTIVATE_NO_JOURNAL | CRYPT_ACTIVATE_INLINE_MODE);
 
-	r = INTEGRITY_data_sectors(cd, INTEGRITY_metadata_device(cd),
-				   crypt_get_data_offset(cd) * SECTOR_SIZE, &dmd->size);
+	r = INTEGRITY_read_superblock(cd, INTEGRITY_metadata_device(cd),
+				      crypt_get_data_offset(cd) * SECTOR_SIZE, &sb);
 	if (r < 0)
 		return r;
+
+	dmd->size = sb.provided_data_sectors;
+
+	/*
+	 * The kernel continues an unfinished recalculation according to
+	 * the superblock, even if not requested in the activation table.
+	 * Journal HMAC does not prevent replacing the superblock with its
+	 * older copy, so the recalculation of keyed integrity tags must be
+	 * always requested by the caller.
+	 */
+	if (vk && (sb.flags & SB_FLAG_RECALCULATING) &&
+	    sb.recalc_sector < sb.provided_data_sectors &&
+	    !(flags & (CRYPT_ACTIVATE_RECALCULATE | CRYPT_ACTIVATE_RECALCULATE_RESET |
+		       CRYPT_ACTIVATE_REFRESH))) {
+		log_err(cd, _("Recalculation of keyed integrity tags is not finished and must be explicitly requested."));
+		return -EINVAL;
+	}
 
 	r = dm_integrity_target_set(cd, &dmd->segment, 0, dmd->size,
 			INTEGRITY_metadata_device(cd), crypt_data_device(cd),
