@@ -7,6 +7,7 @@
  */
 
 #include "cryptsetup.h"
+#include <poll.h>
 #include <termios.h>
 
 #if ENABLE_PWQUALITY
@@ -138,16 +139,11 @@ static int untimed_read(int fd, char *pass, size_t maxlen, size_t *realsize)
 
 static int timed_read(int fd, char *pass, size_t maxlen, size_t *realsize, long timeout)
 {
-	struct timeval t;
-	fd_set fds = {}; /* Just to avoid scan-build false report for FD_SET */
+	struct pollfd pfd = { .fd = fd, .events = POLLIN };
+	struct timespec t = { .tv_sec = timeout };
 	int failed = -1;
 
-	FD_ZERO(&fds);
-	FD_SET(fd, &fds);
-	t.tv_sec = timeout;
-	t.tv_usec = 0;
-
-	if (select(fd+1, &fds, NULL, NULL, &t) > 0)
+	if (ppoll(&pfd, 1, &t, NULL) > 0)
 		failed = untimed_read(fd, pass, maxlen, realsize);
 
 	return failed;
