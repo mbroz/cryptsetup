@@ -384,6 +384,12 @@ static int parse_vmk_entry(struct crypt_device *cd, uint8_t *data, int start, in
 		start += key_entry_size;
 	}
 
+	/* supported VMK must contain key data, empty key cannot be used either */
+	if (supported && (!(*vmk)->vk || !crypt_volume_key_length((*vmk)->vk))) {
+		log_err(cd, _("Missing key data in supported Volume Master Key."));
+		return -EINVAL;
+	}
+
 	return 0;
 }
 
