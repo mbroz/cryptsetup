@@ -121,6 +121,26 @@ check_root_hash_fail()
 	$VERITYSETUP verify $IMG $IMG_HASH $ROOT_HASH_BAD --fec-device $FEC_DEV --fec-roots 2 >/dev/null 2>&1 && fail
 	$VERITYSETUP verify $IMG $IMG_HASH --root-hash-file $IMG.missing >/dev/null 2>&1 && fail
 
+	# root hash file must contain the whole root hash only (optionally with one newline)
+	echo -n $ROOT_HASH > $IMG.roothash
+	$VERITYSETUP verify $IMG $IMG_HASH --root-hash-file $IMG.roothash || fail
+	echo $ROOT_HASH > $IMG.roothash
+	$VERITYSETUP verify $IMG $IMG_HASH --root-hash-file $IMG.roothash || fail
+	echo -n ${ROOT_HASH}00 > $IMG.roothash
+	$VERITYSETUP verify $IMG $IMG_HASH --root-hash-file $IMG.roothash >/dev/null 2>&1 && fail
+	echo -n "$ROOT_HASH " > $IMG.roothash
+	$VERITYSETUP verify $IMG $IMG_HASH --root-hash-file $IMG.roothash >/dev/null 2>&1 && fail
+	echo -n ${ROOT_HASH:2} > $IMG.roothash
+	$VERITYSETUP verify $IMG $IMG_HASH --root-hash-file $IMG.roothash >/dev/null 2>&1 && fail
+	# shorter hash in superblock must not truncate root hash from file
+	echo -n $ROOT_HASH > $IMG.roothash
+	cp $IMG_HASH $IMG_TMP
+	echo -n -e "sha1\0\0" | dd of=$IMG_HASH bs=1 seek=32 conv=notrunc >/dev/null 2>&1
+	$VERITYSETUP verify $IMG $IMG_HASH $ROOT_HASH >/dev/null 2>&1 && fail
+	$VERITYSETUP verify $IMG $IMG_HASH --root-hash-file $IMG.roothash >/dev/null 2>&1 && fail
+	dd if=$IMG_TMP of=$IMG_HASH conv=notrunc >/dev/null 2>&1
+	rm -f $IMG_TMP $IMG.roothash
+
 	$VERITYSETUP open $IMG $DEV_NAME $IMG_HASH $ROOT_HASH || fail
 	check_exists
 	dd if=/dev/mapper/$DEV_NAME of=/dev/null bs=4096 count=1 >/dev/null 2>&1

@@ -56,7 +56,7 @@ The <root_hash> is a hexadecimal string.
 *<options>* can be [--hash-offset, --no-superblock, --ignore-corruption or --restart-on-corruption, --panic-on-corruption, --ignore-zero-blocks, --check-at-most-once, --root-hash-signature, --root-hash-file, --use-tasklets, --shared].
 
 If option --root-hash-file is used, the root hash is read from <path> instead of the command line parameter.
-Expects hex-encoded text, without a terminating newline.
+Expects hex-encoded text of the whole root hash and nothing else (one terminating newline is allowed).
 
 If --no-superblock is used, you must use the same options as in the initial format operation.
 
@@ -74,7 +74,7 @@ This check is only informational, the repaired data is not verified again, so th
 The <root_hash> is a hexadecimal string.
 
 If option --root-hash-file is used, the root hash is read from <path> instead of the command line parameter.
-Expects hex-encoded text, without a terminating newline.
+Expects hex-encoded text of the whole root hash and nothing else (one terminating newline is allowed).
 
 *<options>* can be [--hash-offset, --no-superblock, --root-hash-file].
 
