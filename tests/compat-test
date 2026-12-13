@@ -246,6 +246,10 @@ prepare "Image in file tests (root capabilities not required)" file
 echo "[1] format"
 echo $PWD1 | $CRYPTSETUP luksFormat --type luks1 -c 'capi:xts(aes)-plain64' $IMG $FAST_PBKDF_OPT || fail
 echo $PWD0 | $CRYPTSETUP luksOpen $IMG --test-passphrase 2>/dev/null && fail
+echo $PWD1 | $CRYPTSETUP luksOpen $IMG --test-passphrase || fail
+# text after capi:mode(cipher) is parsed by dm-crypt (here as IV) and must not be ignored
+echo -n -e "capi:xts(aes)-null:\0" | dd of=$IMG bs=1 seek=8 conv=notrunc >/dev/null 2>&1
+echo $PWD1 | $CRYPTSETUP luksOpen $IMG --test-passphrase 2>/dev/null && fail
 echo $PWD1 | $CRYPTSETUP luksFormat --type luks1 $IMG $FAST_PBKDF_OPT --disable-blkid || fail
 echo "[2] open"
 echo $PWD0 | $CRYPTSETUP luksOpen $IMG --test-passphrase 2>/dev/null && fail

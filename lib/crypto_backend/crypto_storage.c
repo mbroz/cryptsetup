@@ -217,7 +217,7 @@ int crypt_storage_init(struct crypt_storage **ctx,
 	struct crypt_storage *s;
 	char cipher_name[MAX_CAPI_LEN], mode_name[MAX_CAPI_LEN], mode_tmp[MAX_CAPI_LEN];
 	char *cipher_iv = NULL;
-	int r;
+	int r, len = 0;
 
 	if (sector_size < (1 << SECTOR_SHIFT) ||
 	    sector_size > (1 << (SECTOR_SHIFT + 3)) ||
@@ -226,9 +226,15 @@ int crypt_storage_init(struct crypt_storage **ctx,
 
 	/* Convert from capi mode */
 	if (!strncmp(cipher, "capi:", 5)) {
-		r = sscanf(cipher, "capi:%" MAX_CAPI_LEN_STR "[^(](%" MAX_CAPI_LEN_STR "[^)])", mode_tmp, cipher_name);
+		r = sscanf(cipher, "capi:%" MAX_CAPI_LEN_STR "[^(](%" MAX_CAPI_LEN_STR "[^)])%n", mode_tmp, cipher_name, &len);
 		if (r != 2)
 			return -EINVAL;
+		/*
+		 * Only complete capi:mode(cipher) can be converted here.
+		 * Anything else (nested templates, IV) must be parsed by dm-crypt.
+		 */
+		if (!len || cipher[len] != '\0')
+			return -ENOENT;
 		r = snprintf(mode_name, sizeof(mode_name), "%s-%s", mode_tmp, cipher_mode);
 		if (r < 0 || (size_t)r >= sizeof(mode_name))
 			return -EINVAL;
