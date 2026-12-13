@@ -1177,6 +1177,17 @@ $CRYPTSETUP luksOpen $LOOPDEV --test-passphrase --key-slot 0 -d $KEY5 || fail
 # sector size test
 $CRYPTSETUP -q luksFormat $FAST_PBKDF_OPT --type luks2 --sector-size 1024 $LOOPDEV $KEY5 || fail
 $CRYPTSETUP -q convert --type luks1 $LOOPDEV >/dev/null 2>&1 && fail
+# non-default LUKS2 metadata size, keyslots area does not start at 32KiB offset
+for mda in 64k 4m ; do
+	echo $PWD1 | $CRYPTSETUP -q luksFormat $FAST_PBKDF_OPT --type luks2 --sector-size 512 --luks2-metadata-size $mda --key-slot 0 $LOOPDEV || fail
+	echo -e "$PWD1\n$PWD2" | $CRYPTSETUP -q luksAddKey $FAST_PBKDF_OPT --key-slot 7 $LOOPDEV || fail
+	$CRYPTSETUP -q convert --type luks1 $LOOPDEV || fail
+	echo $PWD1 | $CRYPTSETUP -q open --test-passphrase $LOOPDEV || fail
+	echo $PWD2 | $CRYPTSETUP -q open --test-passphrase $LOOPDEV || fail
+	$CRYPTSETUP -q convert --type luks2 $LOOPDEV || fail
+	echo $PWD1 | $CRYPTSETUP -q open --test-passphrase $LOOPDEV || fail
+	echo $PWD2 | $CRYPTSETUP -q open --test-passphrase $LOOPDEV || fail
+done
 
 # create LUKS1 with data offset not aligned to 4KiB
 $CRYPTSETUP -q luksFormat $FAST_PBKDF_OPT --type luks1 $LOOPDEV $KEY5 --align-payload 4097 || fail
