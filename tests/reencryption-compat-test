@@ -342,6 +342,9 @@ $CRYPTSETUP isLUKS $IMG 2>/dev/null && fail
 ln -s $IMG $DEV_LINK || fail
 echo $PWD1 | $REENC $IMG --type luks1 --new --header $DEV_LINK -q $FAST_PBKDF_ARGON 2>/dev/null && fail
 $CRYPTSETUP isLUKS $IMG 2>/dev/null && fail
+# Encryption cannot skip data area
+echo $PWD1 | $REENC $LOOPDEV1 --type luks1 --new --reduce-device-size 4096S --keep-key -q $FAST_PBKDF 2>/dev/null && fail
+$CRYPTSETUP isLUKS $LOOPDEV1 2>/dev/null && fail
 
 if ! fips_mode; then
 # well, movin' zeroes :-)
@@ -430,6 +433,15 @@ check_hash $PWD1 $HASH1
 [ "$($CRYPTSETUP luksDump $LOOPDEV1 | grep -A1 -m1 "Key Slot 0" | grep Iterations: | sed -e 's/[[:space:]]\+Iterations:\ \+//g')" -eq 1000 ] || fail
 echo $PWD1 | $REENC $LOOPDEV1 -q --keep-key $FAST_PBKDF || fail
 check_hash $PWD1 $HASH1
+# Options that require data area reencryption must fail with --keep-key
+echo $PWD1 | $REENC $LOOPDEV1 -q --keep-key -c aes-cbc-plain $FAST_PBKDF 2>/dev/null && fail
+check_hash $PWD1 $HASH1
+echo $PWD1 | $REENC $LOOPDEV1 -q --keep-key --reduce-device-size 1024S $FAST_PBKDF 2>/dev/null && fail
+check_hash $PWD1 $HASH1
+echo $PWD1 | $REENC $LOOPDEV1 -q --keep-key --decrypt 2>/dev/null && fail
+check_hash $PWD1 $HASH1
+echo $PWD1 | $REENC $LOOPDEV1 -q --keep-key --volume-key-file $KEY1 $FAST_PBKDF 2>/dev/null && fail
+check_hash $PWD1 $HASH1
 $CRYPTSETUP --type luks1 luksDump $LOOPDEV1 > /dev/null || fail
 
 echo "[9] Test log I/Os on various underlying block devices"
@@ -513,6 +525,10 @@ fi
 echo "[14] Resume LUKS1 decryption"
 prepare 8192
 tar xJf $LUKS1_DECRYPT.tar.xz || fail
+echo $PWD1 | $REENC $LOOPDEV1 -q --decrypt --uuid $LUKS1_DECRYPT_UUID --keep-key >/dev/null 2>&1 && fail
+test -f $LUKS1_DECRYPT.org || fail
+test -f $LUKS1_DECRYPT.new || fail
+test -f $LUKS1_DECRYPT.log || fail
 echo $PWD1 | $REENC $LOOPDEV1 -q --decrypt --uuid $LUKS1_DECRYPT_UUID >/dev/null || fail
 test -f $LUKS1_DECRYPT.org && fail
 test -f $LUKS1_DECRYPT.new && fail

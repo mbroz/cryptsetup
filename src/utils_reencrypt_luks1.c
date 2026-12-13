@@ -635,6 +635,60 @@ out:
 	return r;
 }
 
+/*
+ * With --keep-key data area is not processed, the new header
+ * must describe the same data encryption as the original one.
+ */
+static int verify_keep_key(struct reenc_ctx *rc)
+{
+	struct crypt_device *cd = NULL, *cd_new = NULL;
+	char *key = NULL;
+	size_t key_size;
+	int r;
+
+	if ((r = crypt_init(&cd, rc->header_file_org)) ||
+	    (r = crypt_load(cd, CRYPT_LUKS1, NULL)) ||
+	    (r = crypt_init(&cd_new, rc->header_file_new)) ||
+	    (r = crypt_load(cd_new, CRYPT_LUKS1, NULL)))
+		goto out;
+
+	r = -EINVAL;
+	if (strcmp(crypt_get_cipher(cd), crypt_get_cipher(cd_new)) ||
+	    strcmp(crypt_get_cipher_mode(cd), crypt_get_cipher_mode(cd_new)) ||
+	    crypt_get_data_offset(cd) != crypt_get_data_offset(cd_new) ||
+	    crypt_get_volume_key_size(cd) != crypt_get_volume_key_size(cd_new))
+		goto out;
+
+	/* New header was just created with the key from the original one */
+	if (!rc->in_progress) {
+		if (!ARG_SET(OPT_KEY_SIZE_ID) ||
+		    ARG_UINT32(OPT_KEY_SIZE_ID) / 8 == (uint32_t)crypt_get_volume_key_size(cd))
+			r = 0;
+		goto out;
+	}
+
+	key_size = crypt_get_volume_key_size(cd);
+	key = crypt_safe_alloc(key_size);
+	if (!key) {
+		r = -ENOMEM;
+		goto out;
+	}
+
+	r = crypt_volume_key_get(cd, CRYPT_ANY_SLOT, key, &key_size,
+		rc->p[rc->keyslot].password, rc->p[rc->keyslot].passwordLen);
+	if (r >= 0)
+		r = crypt_volume_key_verify(cd_new, key, key_size);
+	if (r < 0)
+		r = -EINVAL;
+out:
+	crypt_safe_free(key);
+	crypt_free(cd);
+	crypt_free(cd_new);
+	if (r == -EINVAL)
+		log_err(_("Option --keep-key can be used only with --hash, --iter-time or --pbkdf-force-iterations."));
+	return r;
+}
+
 static void remove_headers(struct reenc_ctx *rc)
 {
 	struct crypt_device *cd = NULL;
@@ -1263,6 +1317,14 @@ int reencrypt_luks1(const char *device)
 	if ((r = initialize_context(rc, device)))
 		goto out;
 
+	/* With --keep-key data area is not processed, only header can change. */
+	if (ARG_SET(OPT_KEEP_KEY_ID) && (rc->reencrypt_mode != REENCRYPT ||
+	    ARG_SET(OPT_VOLUME_KEY_FILE_ID))) {
+		log_err(_("Option --keep-key can be used only with --hash, --iter-time or --pbkdf-force-iterations."));
+		r = -EINVAL;
+		goto out;
+	}
+
 	log_dbg("Running reencryption.");
 
 	if (!rc->in_progress) {
@@ -1281,11 +1343,16 @@ int reencrypt_luks1(const char *device)
 			if (rc->reencrypt_mode == DECRYPT &&
 			    (r = backup_fake_header(rc)))
 				goto out;
+			if (ARG_SET(OPT_KEEP_KEY_ID) && (r = verify_keep_key(rc)))
+				goto out;
 			if ((r = device_check(rc, hdr_device(rc), MAKE_UNUSABLE, true)))
 				goto out;
 		}
 	} else {
 		if ((r = initialize_passphrase(rc, ARG_SET(OPT_DECRYPT_ID) ? rc->header_file_org : rc->header_file_new)))
+			goto out;
+		/* Only interrupted header reencryption can continue with --keep-key */
+		if (ARG_SET(OPT_KEEP_KEY_ID) && (r = verify_keep_key(rc)))
 			goto out;
 	}
 
