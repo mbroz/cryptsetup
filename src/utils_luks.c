@@ -366,7 +366,6 @@ int luks_try_token_unlock(struct crypt_device *cd,
 
 		tools_keyslot_msg(r, UNLOCKED);
 		tools_token_error_msg(r, token_type, token_id, true);
-		check_signal(&r);
 	} while (r == -ENOANO && (--tries > 0));
 out:
 	if (r >= 0 && r_kc)
