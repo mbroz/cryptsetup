@@ -21,6 +21,7 @@ ORIG_IMG=luks-test-orig
 IMG=luks-test
 IMG10=luks-test-v10
 HEADER_IMG=luks-header
+IMG_LINK=luks-test-link-$(printf "%0128d" 0)
 KEY1=key1
 KEY2=key2
 KEY5=key5
@@ -60,7 +61,7 @@ remove_mapping()
 	[ -b /dev/mapper/$DEV_NAME2 ] && dmsetup remove --retry $DEV_NAME2 >/dev/null 2>&1
 	[ -b /dev/mapper/$DEV_NAME ] && dmsetup remove --retry $DEV_NAME >/dev/null 2>&1
 	losetup -d $LOOPDEV >/dev/null 2>&1
-	rm -f $ORIG_IMG $IMG $IMG10 $KEY1 $KEY2 $KEY5 $KEYE $KEY_TZERO $KEY_HALF_ZERO $HEADER_IMG $VK_FILE missing-file >/dev/null 2>&1
+	rm -f $ORIG_IMG $IMG $IMG10 $KEY1 $KEY2 $KEY5 $KEYE $KEY_TZERO $KEY_HALF_ZERO $HEADER_IMG $VK_FILE $IMG_LINK missing-file >/dev/null 2>&1
 	scsi_debug_teardown $DEV
 }
 
@@ -1198,6 +1199,25 @@ truncate -c -s 63 $KEY_HALF_ZERO || fail
 echo $PWD3 | $CRYPTSETUP luksAddKey -q $FAST_PBKDF_OPT -S5 --volume-key-file $KEY_HALF_ZERO $IMG 2>/dev/null && fail
 truncate -c -s 32 $KEY_HALF_ZERO || fail
 echo $PWD3 | $CRYPTSETUP luksAddKey -q $FAST_PBKDF_OPT -S5 --volume-key-file $KEY_HALF_ZERO $IMG 2>/dev/null && fail
+
+prepare "[42] Interactive header restore with different UUID and long device path." file
+echo $PWD1 | $CRYPTSETUP luksFormat --type luks1 $FAST_PBKDF_OPT $IMG || fail
+$CRYPTSETUP luksHeaderBackup $IMG --header-backup-file $HEADER_IMG || fail
+echo $PWD2 | $CRYPTSETUP -q luksFormat --type luks1 $FAST_PBKDF_OPT $IMG || fail
+ln -s $IMG $IMG_LINK || fail
+expect_run - >/dev/null <<EOF
+proc abort {} { send_error "Timeout. "; exit 2 }
+set timeout $EXPECT_TIMEOUT
+eval spawn $CRYPTSETUP_RAW luksHeaderRestore -v $IMG_LINK --header-backup-file $HEADER_IMG
+expect timeout abort "WARNING: real device header has different UUID than backup!"
+expect timeout abort "Are you sure? (Type 'yes' in capital letters):"
+send "no\n"
+expect timeout abort "Command failed with code -1"
+expect timeout abort eof
+exit
+EOF
+[ $? -eq 0 ] || fail "Expect script failed."
+echo $PWD2 | $CRYPTSETUP luksOpen $IMG --test-passphrase || fail
 
 remove_mapping
 exit 0
