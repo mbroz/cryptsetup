@@ -1695,6 +1695,7 @@ static int reencrypt_initialize_keyslot_contexts(struct crypt_device *cd,
 		struct keyslot_contexts *kcs)
 {
 	int r;
+	unsigned i;
 
 	assert(cd);
 	assert(kcs);
@@ -1740,14 +1741,23 @@ static int reencrypt_initialize_keyslot_contexts(struct crypt_device *cd,
 			return r;
 	}
 
-	if (!kcs->p_old_kc) {
-		assert(kcs->ks[0].p_kc);
-		assert(kcs->ks[0].id >= 0);
-		kcs->p_old_kc = kcs->ks[0].p_kc;
-		kcs->old_key_id = kcs->ks[0].id;
+	/*
+	 * Use the first unlocked keyslot. A candidate keyslot is not
+	 * necessarily unlocked, a token may not be able to open all
+	 * keyslots it is assigned to.
+	 */
+	for (i = 0; i < kcs->last_ks; i++) {
+		if (!kcs->ks[i].p_kc)
+			continue;
+
+		assert(kcs->ks[i].id >= 0);
+		kcs->p_old_kc = kcs->ks[i].p_kc;
+		kcs->old_key_id = kcs->ks[i].id;
+		return 0;
 	}
 
-	return 0;
+	log_err(_("No usable keyslot is available."));
+	return -ENOENT;
 }
 
 static int reencrypt_active_keyslots_count(struct crypt_device *cd)

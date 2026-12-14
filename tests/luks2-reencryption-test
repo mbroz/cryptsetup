@@ -2822,6 +2822,9 @@ reformat_reencrypt_device
 $CRYPTSETUP reencrypt -q --token-only $DEV <&- || fail
 reformat_reencrypt_device
 $CRYPTSETUP reencrypt -q --token-type luks2-keyring $DEV <&- || fail
+reformat_reencrypt_device
+# token 4 unlocks only keyslot 12 (the second assigned keyslot)
+$CRYPTSETUP reencrypt -q --token-id 4 $DEV <&- || fail
 
 reformat_reencrypt_device
 # keyslots 6 and 12 are unlocked by tokens 1 and 4
@@ -2927,6 +2930,10 @@ $CRYPTSETUP -q open --test-passphrase --volume-key-file $VKEY1 --key-size 256 $D
 # no remaining keyslots test (--force-no-keyslots is not needed)
 reformat_reencrypt_device
 $CRYPTSETUP -q luksErase $DEV || fail
+
+# no keyslot and no volume key, must fail with error (not abort)
+$CRYPTSETUP -q reencrypt -s 512 $DEV <&- 2>/dev/null
+[ $? -eq 1 ] || fail
 
 $CRYPTSETUP -q reencrypt --volume-key-file $VKEY2 -s 512 --new-volume-key-file $VKEY1 --new-key-size 256 $DEV <&- || fail
 $CRYPTSETUP open --test-passphrase --volume-key-file $VKEY1 --key-size 256 $DEV <&- || fail
