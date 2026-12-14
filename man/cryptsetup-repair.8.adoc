@@ -25,6 +25,10 @@ This command will only change the LUKS header, not any keyslot data.
 You may enforce LUKS version by adding --type option.
 
 It also repairs (upgrades) LUKS2 reencryption metadata by adding a metadata digest that protects it against malicious changes.
+The upgrade acknowledges the reencryption operation described in the header as genuine, so verify it (see luksDump output) before you confirm it.
+
+*WARNING:* If the command cannot ask for confirmation (standard input is not a terminal), the reencryption metadata is upgraded without any question, the same as with the --batch-mode option.
+Do not run the repair command non-interactively on a device with unverified metadata.
 
 Similarly, it upgrades LUKS2 metadata of devices formatted with hardware OPAL encryption by older releases.
 The volume key digest then also protects the OPAL segment metadata, which determines what part of the volume key is sent to the drive. A passphrase or keyfile is needed for the upgrade.
