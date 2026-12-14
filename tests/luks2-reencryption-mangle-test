@@ -693,5 +693,25 @@ img_update_json '.keyslots."1".area.sector_size = 4096 |
 		 .keyslots."1".area.shift_size = "5120"' $IMG_HDR
 $CRYPTSETUP luksDump $IMG_HDR >/dev/null 2>&1 && fail
 
+echo "[10] Allocation with unaligned keyslot area"
+# newly allocated areas must be aligned to 4096 bytes
+AREAS_ALIGNED='[.keyslots | to_entries[] | select(.key != "0") | .value.area |
+	(.offset | tonumber) % 4096, (.size | tonumber) % 4096] | add == 0'
+img_prepare_raw
+img_json_save
+img_update_json '.keyslots."0".area.size = (((.keyslots."0".area.size | tonumber) + 512) | tostring)'
+$CRYPTSETUP open --test-passphrase $IMG $CS_PARAMS || fail
+$CRYPTSETUP luksAddKey $IMG $CS_PARAMS $FAST_PBKDF2 $KEY1 || fail
+img_json_save
+jq -e "$AREAS_ALIGNED" $IMG_JSON >/dev/null || fail
+img_prepare_raw
+img_json_save
+img_update_json '.keyslots."0".area.size = (((.keyslots."0".area.size | tonumber) + 512) | tostring)'
+$CRYPTSETUP reencrypt $IMG $CS_PARAMS --init-only --force-offline-reencrypt || fail
+img_json_save
+jq -e "$AREAS_ALIGNED" $IMG_JSON >/dev/null || fail
+img_run_reenc_ok_data_shift
+$CRYPTSETUP open --test-passphrase $IMG $CS_PARAMS || fail
+
 remove_mapping
 exit 0
