@@ -184,6 +184,7 @@ img_run_reenc_ok_data_shift()
 img_run_reenc_fail()
 {
 $CRYPTSETUP_RAW reencrypt $IMG $CS_PWPARAMS --force-offline-reencrypt --disable-locks -q 2>/dev/null && fail "Reencryption passed (should have failed)."
+$CRYPTSETUP_RAW reencrypt $IMG $CS_PWPARAMS --force-offline-reencrypt --disable-locks -q --resilience none 2>/dev/null && fail "Reencryption passed (should have failed)."
 img_hash_unchanged
 }
 
