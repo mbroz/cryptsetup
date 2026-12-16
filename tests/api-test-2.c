@@ -56,6 +56,8 @@ typedef int32_t key_serial_t;
 #define IMAGE_EMPTY "empty.img"
 #define IMAGE_EMPTY_SMALL "empty_small.img"
 #define IMAGE_EMPTY_SMALL_2 "empty_small2.img"
+#define IMAGE_RESIZE_FILE "resize_file.img"
+#define IMAGE_RESIZE_FILE2 "resize_file2.img"
 #define IMAGE_PV_LUKS2_SEC "blkid-luks2-pv.img"
 
 #define KEYFILE1 "key1.file"
@@ -618,6 +620,8 @@ static void _cleanup(void)
 	remove(IMAGE_PV_LUKS2_SEC ".bcp");
 	remove(IMAGE_EMPTY_SMALL);
 	remove(IMAGE_EMPTY_SMALL_2);
+	remove(IMAGE_RESIZE_FILE);
+	remove(IMAGE_RESIZE_FILE2);
 
 	_remove_keyfiles();
 
@@ -2031,6 +2035,59 @@ static void ResizeDeviceLuks2(void)
 	}
 
 	_cleanup_dmdevices();
+}
+
+static void ResizeFileLuks2(void)
+{
+	struct crypt_params_luks2 params = {
+		.sector_size = 512
+	};
+	struct crypt_active_device cad;
+	char key[128], cmd[256];
+
+	const char *vk_hex = "bb21158c733229347bd4e681891e213d94c685be6a5b84818afe7a78a6de7a1a";
+	size_t key_size = strlen(vk_hex) / 2;
+	uint64_t r_header_size;
+
+	OK_(crypt_decode_key(key, vk_hex, key_size));
+	OK_(get_luks2_offsets(0, 0, 0, &r_header_size, NULL));
+	snprintf(cmd, sizeof(cmd), "truncate -s %" PRIu64 " " IMAGE_RESIZE_FILE " " IMAGE_RESIZE_FILE2,
+		 (r_header_size + 1024) << TST_SECTOR_SHIFT);
+	_system(cmd, 1);
+
+	/*
+	 * The context attaches a loop device to the file and the active
+	 * device references it. Sizes are checked against the file system
+	 * block size, so keep them aligned to 64 KiB.
+	 */
+	OK_(crypt_init(&cd, IMAGE_RESIZE_FILE));
+	// disable loading VKs in kernel keyring (compatible mode, process-wide)
+	OK_(crypt_volume_key_keyring(cd, 0));
+	OK_(crypt_format(cd, CRYPT_LUKS2, "aes", "cbc-essiv:sha256", NULL, key, key_size, &params));
+	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, 0));
+	OK_(crypt_resize(cd, CDEVICE_1, 512));
+	OK_(crypt_get_active_device(cd, CDEVICE_1, &cad));
+	EQ_(cad.size, 512);
+	OK_(crypt_resize(cd, CDEVICE_1, 0));
+	OK_(crypt_get_active_device(cd, CDEVICE_1, &cad));
+	EQ_(cad.size, 1024);
+	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, CRYPT_ACTIVATE_REFRESH));
+
+	/* do not allow resize of other file-backed device */
+	OK_(crypt_init(&cd2, IMAGE_RESIZE_FILE2));
+	OK_(crypt_format(cd2, CRYPT_LUKS2, "aes", "cbc-essiv:sha256", crypt_get_uuid(cd), key, key_size, &params));
+	OK_(crypt_activate_by_volume_key(cd2, CDEVICE_2, key, key_size, 0));
+	FAIL_(crypt_resize(cd2, CDEVICE_1, 512), "Device got resized by wrong device context.");
+	OK_(crypt_get_active_device(cd, CDEVICE_1, &cad));
+	EQ_(cad.size, 1024);
+	OK_(crypt_deactivate(cd2, CDEVICE_2));
+	CRYPT_FREE(cd2);
+
+	OK_(crypt_deactivate(cd, CDEVICE_1));
+	OK_(crypt_volume_key_keyring(cd, 1));
+	CRYPT_FREE(cd);
+	remove(IMAGE_RESIZE_FILE);
+	remove(IMAGE_RESIZE_FILE2);
 }
 
 static void TokenActivationByKeyring(void)
@@ -6574,6 +6631,7 @@ int main(int argc, char *argv[])
 	RUN_(Luks2HeaderRestore, "LUKS2 header restore");
 	RUN_(Luks2HeaderBackup, "LUKS2 header backup");
 	RUN_(ResizeDeviceLuks2, "LUKS2 device resize tests");
+	RUN_(ResizeFileLuks2, "LUKS2 file-backed device resize tests");
 	RUN_(UseLuks2Device, "Use pre-formated LUKS2 device");
 	RUN_(SuspendDevice, "LUKS2 Suspend/Resume");
 	RUN_(UseTempVolumes, "Format and use temporary encrypted device");
