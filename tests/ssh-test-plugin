@@ -220,6 +220,15 @@ out=$($CRYPTSETUP luksDump $CUSTOM_TOKENS_PATH $IMG)
 check_dump "$out" 1
 echo "[OK]"
 
+echo -n "Refusing invalid SSH user name in token: "
+
+$CRYPTSETUP token remove --token-id 0 $IMG || fail "Failed to remove token"
+echo "{\"type\":\"ssh\",\"keyslots\":[\"1\"],\"ssh_server\":\"$SSH_SERVER\",\"ssh_user\":\"\$(true)\",\"ssh_path\":\"$SSH_PATH\",\"ssh_keypath\":\"$SSH_KEY_PATH\"}" | \
+	$CRYPTSETUP token import $CUSTOM_TOKENS_PATH $IMG --token-id 0 || fail "Failed to import SSH token to $IMG"
+# $MAP is still active here, do not activate device
+$CRYPTSETUP luksOpen $CUSTOM_TOKENS_PATH --token-only --test-passphrase $IMG -q 2>&1 <&- | grep -q "Invalid SSH user name" || fail "Invalid SSH user name was not refused"
+echo "[OK]"
+
 remove_mapping
 remove_user
 exit 0
