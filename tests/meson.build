@@ -107,6 +107,17 @@ unit_utils_crypt_test = executable('unit-utils-crypt-test',
     ],
     include_directories: includes_lib)
 
+unit_safe_memory_test = executable('unit-safe-memory-test',
+    [
+        'unit-safe-memory.c',
+    ],
+    dependencies: threads,
+    link_with: libcryptsetup,
+    c_args: [
+        '-DNO_CRYPTSETUP_PATH',
+    ],
+    include_directories: includes_lib)
+
 unit_wipe = executable('unit-wipe',
     [
         'unit-wipe.c',
@@ -250,6 +261,21 @@ test('valg-unit-utils-crypt-test',
     depends: [ unit_utils_crypt_test ],
     workdir: meson.current_build_dir(),
     env: 'INFOSTRING=unit-utils-crypt-test',
+    timeout: 14400,
+    is_parallel: false,
+    suite: 'valgrind-only')
+test('unit-safe-memory-test',
+    unit_safe_memory_test,
+    workdir: meson.current_build_dir(),
+    timeout: 14400,
+    is_parallel: false,
+    suite: 'not-in-valgrind')
+test('valg-unit-safe-memory-test',
+    find_program('./valg-api.sh'),
+    args: [ './unit-safe-memory-test' ],
+    depends: [ unit_safe_memory_test ],
+    workdir: meson.current_build_dir(),
+    env: 'INFOSTRING=unit-safe-memory-test',
     timeout: 14400,
     is_parallel: false,
     suite: 'valgrind-only')
