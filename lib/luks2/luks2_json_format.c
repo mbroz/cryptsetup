@@ -35,7 +35,7 @@ int LUKS2_find_area_max_gap(struct crypt_device *cd, struct luks2_hdr *hdr,
 {
 	struct area areas[LUKS2_KEYSLOTS_MAX], sorted_areas[LUKS2_KEYSLOTS_MAX+1] = {};
 	int i, j, k, area_i;
-	size_t valid_offset, offset, length;
+	size_t valid_offset, offset, length, gap_end;
 
 	/* fill area offset + length table */
 	for (i = 0; i < LUKS2_KEYSLOTS_MAX; i++) {
@@ -77,19 +77,23 @@ int LUKS2_find_area_max_gap(struct crypt_device *cd, struct luks2_hdr *hdr,
 		if (sorted_areas[i].offset == 0 || sorted_areas[i].length == 0)
 			continue;
 
+		/* gap end must be aligned to 4096 bytes, existing area can be unaligned */
+		gap_end = sorted_areas[i].offset;
+		gap_end -= (gap_end % SECTOR_SIZE_4K);
+
 		/* found bigger gap than the last one */
-		if ((offset < sorted_areas[i].offset) && (sorted_areas[i].offset - offset) > length) {
-			length = sorted_areas[i].offset - offset;
+		if ((offset < gap_end) && (gap_end - offset) > length) {
+			length = gap_end - offset;
 			valid_offset = offset;
 		}
 
-		/* move beyond allocated area */
-		offset = sorted_areas[i].offset + sorted_areas[i].length;
+		/* move beyond allocated area, existing area can be unaligned */
+		offset = size_round_up(sorted_areas[i].offset + sorted_areas[i].length, SECTOR_SIZE_4K);
 	}
 
-	/* this search 'algorithm' does not work with unaligned areas */
-	assert(length == size_round_up(length, 4096));
-	assert(valid_offset == size_round_up(valid_offset, 4096));
+	/* both offset and length must be aligned to 4096 bytes here */
+	assert(length == size_round_up(length, SECTOR_SIZE_4K));
+	assert(valid_offset == size_round_up(valid_offset, SECTOR_SIZE_4K));
 
 	if (!length) {
 		log_dbg(cd, "Not enough space in header keyslot area.");
@@ -152,8 +156,8 @@ int LUKS2_find_area_gap(struct crypt_device *cd, struct luks2_hdr *hdr,
 		if ((offset < sorted_areas[i].offset) && ((offset + length) <= sorted_areas[i].offset))
 			break;
 
-		/* both offset and length are already aligned to 4096 bytes */
-		offset = sorted_areas[i].offset + sorted_areas[i].length;
+		/* move beyond allocated area, existing area can be unaligned */
+		offset = size_round_up(sorted_areas[i].offset + sorted_areas[i].length, SECTOR_SIZE_4K);
 	}
 
 	if ((offset + length) > get_max_offset(hdr)) {
