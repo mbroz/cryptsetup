@@ -573,7 +573,7 @@ endif
 conf.set10('USE_INTERNAL_PBKDF2', use_internal_pbkdf2)
 
 libargon2_external = []
-threads = []
+threads = dependency('threads')
 use_internal_sse_argon2 = false
 if not use_internal_argon2 or get_option('argon-implementation') == 'none'
     if get_option('argon-implementation') == 'internal' or get_option('argon-implementation') == 'libargon2'
@@ -600,7 +600,6 @@ elif get_option('argon-implementation') == 'internal'
     conf.set10('USE_INTERNAL_ARGON2', true,
         description: 'Use internal Argon2.')
 
-    threads = dependency('threads')
 elif get_option('argon-implementation') == 'libargon2'
     libargon2_external = dependency('libargon2',
         static: enable_static)

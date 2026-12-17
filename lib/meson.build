@@ -16,6 +16,7 @@ libcryptsetup_deps = [
     jsonc,
     blkid,
     dl,
+    threads,
 ]
 
 libcryptsetup_sources = files(
