@@ -135,6 +135,18 @@ static struct null_test_vector null_test_vectors[] = {
 	{ "nullburger-ecb", false },
 	{ "cipher-null", false },
 	{ "aes-ecb", false },
+	{ "cipher_null-cbc-plain64", true },
+	{ "cipher_null:1-ecb", true },
+	{ "capi:ecb(cipher_null)-null", true },
+	{ "capi:ecb(cipher_null)", true },
+	{ "capi:cryptd(ecb-cipher_null)-null", true },
+	/* null cipher string in IV or IV options does not change cipher */
+	{ "serpent-xts-plain64:cipher_null", false },
+	{ "serpent-ecb-cipher_null", false },
+	{ "serpent:cipher_null-xts-plain64", false },
+	{ "capi:xts(serpent)-plain64:cipher_null", false },
+	{ "capi:ecb(serpent)-cipher_null", false },
+	{ "capi:ecb(serpent):cipher_null", false },
 	{ NULL, false },
 };
 

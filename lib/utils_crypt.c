@@ -298,14 +298,41 @@ void crypt_log_hex(struct crypt_device *cd,
 	}
 }
 
+/*
+ * Check that cipher_spec is the null cipher (following dm-crypt parsing).
+ * The null cipher string in IV or IV options does not change the cipher.
+ */
 bool crypt_is_cipher_null(const char *cipher_spec)
 {
+	const char *p;
+	size_t i, len;
+
 	if (!cipher_spec)
 		return false;
 
-	return (strstr(cipher_spec, "cipher_null") ||
-		!strcmp(cipher_spec, "null") ||
-		!strncmp(cipher_spec, "null-", 5));
+	/* cipher[:keycount]-mode-iv[:ivopts] */
+	if (strncmp(cipher_spec, "capi:", 5)) {
+		len = strcspn(cipher_spec, "-:");
+		return (len == 11 && !strncmp(cipher_spec, "cipher_null", len)) ||
+		       (len == 4 && !strncmp(cipher_spec, "null", len));
+	}
+
+	/* capi:spec-iv[:ivopts], IV options and IV are cut from the end */
+	cipher_spec += 5;
+	len = strlen(cipher_spec);
+	if ((p = strrchr(cipher_spec, ':')))
+		len = p - cipher_spec;
+	for (i = len; i > 0; i--)
+		if (cipher_spec[i - 1] == '-') {
+			len = i - 1;
+			break;
+		}
+
+	for (p = cipher_spec; (p = strstr(p, "cipher_null")); p++)
+		if ((size_t)(p - cipher_spec) + 11 <= len)
+			return true;
+
+	return false;
 }
 
 /*
