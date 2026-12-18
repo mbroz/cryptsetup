@@ -46,6 +46,8 @@
 #define BACKUP_FILE "csetup_backup_file"
 #define IMAGE1 "compatimage.img"
 #define IMAGE_EMPTY "empty.img"
+#define IMAGE_RESIZE_FILE "resize_file.img"
+#define IMAGE_RESIZE_FILE2 "resize_file2.img"
 
 #define KEYFILE1 "key1.file"
 #define KEY1 "compatkey"
@@ -196,6 +198,7 @@ static void _cleanup(void)
 
 	_system("rm -f " IMAGE_EMPTY, 0);
 	_system("rm -f " IMAGE1, 0);
+	_system("rm -f " IMAGE_RESIZE_FILE " " IMAGE_RESIZE_FILE2, 0);
 	_system("rm -rf tcrypt-images", 0);
 
 	if (test_loop_file)
@@ -1558,6 +1561,59 @@ static void ResizeDeviceLuks(void)
 	_cleanup_dmdevices();
 }
 
+static void ResizeFileLuks(void)
+{
+	struct crypt_params_luks1 params = {
+		.hash = "sha512",
+		.data_alignment = 2048,
+	};
+	char key[128], cmd[256];
+
+	const char *vk_hex = "bb21158c733229347bd4e681891e213d94c685be6a5b84818afe7a78a6de7a1a";
+	size_t key_size = strlen(vk_hex) / 2;
+	const char *cipher = "aes";
+	const char *cipher_mode = "cbc-essiv:sha256";
+	uint64_t r_payload_offset, r_size;
+
+	OK_(crypt_decode_key(key, vk_hex, key_size));
+	OK_(get_luks_offsets(0, key_size, params.data_alignment, 0, NULL, &r_payload_offset));
+	snprintf(cmd, sizeof(cmd), "truncate -s %" PRIu64 " " IMAGE_RESIZE_FILE " " IMAGE_RESIZE_FILE2,
+		 (r_payload_offset + 1024) << TST_SECTOR_SHIFT);
+	_system(cmd, 1);
+
+	/*
+	 * The context attaches a loop device to the file and the active
+	 * device references it. Sizes are checked against the file system
+	 * block size, so keep them aligned to 64 KiB.
+	 */
+	OK_(crypt_init(&cd, IMAGE_RESIZE_FILE));
+	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
+	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, 0));
+	OK_(crypt_resize(cd, CDEVICE_1, 512));
+	if (!t_device_size(DMDIR CDEVICE_1, &r_size))
+		EQ_(512, r_size >> TST_SECTOR_SHIFT);
+	// autodetect encrypted device area size
+	OK_(crypt_resize(cd, CDEVICE_1, 0));
+	if (!t_device_size(DMDIR CDEVICE_1, &r_size))
+		EQ_(1024, r_size >> TST_SECTOR_SHIFT);
+	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, CRYPT_ACTIVATE_REFRESH));
+
+	/* do not allow resize of other file-backed device */
+	OK_(crypt_init(&cd2, IMAGE_RESIZE_FILE2));
+	OK_(crypt_format(cd2, CRYPT_LUKS1, cipher, cipher_mode, crypt_get_uuid(cd), key, key_size, &params));
+	OK_(crypt_activate_by_volume_key(cd2, CDEVICE_2, key, key_size, 0));
+	FAIL_(crypt_resize(cd2, CDEVICE_1, 512), "Device got resized by wrong device context.");
+	if (!t_device_size(DMDIR CDEVICE_1, &r_size))
+		EQ_(1024, r_size >> TST_SECTOR_SHIFT);
+	OK_(crypt_deactivate(cd2, CDEVICE_2));
+	CRYPT_FREE(cd2);
+
+	OK_(crypt_deactivate(cd, CDEVICE_1));
+	CRYPT_FREE(cd);
+	remove(IMAGE_RESIZE_FILE);
+	remove(IMAGE_RESIZE_FILE2);
+}
+
 static void HashDevicePlain(void)
 {
 	struct crypt_params_plain params = {
@@ -2590,6 +2646,7 @@ int main(int argc, char *argv[])
 	RUN_(LuksHeaderRestore, "LUKS header restore");
 	RUN_(LuksHeaderBackup, "LUKS header backup");
 	RUN_(ResizeDeviceLuks, "LUKS device resize");
+	RUN_(ResizeFileLuks, "LUKS file-backed device resize");
 	RUN_(UseLuksDevice, "Use pre-formated LUKS device");
 	RUN_(SuspendDevice, "Suspend/Resume");
 	RUN_(UseTempVolumes, "Format and use temporary encrypted device");

@@ -994,7 +994,11 @@ int device_is_identical(struct device *device1, struct device *device2)
 	if (!strcmp(device_path(device1), device_path(device2)))
 		return 1;
 
-	return device_compare_path(device_path(device1), device_path(device2));
+	if (device_compare_path(device_path(device1), device_path(device2)) > 0)
+		return 1;
+
+	/* An active device references a file through its loop device. */
+	return device_compare_path(device_block_path(device1), device_block_path(device2));
 }
 
 int device_is_rotational(struct device *device)
