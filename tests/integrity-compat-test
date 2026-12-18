@@ -706,6 +706,19 @@ if [ -n "$DM_INTEGRITY_HMAC_FIX" ] ; then
 	kernel_param_grep "fix_padding" || fail "Missing fix_padding"
 	kernel_param_grep "fix_hmac" || fail "Missing fix_hmac"
 	$INTSETUP close $DEV_NAME || fail "Cannot deactivate device."
+	# Unfinished recalculation of keyed tags must be requested again
+	truncate -s 1G $DEV || fail
+	$INTSETUP format -q $DEV --no-wipe --tag-size 32 $ARGS || fail "Cannot format device."
+	$INTSETUP open $DEV $DEV_NAME --integrity-recalculate $ARGS || fail "Cannot activate device."
+	$INTSETUP close $DEV_NAME || fail "Cannot deactivate device."
+	D_SIZE=$($INTSETUP dump $DEV | grep "data size:" | cut -d' ' -f 3)
+	R_SIZE=$($INTSETUP dump $DEV | grep "recalculate sector:" | cut -d' ' -f 3)
+	# Recalculation can be already finished on a fast system
+	if [ -n "$R_SIZE" -a "$R_SIZE" != "$D_SIZE" ] ; then
+		$INTSETUP open $DEV $DEV_NAME $ARGS >/dev/null 2>&1 && fail "Unfinished recalculation should not continue."
+		$INTSETUP open $DEV $DEV_NAME --integrity-recalculate $ARGS || fail "Cannot activate device."
+		$INTSETUP close $DEV_NAME || fail "Cannot deactivate device."
+	fi
 	echo "[OK]"
 else
 	echo "[N/A]"

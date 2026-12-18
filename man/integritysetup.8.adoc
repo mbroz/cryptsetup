@@ -171,6 +171,9 @@ The primary intended use case is to skip initialization (wiping) of the data dev
 This parameter can be used for activation, then the kernel will recalculate integrity tags in the background.
 The integrity superblock contains a device offset that indicates the boundary to which the integrity tags are already updated.
 You can check this offset with the dump command.
++
+If the device is deactivated before the recalculation is finished, the kernel continues it on the next activation.
+For keyed integrity algorithms (like HMAC), this option must then be used again, activation of a device with unfinished recalculation fails without it.
 
 *--integrity-recalculate-reset*::
 Restart recalculation from the beginning of the device.
