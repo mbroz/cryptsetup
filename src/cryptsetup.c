@@ -527,7 +527,6 @@ static int action_open_bitlk(void)
 			r = crypt_activate_by_passphrase(cd, activated_name, CRYPT_ANY_SLOT,
 							password, passwordLen, activate_flags);
 			tools_passphrase_msg(r);
-			check_signal(&r);
 			crypt_safe_free(password);
 			password = NULL;
 		} while ((r == -EPERM || r == -ERANGE) && (--tries > 0));
@@ -824,7 +823,6 @@ static int action_open_fvault2(void)
 			r = crypt_activate_by_passphrase(cd, activated_name, CRYPT_ANY_SLOT,
 				password, passwordLen, activate_flags);
 			tools_passphrase_msg(r);
-			check_signal(&r);
 			crypt_safe_free(password);
 			password = NULL;
 		} while ((r == -EPERM || r == -ERANGE) && (--tries > 0));
@@ -1968,7 +1966,6 @@ static int action_open_luks(void)
 
 			tools_keyslot_msg(r, UNLOCKED);
 			tools_passphrase_msg(r);
-			check_signal(&r);
 		} while ((r == -EPERM || r == -ERANGE) && (--tries > 0));
 	}
 out:
@@ -2842,7 +2839,7 @@ static int luksDump_with_opal(struct crypt_device *cd)
 					  set_tries_tty(false), true,
 					  ARG_SET(OPT_TOKEN_ONLY_ID) || ARG_SET(OPT_TOKEN_ID_ID) || ARG_SET(OPT_TOKEN_TYPE_ID),
 					  &kc1);
-		if (quit || (r < 0 && ARG_SET(OPT_TOKEN_ONLY_ID)))
+		if (r < 0 && (quit || ARG_SET(OPT_TOKEN_ONLY_ID)))
 			goto out;
 
 		if (r < 0) {
@@ -3044,7 +3041,6 @@ static int action_luksResume(void)
 		kc = NULL;
 
 		tools_passphrase_msg(r);
-		check_signal(&r);
 		tools_keyslot_msg(r, UNLOCKED);
 
 	} while ((r == -EPERM || r == -ERANGE) && (--tries > 0));
@@ -4212,7 +4208,6 @@ static int run_action(struct action_type *action)
 	/* Some functions returns keyslot # */
 	if (r > 0)
 		r = 0;
-	check_signal(&r);
 
 	show_status(r);
 	return translate_errno(r);

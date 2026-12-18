@@ -2167,6 +2167,8 @@ static int reencrypt_luks2_resume(struct crypt_device *cd)
 
 	set_int_handler(0);
 	r = crypt_reencrypt_run(cd, tools_progress, &prog_parms);
+	/* Interrupted reencryption returns success here */
+	check_signal(&r);
 	free(backing_file);
 	return r;
 }
