@@ -69,9 +69,28 @@ wipe()
 	rm -f $IMG_HASH $DEV_OUT >/dev/null 2>&1
 }
 
+debug_missing_node()
+{
+	echo "DEBUG: /dev/mapper/$DEV_NAME is not a block device"
+	echo "DEBUG: node:"
+	ls -l /dev/mapper/ /dev/dm-* 2>&1
+	stat /dev/mapper/$DEV_NAME 2>&1
+	echo "DEBUG: dm devices:"
+	dmsetup info -c 2>&1
+	cat /sys/block/dm-*/dev 2>&1
+	echo "DEBUG: device manager:"
+	cat /proc/sys/kernel/hotplug 2>&1
+	ps ax 2>/dev/null | grep -E "mdev|udev|dmsetup|lvm|setup" | grep -v grep
+	echo "DEBUG: node after 2 seconds:"
+	sleep 2
+	ls -l /dev/mapper/ 2>&1
+}
+
 check_exists()
 {
-	[ -b /dev/mapper/$DEV_NAME ] || fail
+	[ -b /dev/mapper/$DEV_NAME ] && return
+	debug_missing_node
+	fail
 }
 
 check_version() # MAJ MIN
