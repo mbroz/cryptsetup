@@ -832,9 +832,6 @@ int TCRYPT_activate(struct crypt_device *cd,
 			/* No partition info, try partition-only mode searching for partition. */
 			part_path = crypt_get_partition_device(device_path(crypt_data_device(cd)),
 							       iv_offset, hdr->d.volume_size / SECTOR_SIZE);
-			if (!part_path)
-				part_path = crypt_get_partition_device(device_path(crypt_metadata_device(cd)),
-								       iv_offset, hdr->d.volume_size / SECTOR_SIZE);
 			if (part_path) {
 				if (!device_alloc(cd, &part_device, part_path)) {
 					log_verbose(cd, _("Activating TCRYPT system encryption for partition %s."),
@@ -861,7 +858,16 @@ int TCRYPT_activate(struct crypt_device *cd,
 				 * This will not work for whole system encryption, though.
 				 */
 				offset = 0;
-				log_err(cd, _("Cannot determine TCRYPT system partition offset, activating device as a system partition."));
+
+				/*
+				 * If the header device is the whole disk with a matching partition,
+				 * IV offset is already correct. Never map the header device itself.
+				 */
+				part_path = crypt_get_partition_device(device_path(crypt_metadata_device(cd)),
+								       iv_offset, hdr->d.volume_size / SECTOR_SIZE);
+				if (!part_path)
+					log_err(cd, _("Cannot determine TCRYPT system partition offset, activating device as a system partition."));
+				free(part_path);
 			}
 		}
 		log_dbg(cd, "TCRYPT system encryption data_offset %" PRIu64 ", iv_offset %" PRIu64 ".", offset, iv_offset);
