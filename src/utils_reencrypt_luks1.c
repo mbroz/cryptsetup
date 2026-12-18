@@ -966,6 +966,12 @@ static int copy_data(struct reenc_ctx *rc)
 	else
 		r = copy_data_backward(rc, fd_old, fd_new, block_size, buf, &bytes);
 
+	/* Buffered writes report device errors only in sync. */
+	if ((!r || r == -EAGAIN) && fsync(fd_new) < 0) {
+		log_dbg("Write error, fsync.");
+		r = -EIO;
+	}
+
 	/* Zero (wipe) rest of now plain-only device when decrypting.
 	 * (To not leave any sign of encryption here.) */
 	if (!r && rc->reencrypt_mode == DECRYPT &&
@@ -1382,7 +1388,8 @@ int reencrypt_luks1_in_progress(const char *device)
 {
 	struct stat st;
 
-	if (stat(device, &st) || (size_t)st.st_size < pagesize())
+	/* Block device reports zero size in stat */
+	if (stat(device, &st) || (S_ISREG(st.st_mode) && (size_t)st.st_size < pagesize()))
 		return -EINVAL;
 
 	return device_check(NULL, device, CHECK_UNUSABLE, false);
