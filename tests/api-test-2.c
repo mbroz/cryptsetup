@@ -971,7 +971,8 @@ static void AddDeviceLuks2(void)
 		.hash = "sha256",
 		.parallel_threads = 4,
 		.max_memory_kb = 1024,
-		.time_ms = 1
+		.iterations = 4,
+		.flags = CRYPT_PBKDF_NO_BENCHMARK
 	}, pbkdf_tmp;
 	struct crypt_params_luks2 params = {
 		.pbkdf = &pbkdf,
@@ -993,6 +994,7 @@ static void AddDeviceLuks2(void)
 		pbkdf.type = CRYPT_KDF_PBKDF2;
 		pbkdf.parallel_threads = 0;
 		pbkdf.max_memory_kb = 0;
+		pbkdf.iterations = 1000;
 	}
 
 	OK_(crypt_decode_key(key, vk_hex, key_size));
@@ -1457,6 +1459,7 @@ static void UseTempVolumes(void)
 	// Tepmporary device without keyslot but with on-disk LUKS header
 	OK_(crypt_init(&cd, DEVICE_2));
 	FAIL_(crypt_activate_by_volume_key(cd, CDEVICE_2, NULL, 0, 0), "not yet formatted");
+	OK_(set_fast_pbkdf(cd));
 	OK_(crypt_format(cd, CRYPT_LUKS2, "aes", "cbc-essiv:sha256", NULL, NULL, 16, NULL));
 	OK_(crypt_activate_by_volume_key(cd, CDEVICE_2, NULL, 0, 0));
 	GE_(crypt_status(cd, CDEVICE_2), CRYPT_ACTIVE);
@@ -1503,7 +1506,8 @@ static void Luks2HeaderRestore(void)
 		.hash = "sha256",
 		.parallel_threads = 4,
 		.max_memory_kb = 1024,
-		.time_ms = 1
+		.iterations = 4,
+		.flags = CRYPT_PBKDF_NO_BENCHMARK
 	};
 	struct crypt_params_luks2 params = {
 		.pbkdf = &pbkdf,
@@ -1532,6 +1536,7 @@ static void Luks2HeaderRestore(void)
 		pbkdf.type = CRYPT_KDF_PBKDF2;
 		pbkdf.parallel_threads = 0;
 		pbkdf.max_memory_kb = 0;
+		pbkdf.iterations = 1000;
 	}
 
 	OK_(crypt_decode_key(key, vk_hex, key_size));
@@ -1607,7 +1612,8 @@ static void Luks2HeaderLoad(void)
 		.hash = "sha256",
 		.parallel_threads = 4,
 		.max_memory_kb = 1024,
-		.time_ms = 1
+		.iterations = 4,
+		.flags = CRYPT_PBKDF_NO_BENCHMARK
 	};
 	struct crypt_params_luks2 params = {
 		.pbkdf = &pbkdf,
@@ -1634,6 +1640,7 @@ static void Luks2HeaderLoad(void)
 		pbkdf.type = CRYPT_KDF_PBKDF2;
 		pbkdf.parallel_threads = 0;
 		pbkdf.max_memory_kb = 0;
+		pbkdf.iterations = 1000;
 	}
 
 	OK_(crypt_decode_key(key, vk_hex, key_size));
@@ -1755,7 +1762,8 @@ static void Luks2HeaderBackup(void)
 		.hash = "sha256",
 		.parallel_threads = 4,
 		.max_memory_kb = 1024,
-		.time_ms = 1
+		.iterations = 4,
+		.flags = CRYPT_PBKDF_NO_BENCHMARK
 	};
 	struct crypt_params_luks2 params = {
 		.pbkdf = &pbkdf,
@@ -1779,6 +1787,7 @@ static void Luks2HeaderBackup(void)
 		pbkdf.type = CRYPT_KDF_PBKDF2;
 		pbkdf.parallel_threads = 0;
 		pbkdf.max_memory_kb = 0;
+		pbkdf.iterations = 1000;
 	}
 
 	OK_(crypt_decode_key(key, vk_hex, key_size));
@@ -1854,7 +1863,8 @@ static void ResizeDeviceLuks2(void)
 		.hash = "sha256",
 		.parallel_threads = 4,
 		.max_memory_kb = 1024,
-		.time_ms = 1
+		.iterations = 4,
+		.flags = CRYPT_PBKDF_NO_BENCHMARK
 	};
 	struct crypt_params_luks2 params = {
 		.pbkdf = &pbkdf,
@@ -1874,6 +1884,7 @@ static void ResizeDeviceLuks2(void)
 		pbkdf.type = CRYPT_KDF_PBKDF2;
 		pbkdf.parallel_threads = 0;
 		pbkdf.max_memory_kb = 0;
+		pbkdf.iterations = 1000;
 	}
 
 	OK_(crypt_decode_key(key, vk_hex, key_size));
@@ -2590,13 +2601,15 @@ static void LuksConvert(void)
 	const struct crypt_pbkdf_type argon = {
 		.type = CRYPT_KDF_ARGON2I,
 		.hash = "sha512",
-		.time_ms = 1,
+		.iterations = 4,
 		.max_memory_kb = 1024,
-		.parallel_threads = 1
+		.parallel_threads = 1,
+		.flags = CRYPT_PBKDF_NO_BENCHMARK
 	}, pbkdf2 = {
 		.type = CRYPT_KDF_PBKDF2,
 		.hash = "sha256",
-		.time_ms = 1
+		.iterations = 1000,
+		.flags = CRYPT_PBKDF_NO_BENCHMARK
 	};
 
 	struct crypt_params_luks1 luks1 = {
@@ -2680,8 +2693,8 @@ static void LuksConvert(void)
 	if (!_fips_mode) {
 		OK_(crypt_init(&cd, DEVICE_1));
 		OK_(crypt_set_data_offset(cd, offset));
-		OK_(crypt_format(cd, CRYPT_LUKS2, cipher, cipher_mode, NULL, NULL, 32, NULL));
 		OK_(crypt_set_pbkdf_type(cd, &argon));
+		OK_(crypt_format(cd, CRYPT_LUKS2, cipher, cipher_mode, NULL, NULL, 32, NULL));
 		EQ_(crypt_keyslot_add_by_volume_key(cd, 0, NULL, 32, PASSPHRASE, strlen(PASSPHRASE)), 0);
 		FAIL_(crypt_convert(cd, CRYPT_LUKS1, NULL), "Incompatible pbkdf with LUKSv1 format");
 		CRYPT_FREE(cd);
@@ -3506,6 +3519,7 @@ static void Luks2KeyslotAdd(void)
 	CRYPT_FREE(cd);
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(set_fast_pbkdf(cd));
 	/* must not activate volume with keyslot unassigned to a segment */
 	FAIL_(crypt_activate_by_volume_key(cd, CDEVICE_1, key2, key_size, 0), "Key doesn't match volume key digest");
 	FAIL_(crypt_activate_by_passphrase(cd, CDEVICE_1, 1, PASSPHRASE1, strlen(PASSPHRASE1), 0), "Keyslot not assigned to volume");
@@ -4184,6 +4198,7 @@ static void Luks2Integrity(void)
 
 	// FIXME: This is just a stub
 	OK_(crypt_init(&cd, DEVICE_2));
+	OK_(set_fast_pbkdf(cd));
 	ret = crypt_format(cd, CRYPT_LUKS2, cipher, cipher_mode, NULL, NULL, key_size, &params);
 	if (ret < 0) {
 		printf("WARNING: cannot format integrity device, skipping test.\n");
@@ -4332,6 +4347,7 @@ static void Luks2Refresh(void)
 
 	/* check LUKS2 with auth. enc. reload */
 	OK_(crypt_init(&cd2, DMDIR L_DEVICE_WRONG));
+	OK_(set_fast_pbkdf(cd2));
 	if (!crypt_format(cd2, CRYPT_LUKS2, "aes", "gcm-random", crypt_get_uuid(cd), key, 32, &params)) {
 		OK_(crypt_keyslot_add_by_volume_key(cd2, 0, key, 32, PASSPHRASE, strlen(PASSPHRASE)));
 		OK_(crypt_activate_by_volume_key(cd2, CDEVICE_2, key, 32, 0));
@@ -4356,6 +4372,7 @@ static void Luks2Refresh(void)
 
 	/* Use LUKS1 context on LUKS2 device */
 	OK_(crypt_init(&cd2, DMDIR L_DEVICE_1S));
+	OK_(crypt_set_pbkdf_type(cd2, &min_pbkdf2));
 	OK_(crypt_format(cd2, CRYPT_LUKS1, cipher, mode, crypt_get_uuid(cd), key, 32, NULL));
 	OK_(crypt_keyslot_add_by_volume_key(cd2, CRYPT_ANY_SLOT, NULL, 32, PASSPHRASE, strlen(PASSPHRASE)));
 	FAIL_(crypt_activate_by_passphrase(cd2, CDEVICE_1, 0, PASSPHRASE, strlen(PASSPHRASE), CRYPT_ACTIVATE_REFRESH), "Refreshed LUKS2 device with LUKS1 context");
@@ -4993,6 +5010,7 @@ static void Luks2Reencryption(void)
 	CRYPT_FREE(cd);
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(crypt_set_pbkdf_type(cd, &pbkdf));
 	OK_(crypt_keyslot_context_init_by_volume_key(cd, key, key_size, &kc_key));
 	OK_(crypt_reencrypt_init_by_keyslot_context(cd, NULL, NULL, kc_key, CRYPT_ANY_SLOT, CRYPT_ANY_SLOT, "aes", "xts-plain64", &rparams));
 	OK_(crypt_activate_by_keyslot_context(cd, NULL, CRYPT_ANY_SLOT, kc_key, CRYPT_ANY_SLOT, NULL, 0));
@@ -5103,6 +5121,7 @@ static void Luks2Reencryption(void)
 	OK_(chmod(BACKUP_FILE, S_IRUSR|S_IWUSR));
 	OK_(crypt_init_data_device(&cd, BACKUP_FILE, DMDIR L_DEVICE_OK));
 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(crypt_set_pbkdf_type(cd, &pbkdf));
 	EQ_(crypt_get_data_offset(cd), r_header_size);
 	rparams = (struct crypt_params_reencrypt) {
 		.mode = CRYPT_REENCRYPT_DECRYPT,
@@ -5136,6 +5155,7 @@ static void Luks2Reencryption(void)
 	OK_(chmod(BACKUP_FILE, S_IRUSR|S_IWUSR));
 	OK_(crypt_init_data_device(&cd, BACKUP_FILE, DMDIR L_DEVICE_OK));
 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(crypt_set_pbkdf_type(cd, &pbkdf));
 	EQ_(crypt_get_data_offset(cd), r_header_size);
 	rparams = (struct crypt_params_reencrypt) {
 		.mode = CRYPT_REENCRYPT_DECRYPT,
@@ -5169,6 +5189,7 @@ static void Luks2Reencryption(void)
 	CRYPT_FREE(cd);
 	OK_(crypt_init(&cd, IMAGE_EMPTY_SMALL));
 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(crypt_set_pbkdf_type(cd, &pbkdf));
 	OK_(crypt_set_data_device(cd, DMDIR L_DEVICE_WRONG));
 
 	/* activate second device using same header */
@@ -5346,6 +5367,7 @@ static void Luks2Reencryption(void)
 	OK_(chmod(BACKUP_FILE, S_IRUSR|S_IWUSR));
 	OK_(crypt_init_data_device(&cd, BACKUP_FILE, DMDIR L_DEVICE_OK));
 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(set_fast_pbkdf(cd));
 
 	/* simulate read error at first segment beyond data offset*/
 	OK_(dmdevice_error_io(L_DEVICE_OK, DMDIR L_DEVICE_OK, DEVICE_ERROR, 0, r_header_size, 8, ERR_RD));
@@ -5356,6 +5378,7 @@ static void Luks2Reencryption(void)
 	/* Device must not be in reencryption */
 	OK_(crypt_init_data_device(&cd, BACKUP_FILE, DMDIR L_DEVICE_OK));
 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(set_fast_pbkdf(cd));
 	EQ_(crypt_reencrypt_status(cd, NULL), CRYPT_REENCRYPT_NONE);
 
 	/* simulate write error in original LUKS2 header area */
@@ -5471,14 +5494,15 @@ static void Luks2Reencryption(void)
 
 	/* create device */
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
-	OK_(crypt_format(cd, CRYPT_LUKS2, "aes", "cbc-essiv:sha256", NULL, key, key_size, &(struct crypt_params_luks2){ .sector_size = 512 }));
 	OK_(crypt_set_pbkdf_type(cd, &pbkdf));
+	OK_(crypt_format(cd, CRYPT_LUKS2, "aes", "cbc-essiv:sha256", NULL, key, key_size, &(struct crypt_params_luks2){ .sector_size = 512 }));
 	EQ_(crypt_keyslot_add_by_volume_key(cd, 21, key, key_size, PASSPHRASE, strlen(PASSPHRASE)), 21);
 	/* FIXME: We have to drop cached volume key from cd handle before/during any
 	 * crypt_reencrypt_init* function */
 	CRYPT_FREE(cd);
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(crypt_set_pbkdf_type(cd, &pbkdf));
 
 	/* add unbound key */
 	EQ_(crypt_keyslot_add_by_key(cd, 12, key2, key_size2, PASSPHRASE1, strlen(PASSPHRASE1), CRYPT_VOLUME_KEY_NO_SEGMENT), 12);
@@ -5590,6 +5614,7 @@ static void Luks2Reencryption(void)
 
 	/* specifically test reencryption of device with no active keyslots */
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
+	OK_(crypt_set_pbkdf_type(cd, &pbkdf));
 	OK_(crypt_format(cd, CRYPT_LUKS2, "aes", "xts-plain64", NULL, key, key_size, &(struct crypt_params_luks2){ .sector_size = 512 }));
 	FAIL_(crypt_reencrypt_init_by_keyslot_context(cd, NULL, kc_key, kc_key2, CRYPT_ANY_SLOT, CRYPT_ANY_SLOT, "aes", "xts-plain64", &rparams), "Reencrypt init failed due to missing new key keyslot.");
 	rparams.flags |= CRYPT_REENCRYPT_CREATE_NEW_DIGEST;
@@ -5607,6 +5632,7 @@ static void Luks2Reencryption(void)
 
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(crypt_set_pbkdf_type(cd, &pbkdf));
 
 	/* check digest was properly stored in mda */
 	OK_(crypt_activate_by_keyslot_context(cd, NULL, CRYPT_ANY_SLOT, kc_key2, CRYPT_ANY_SLOT, NULL, 0));
@@ -6505,6 +6531,7 @@ static void TruncatedKeys(void)
 	CRYPT_FREE(cd);
 	OK_(crypt_init(&cd, DMDIR H_DEVICE));
 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(set_fast_pbkdf(cd));
 	EQ_(crypt_keyslot_add_by_key(cd, 0, key4, key_size2 - 1, passphrase, strlen(passphrase), CRYPT_VOLUME_KEY_NO_SEGMENT), 0);
 	EQ_(crypt_keyslot_add_by_key(cd, 1, key4, key_size2 - 2, passphrase, strlen(passphrase), CRYPT_VOLUME_KEY_NO_SEGMENT | CRYPT_VOLUME_KEY_DIGEST_REUSE), 1);
 	/* it must not reuse default segment digest */
