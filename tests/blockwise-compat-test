@@ -71,8 +71,15 @@ add_device() {
 	if [ $? -ne 0 ] ; then
 		skip "This kernel seems to not support proper scsi_debug module."
 	fi
-	sleep 1
-	DEV=$(grep -l -e scsi_debug /sys/block/*/device/model | cut -f4 -d /)
+	# wait for the block device to appear
+	local _tries=30
+	while [ $_tries -gt 0 ]; do
+		DEV=$(grep -l -e scsi_debug /sys/block/*/device/model 2>/dev/null | cut -f4 -d /)
+		[ -n "$DEV" -a -b "/dev/$DEV" ] && break
+		sleep .1
+		_tries=$((_tries-1))
+	done
+	udevadm settle >/dev/null 2>&1
 	DEV="/dev/$DEV"
 	[ -b $DEV ] || fail "Cannot find $DEV."
 }

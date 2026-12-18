@@ -84,8 +84,16 @@ add_device() {
 	modprobe scsi_debug $@ delay=0 >/dev/null 2>&1
 	[ $? -ne 0 ] && skip "This kernel seems to not support proper scsi_debug module."
 
-	sleep 1
-	SCSI_DEV=$(grep -l -e scsi_debug /sys/block/*/device/model | cut -f4 -d /)
+	# wait for the block device to appear
+	local _tries=30
+	SCSI_DEV=""
+	while [ $_tries -gt 0 ]; do
+		SCSI_DEV=$(grep -l -e scsi_debug /sys/block/*/device/model 2>/dev/null | cut -f4 -d /)
+		[ -n "$SCSI_DEV" -a -b "/dev/$SCSI_DEV" ] && break
+		sleep .1
+		_tries=$((_tries-1))
+	done
+	udevadm settle >/dev/null 2>&1
 
 	[ -b "/dev/$SCSI_DEV" ] || fail "Cannot find $SCSI_DEV."
 }

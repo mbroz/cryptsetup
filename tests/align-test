@@ -30,8 +30,9 @@ fips_mode()
 
 # $1 path to scsi debug bdev
 scsi_debug_teardown() {
-	local _tries=15;
+	local _tries=30;
 
+	# scsi_debug can be still in use (udev scan), retry module removal
 	while [ -b "$1" -a $_tries -gt 0 ]; do
 		rmmod scsi_debug >/dev/null 2>&1
 		if [ -b "$1" ]; then
@@ -41,6 +42,14 @@ scsi_debug_teardown() {
 	done
 
 	test ! -b "$1" || rmmod scsi_debug >/dev/null 2>&1
+
+	# wait until the module is really gone
+	_tries=30
+	while [ -d /sys/module/scsi_debug -a $_tries -gt 0 ]; do
+		sleep .1
+		_tries=$((_tries-1))
+	done
+	udevadm settle >/dev/null 2>&1
 }
 
 cleanup() {
@@ -51,10 +60,7 @@ cleanup() {
 	fi
 	[ -b /dev/mapper/$DEV_STACKED ] && dmsetup remove --retry $DEV_STACKED >/dev/null 2>&1
 	[ -b /dev/mapper/$DEV_NAME ] && dmsetup remove --retry $DEV_NAME >/dev/null 2>&1
-	# FIXME scsi_debug sometimes in-use here
-	sleep 1
 	scsi_debug_teardown "$SCSI_DEV"
-	sleep 1
 }
 
 fail()
@@ -121,8 +127,16 @@ add_device() {
 		exit 77
 	fi
 
-	sleep 1
-	DEV=$(grep -l -e scsi_debug /sys/block/*/device/model | cut -f4 -d /)
+	# wait for the block device to appear
+	local _tries=30
+	DEV=""
+	while [ $_tries -gt 0 ]; do
+		DEV=$(grep -l -e scsi_debug /sys/block/*/device/model 2>/dev/null | cut -f4 -d /)
+		[ -n "$DEV" -a -b "/dev/$DEV" ] && break
+		sleep .1
+		_tries=$((_tries-1))
+	done
+	udevadm settle >/dev/null 2>&1
 	SCSI_DEV="/dev/$DEV"
 
 	if [ ! -e /sys/block/$DEV/alignment_offset ] ; then
