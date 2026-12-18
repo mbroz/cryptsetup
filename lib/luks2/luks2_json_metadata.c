@@ -1499,6 +1499,9 @@ int LUKS2_hdr_backup(struct crypt_device *cd, struct luks2_hdr *hdr,
 		goto out;
 	}
 	ret = write_buffer(fd, buffer, buffer_size);
+	/* Caller can destroy the header on device, backup must be on disk. */
+	if (ret == buffer_size && fsync(fd) < 0)
+		ret = -1;
 	close(fd);
 	if (ret < buffer_size) {
 		log_err(cd, _("Cannot write header backup file %s."), backup_file);
