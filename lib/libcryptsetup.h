@@ -1573,7 +1573,10 @@ int crypt_keyslot_destroy(struct crypt_device *cd, int keyslot);
 #define CRYPT_ACTIVATE_CHECK_AT_MOST_ONCE (UINT32_C(1) << 15)
 /** allow activation check including unbound keyslots (keyslots without segments) */
 #define CRYPT_ACTIVATE_ALLOW_UNBOUND_KEY (UINT32_C(1) << 16)
-/** dm-integrity: activate automatic recalculation */
+/**
+ * dm-integrity: activate automatic recalculation
+ * (if not enabled before, tags are recalculated for the whole device, including existing data)
+ */
 #define CRYPT_ACTIVATE_RECALCULATE (UINT32_C(1) << 17)
 /** reactivate existing and update flags, input only */
 #define CRYPT_ACTIVATE_REFRESH	(UINT32_C(1) << 18)

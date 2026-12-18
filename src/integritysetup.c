@@ -235,6 +235,7 @@ static int action_resize(void)
 	int r;
 	struct crypt_device *cd = NULL;
 	struct crypt_active_device cad;
+	struct crypt_params_integrity ip = {};
 	uint64_t new_dev_size = 0;
 	uint64_t old_dev_size;
 	char path[PATH_MAX];
@@ -261,6 +262,25 @@ static int action_resize(void)
 	if (r)
 		goto out;
 	old_dev_size = cad.size;
+
+	r = crypt_get_integrity_info(cd, &ip);
+	if (r)
+		goto out;
+
+	/*
+	 * The kernel recalculate option has no start offset. If the recalculating
+	 * flag is not yet set in the superblock (device was wiped during format),
+	 * the kernel starts from sector 0 and replaces tags of all existing data,
+	 * not only of the newly allocated area. Never do this for keyed integrity
+	 * tags, it would make any data modified behind dm-integrity authentic.
+	 * The real new size is not known here if it is not specified.
+	 */
+	if (!ARG_SET(OPT_WIPE_ID) && (!new_dev_size || new_dev_size > old_dev_size) &&
+	    ip.integrity_key_size && !(cad.flags & CRYPT_ACTIVATE_RECALCULATE)) {
+		log_err(_("Recalculation of keyed integrity tags would cover the whole device, use --wipe option instead."));
+		r = -ENOTSUP;
+		goto out;
+	}
 
 	r = snprintf(path, sizeof(path), "%s/%s", crypt_get_dir(), action_argv[0]);
 	if (r < 0)

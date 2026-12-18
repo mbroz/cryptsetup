@@ -399,7 +399,7 @@ check_device_size() # device_name expected_size error_message
 	[ $CURRENT_SIZE -eq $2 ] || fail "$3: expected $1 to be of size $2, but is $CURRENT_SIZE"
 }
 
-test_resize() # description detached_metadata wipe args
+test_resize() # description detached_metadata wipe args [recalculate_on_open]
 {
 	echo -n "$1"
 	if [ -z "$DM_INTEGRITY_RESIZE_SUPPORTED" ] ; then
@@ -420,18 +420,26 @@ test_resize() # description detached_metadata wipe args
 		wipe_flag=""
 		echo -n "[RECALCULATE]"
 	fi
+	# keyed device must already have the recalculating flag set (or use wipe)
+	if [ -n "$5" ] ; then
+		format_flag="--no-wipe"
+		open_flag="--integrity-recalculate"
+	else
+		format_flag=""
+		open_flag=""
+	fi
 
 	add_device
 	if [ $2 -ne 0 ] ; then
 		echo -n "[FORMAT]"
-		$INTSETUP format -q $args $DEV2 --data-device $DEV  >/dev/null 2>&1 || fail "Cannot format device."
+		$INTSETUP format -q $format_flag $args $DEV2 --data-device $DEV  >/dev/null 2>&1 || fail "Cannot format device."
 		echo -n "[ACTIVATE]"
-		$INTSETUP open -q $args $DEV2 $DEV_NAME --data-device $DEV  >/dev/null 2>&1 || fail "Cannot activate device."
+		$INTSETUP open -q $open_flag $args $DEV2 $DEV_NAME --data-device $DEV  >/dev/null 2>&1 || fail "Cannot activate device."
 	else
 		echo -n "[FORMAT]"
-		$INTSETUP format -q $args $DEV  >/dev/null 2>&1 || fail "Cannot format device."
+		$INTSETUP format -q $format_flag $args $DEV  >/dev/null 2>&1 || fail "Cannot format device."
 		echo -n "[ACTIVATE]"
-		$INTSETUP open -q $args $DEV $DEV_NAME  >/dev/null 2>&1 || fail "Cannot activate device."
+		$INTSETUP open -q $open_flag $args $DEV $DEV_NAME  >/dev/null 2>&1 || fail "Cannot activate device."
 	fi
 
 	if [ $2 -ne 0 ] ; then
@@ -784,10 +792,36 @@ test_resize "[INTEGRITY RESIZE NOKEY BITMAP]" 0 1 "--integrity crc32 -B"
 # FIXME: Enable following test when kernel patch "dm-integrity: fix recalculation in bitmap mode" reaches mainline kernel
 # test_resize "[INTEGRITY RESIZE NOKEY BITMAP]" 0 0 "--integrity crc32 -B"
 if [ -n "$DM_INTEGRITY_HMAC_FIX" ] ; then
-	test_resize "[INTEGRITY RESIZE KEY]" 0 0 "--integrity hmac-sha256 --integrity-key-size 128 --integrity-key-file $KEY_FILE --journal-integrity hmac-sha256 --journal-integrity-key-file $KEY_FILE --journal-integrity-key-size 128 --journal-crypt ctr-aes --journal-crypt-key-size 16 --journal-crypt-key-file $KEY_FILE"
+	test_resize "[INTEGRITY RESIZE KEY]" 0 0 "--integrity hmac-sha256 --integrity-key-size 128 --integrity-key-file $KEY_FILE --journal-integrity hmac-sha256 --journal-integrity-key-file $KEY_FILE --journal-integrity-key-size 128 --journal-crypt ctr-aes --journal-crypt-key-size 16 --journal-crypt-key-file $KEY_FILE" 1
 	test_resize "[INTEGRITY RESIZE KEY]" 0 1 "--integrity hmac-sha256 --integrity-key-size 128 --integrity-key-file $KEY_FILE --journal-integrity hmac-sha256 --journal-integrity-key-file $KEY_FILE --journal-integrity-key-size 128 --journal-crypt ctr-aes --journal-crypt-key-size 16 --journal-crypt-key-file $KEY_FILE"
-	test_resize "[INTEGRITY RESIZE KEY DETACHED]" 1 0 "--integrity hmac-sha256 --integrity-key-size 128 --integrity-key-file $KEY_FILE --journal-integrity hmac-sha256 --journal-integrity-key-file $KEY_FILE --journal-integrity-key-size 128 --journal-crypt ctr-aes --journal-crypt-key-size 16 --journal-crypt-key-file $KEY_FILE"
+	test_resize "[INTEGRITY RESIZE KEY DETACHED]" 1 0 "--integrity hmac-sha256 --integrity-key-size 128 --integrity-key-file $KEY_FILE --journal-integrity hmac-sha256 --journal-integrity-key-file $KEY_FILE --journal-integrity-key-size 128 --journal-crypt ctr-aes --journal-crypt-key-size 16 --journal-crypt-key-file $KEY_FILE" 1
 	test_resize "[INTEGRITY RESIZE KEY DETACHED]" 1 1 "--integrity hmac-sha256 --integrity-key-size 128 --integrity-key-file $KEY_FILE --journal-integrity hmac-sha256 --journal-integrity-key-file $KEY_FILE --journal-integrity-key-size 128 --journal-crypt ctr-aes --journal-crypt-key-size 16 --journal-crypt-key-file $KEY_FILE"
+
+	# Without recalculating flag in superblock kernel would recalculate tags for the whole device
+	echo -n "[INTEGRITY RESIZE KEY][WIPED DEVICE]"
+	add_device
+	ARGS="--integrity hmac-sha256 --integrity-key-size 128 --integrity-key-file $KEY_FILE --journal-integrity hmac-sha256 --journal-integrity-key-file $KEY_FILE --journal-integrity-key-size 128 --journal-crypt ctr-aes --journal-crypt-key-size 16 --journal-crypt-key-file $KEY_FILE"
+	echo -n "[FORMAT]"
+	$INTSETUP format -q $ARGS $DEV >/dev/null 2>&1 || fail "Cannot format device."
+	echo -n "[ACTIVATE]"
+	$INTSETUP open -q $ARGS $DEV $DEV_NAME >/dev/null 2>&1 || fail "Cannot activate device."
+	OLD_SIZE=$(dmsetup table | grep $DEV_NAME | cut -d' ' -f 3)
+	echo -n "[SHRINK]"
+	$INTSETUP resize -q $DEV_NAME --device-size 1MiB || fail "Failed to resize the device to 1MiB."
+	check_device_size $DEV_NAME $(( 1024*1024 / 512 )) "Shrinking device failed"
+	echo -n "[RECALCULATE]"
+	$INTSETUP resize -q $DEV_NAME --device-size 0 >/dev/null 2>&1 && fail "Resize with recalculation must fail."
+	$INTSETUP resize -q $DEV_NAME --device-size 2MiB >/dev/null 2>&1 && fail "Resize with recalculation must fail."
+	kernel_param_grep "recalculate" && fail "Recalculate flag must not be set."
+	check_device_size $DEV_NAME $(( 1024*1024 / 512 )) "Device size changed after failed resize"
+	echo -n "[WIPE]"
+	$INTSETUP resize -q --wipe $DEV_NAME --device-size 0 || fail "Failed to resize the device to maximum size."
+	kernel_param_grep "recalculate" && fail "Recalculate flag must not be set."
+	check_device_size $DEV_NAME $OLD_SIZE "Resizing disk to maximum size failed"
+	dd if=/dev/mapper/$DEV_NAME >/dev/null 2>&1 || fail "Errors detected after resize to maximum size."
+	echo -n "[REMOVE]"
+	$INTSETUP close $DEV_NAME || fail "Cannot deactivate device."
+	echo "[OK]"
 fi
 
 echo -n "Early check for active name:"
