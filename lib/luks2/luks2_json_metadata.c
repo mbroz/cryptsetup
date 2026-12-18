@@ -2844,6 +2844,10 @@ int LUKS2_activate(struct crypt_device *cd,
 		if (r < 0)
 			return r;
 
+		r = opal_check_pin_size(cd, crypt_volume_key_length(opal_key));
+		if (r < 0)
+			return r;
+
 		r = LUKS2_get_opal_segment_number(hdr, CRYPT_DEFAULT_SEGMENT, &opal_segment_number);
 		if (r < 0)
 			return -EINVAL;

@@ -325,6 +325,10 @@ int crypt_wipe_hw_opal(struct crypt_device *cd,
 	if (segment < CRYPT_LUKS2_SEGMENT || segment > 8)
 		return -EINVAL;
 
+	r = opal_check_pin_size(cd, password_size);
+	if (r < 0)
+		return r;
+
 	r = crypt_opal_supported(cd, crypt_data_device(cd));
 	if (r < 0)
 		return r;
