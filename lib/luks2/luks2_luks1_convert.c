@@ -613,15 +613,6 @@ int LUKS2_luks1_to_luks2(struct crypt_device *cd, struct luks_phdr *hdr1, struct
 	strncpy(hdr2->uuid, crypt_get_uuid(cd), LUKS2_UUID_L-1); /* UUID should be max 36 chars */
 	hdr2->jobj = jobj;
 
-	/*
-	 * It duplicates check in LUKS2_hdr_write() but we don't want to move
-	 * keyslot areas in case it would fail later
-	 */
-	if (max_size < LUKS2_hdr_and_areas_size(hdr2)) {
-		r = -EINVAL;
-		goto out;
-	}
-
 	/* check future LUKS2 metadata before moving keyslots area */
 	if (LUKS2_hdr_validate(cd, hdr2->jobj, hdr2->hdr_size - LUKS2_HDR_BIN_LEN)) {
 		log_err(cd, _("Cannot convert to LUKS2 format - invalid metadata."));
@@ -645,6 +636,14 @@ int LUKS2_luks1_to_luks2(struct crypt_device *cd, struct luks_phdr *hdr1, struct
 		r = -EINVAL;
 		goto out;
 	}
+
+	/*
+	 * It duplicates check in LUKS2_disk_hdr_write() but we don't want
+	 * to move keyslot areas in case it would fail later
+	 */
+	r = device_check_size(cd, crypt_metadata_device(cd), LUKS2_hdr_and_areas_size(hdr2), 1);
+	if (r < 0)
+		goto out;
 
 	if ((r = move_keyslot_areas(cd, 8 * SECTOR_SIZE, buf_offset, buf_size)) < 0) {
 		log_err(cd, _("Unable to move keyslot area."));
