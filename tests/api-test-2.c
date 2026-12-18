@@ -1681,6 +1681,16 @@ static void Luks2HeaderLoad(void)
 	EQ_(1, crypt_header_is_detached(cd));
 	CRYPT_FREE(cd);
 
+	// repeat with data device name owned by the context itself
+	OK_(crypt_init_data_device(&cd, DMDIR H_DEVICE, DMDIR L_DEVICE_OK));
+	params.data_device = crypt_get_device_name(cd);
+	OK_(crypt_format(cd, CRYPT_LUKS2, cipher, cipher_mode, NULL, key, key_size, &params));
+	EQ_(strcmp(DMDIR L_DEVICE_OK, crypt_get_device_name(cd)), 0);
+	EQ_(strcmp(DMDIR H_DEVICE, crypt_get_metadata_device_name(cd)), 0);
+	EQ_(1, crypt_header_is_detached(cd));
+	CRYPT_FREE(cd);
+	params.data_device = DMDIR L_DEVICE_OK;
+
 	// bad header: device too small (payloadOffset > device_size)
 	OK_(crypt_init(&cd, DMDIR H_DEVICE_WRONG));
 	FAIL_(crypt_load(cd, CRYPT_LUKS2, NULL), "Device too small");
