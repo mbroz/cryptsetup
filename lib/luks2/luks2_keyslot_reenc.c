@@ -173,7 +173,7 @@ static int reenc_keyslot_store_data(struct crypt_device *cd,
 	if (devfd >= 0) {
 		if (write_lseek_blockwise(devfd, device_block_size(cd, device),
 					  device_alignment(device), CONST_CAST(void *)buffer,
-					  buffer_len, area_offset) < 0)
+					  buffer_len, area_offset, false) < 0)
 			r = -EIO;
 		else
 			r = 0;

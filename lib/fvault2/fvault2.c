@@ -528,7 +528,7 @@ static int _read_volume_header(
 	log_dbg(cd, "Reading FVAULT2 volume header of size %u bytes.", FVAULT2_VOL_HEADER_SIZE);
 	if (read_lseek_blockwise(devfd, device_block_size(cd, dev),
 			device_alignment(dev), vol_header,
-			FVAULT2_VOL_HEADER_SIZE, 0) != FVAULT2_VOL_HEADER_SIZE) {
+			FVAULT2_VOL_HEADER_SIZE, 0, false) != FVAULT2_VOL_HEADER_SIZE) {
 		log_err(cd, _("Could not read %u bytes of volume header."), FVAULT2_VOL_HEADER_SIZE);
 		r = -EIO;
 		goto out;
@@ -623,7 +623,7 @@ static int _read_disklabel(
 	size = FVAULT2_MD_BLOCK_SIZE;
 	log_dbg(cd, "Reading FVAULT2 disk label header of size %zu bytes.", size);
 	if (read_lseek_blockwise(devfd, device_block_size(cd, dev),
-			device_alignment(dev), md_block, size, off) != size) {
+			device_alignment(dev), md_block, size, off, false) != size) {
 		r = -EIO;
 		goto out;
 	}
@@ -650,7 +650,7 @@ static int _read_disklabel(
 	size = sizeof(struct volume_groups_descriptor);
 	log_dbg(cd, "Reading FVAULT2 volume groups descriptor of size %zu bytes.", size);
 	if (read_lseek_blockwise(devfd, device_block_size(cd, dev),
-			device_alignment(dev), vol_gr_des, size, off) != size) {
+			device_alignment(dev), vol_gr_des, size, off, false) != size) {
 		r = -EIO;
 		goto out;
 	}
@@ -734,7 +734,7 @@ static int _read_encrypted_metadata(
 		}
 		if (read_lseek_blockwise(devfd, device_block_size(cd, dev),
 				device_alignment(dev), md_block_enc,
-				FVAULT2_MD_BLOCK_SIZE, off)
+				FVAULT2_MD_BLOCK_SIZE, off, false)
 				!= FVAULT2_MD_BLOCK_SIZE) {
 			r = -EIO;
 			goto out;

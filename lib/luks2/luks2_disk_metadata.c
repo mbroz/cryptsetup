@@ -242,7 +242,7 @@ static int hdr_read_disk(struct crypt_device *cd,
 	 */
 	if (read_lseek_blockwise(devfd, device_block_size(cd, device),
 				 device_alignment(device), hdr_disk,
-				 LUKS2_HDR_BIN_LEN, offset) != LUKS2_HDR_BIN_LEN) {
+				 LUKS2_HDR_BIN_LEN, offset, false) != LUKS2_HDR_BIN_LEN) {
 		memset(hdr_disk, 0, LUKS2_HDR_BIN_LEN);
 		return -EIO;
 	}
@@ -263,7 +263,7 @@ static int hdr_read_disk(struct crypt_device *cd,
 
 	if (read_lseek_blockwise(devfd, device_block_size(cd, device),
 				 device_alignment(device), *json_area, hdr_json_size,
-				 offset + LUKS2_HDR_BIN_LEN) != (ssize_t)hdr_json_size) {
+				 offset + LUKS2_HDR_BIN_LEN, false) != (ssize_t)hdr_json_size) {
 		free(*json_area);
 		*json_area = NULL;
 		return -EIO;
@@ -315,7 +315,7 @@ static int hdr_write_disk(struct crypt_device *cd,
 	 */
 	if (write_lseek_blockwise(devfd, device_block_size(cd, device),
 				  device_alignment(device), (char *)&hdr_disk,
-				  LUKS2_HDR_BIN_LEN, offset) < (ssize_t)LUKS2_HDR_BIN_LEN) {
+				  LUKS2_HDR_BIN_LEN, offset, false) < (ssize_t)LUKS2_HDR_BIN_LEN) {
 		return -EIO;
 	}
 
@@ -325,7 +325,7 @@ static int hdr_write_disk(struct crypt_device *cd,
 	if (write_lseek_blockwise(devfd, device_block_size(cd, device),
 				  device_alignment(device),
 				  CONST_CAST(char*)json_area, write_area_len,
-				  LUKS2_HDR_BIN_LEN + offset) < (ssize_t)write_area_len) {
+				  LUKS2_HDR_BIN_LEN + offset, false) < (ssize_t)write_area_len) {
 		return -EIO;
 	}
 
@@ -341,7 +341,7 @@ static int hdr_write_disk(struct crypt_device *cd,
 
 	if (write_lseek_blockwise(devfd, device_block_size(cd, device),
 				  device_alignment(device), (char *)&hdr_disk,
-				  LUKS2_HDR_BIN_LEN, offset) < (ssize_t)LUKS2_HDR_BIN_LEN)
+				  LUKS2_HDR_BIN_LEN, offset, false) < (ssize_t)LUKS2_HDR_BIN_LEN)
 		r = -EIO;
 
 	device_sync(cd, device);
@@ -362,7 +362,7 @@ static int LUKS2_check_sequence_id(struct crypt_device *cd, struct luks2_hdr *hd
 
 	/* we need only first 512 bytes, see luks2_hdr_disk structure */
 	if ((read_lseek_blockwise(devfd, device_block_size(cd, device),
-	     device_alignment(device), &dhdr, 512, 0) != 512))
+	     device_alignment(device), &dhdr, 512, 0, false) != 512))
 		return -EIO;
 
 	/* there's nothing to check if there's no LUKS2 header */
@@ -830,7 +830,7 @@ int LUKS2_hdr_version_unlocked(struct crypt_device *cd, struct device *device)
 
 	devfd = device_open(cd, device, flags);
 	if (devfd != -1 && (read_lseek_blockwise(devfd, device_block_size(cd, device),
-	     device_alignment(device), &hdr, sizeof(hdr), 0) == sizeof(hdr)) &&
+	     device_alignment(device), &hdr, sizeof(hdr), 0, false) == sizeof(hdr)) &&
 	    !memcmp(hdr.magic, LUKS2_MAGIC_1ST, LUKS2_MAGIC_L))
 		r = (int)be16_to_cpu(hdr.version);
 

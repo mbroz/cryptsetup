@@ -467,17 +467,17 @@ static int move_keyslot_areas(struct crypt_device *cd, off_t offset_from,
 	/* Try to read *new* area to check that area is there (trimmed backup). */
 	if (read_lseek_blockwise(devfd, device_block_size(cd, device),
 				 device_alignment(device), buf, buf_size,
-				 offset_to)!= (ssize_t)buf_size)
+				 offset_to, false)!= (ssize_t)buf_size)
 		goto out;
 
 	if (read_lseek_blockwise(devfd, device_block_size(cd, device),
 				 device_alignment(device), buf, buf_size,
-				 offset_from)!= (ssize_t)buf_size)
+				 offset_from, false)!= (ssize_t)buf_size)
 		goto out;
 
 	if (write_lseek_blockwise(devfd, device_block_size(cd, device),
 				  device_alignment(device), buf, buf_size,
-				  offset_to) != (ssize_t)buf_size)
+				  offset_to, false) != (ssize_t)buf_size)
 		goto out;
 
 	r = 0;
@@ -519,7 +519,7 @@ static int luksmeta_header_present(struct crypt_device *cd, off_t luks1_size)
 
 	/* Note: we must not detect failure as problem here, header can be trimmed. */
 	if (read_lseek_blockwise(devfd, device_block_size(cd, device), device_alignment(device),
-		buf, sizeof(LM_MAGIC), luks1_size) == (ssize_t)sizeof(LM_MAGIC) &&
+		buf, sizeof(LM_MAGIC), luks1_size, false) == (ssize_t)sizeof(LM_MAGIC) &&
 		!memcmp(LM_MAGIC, buf, sizeof(LM_MAGIC))) {
 			log_err(cd, _("Unable to convert header with LUKSMETA additional metadata."));
 			r = -EBUSY;

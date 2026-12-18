@@ -92,7 +92,10 @@ unit_utils_io = executable('unit-utils-io',
     [
         'unit-utils-io.c',
     ],
-    link_with: libutils_io,
+    link_with: [
+        libutils_io,
+        libcryptsetup,
+    ],
     c_args: [
         '-DNO_CRYPTSETUP_PATH',
     ],

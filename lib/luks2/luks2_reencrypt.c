@@ -1655,7 +1655,7 @@ static int reencrypt_recover_segment(struct crypt_device *cd,
 
 		/* read old data checksums */
 		read = read_lseek_blockwise(devfd, device_block_size(cd, crypt_metadata_device(cd)),
-					device_alignment(crypt_metadata_device(cd)), rp->p.csum.checksums, area_length_read, area_offset);
+					device_alignment(crypt_metadata_device(cd)), rp->p.csum.checksums, area_length_read, area_offset, false);
 		if (read < 0 || (size_t)read != area_length_read) {
 			log_err(cd, _("Failed to read checksums for current hotzone."));
 			r = -EINVAL;
@@ -2478,7 +2478,7 @@ static int reencrypt_move_data(struct crypt_device *cd,
 	ret = read_lseek_blockwise(devfd,
 			device_block_size(cd, crypt_data_device(cd)),
 			device_alignment(crypt_data_device(cd)),
-			buffer, buffer_len, read_offset);
+			buffer, buffer_len, read_offset, false);
 	if (ret < 0 || (uint64_t)ret != buffer_len) {
 		log_dbg(cd, "Failed to read data at offset %" PRIu64 " (size: %zu)",
 			read_offset, buffer_len);
@@ -2491,7 +2491,7 @@ static int reencrypt_move_data(struct crypt_device *cd,
 	ret = write_lseek_blockwise(devfd,
 			device_block_size(cd, crypt_data_device(cd)),
 			device_alignment(crypt_data_device(cd)),
-			buffer, buffer_len, offset);
+			buffer, buffer_len, offset, false);
 	if (ret < 0 || (uint64_t)ret != buffer_len) {
 		log_dbg(cd, "Failed to write data at offset %" PRIu64 " (size: %zu)",
 			offset, buffer_len);

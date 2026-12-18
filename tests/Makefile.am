@@ -131,7 +131,7 @@ crypto_check_CFLAGS = $(AM_CFLAGS) -I$(top_srcdir)/lib @CRYPTO_CFLAGS@
 crypto_check_CPPFLAGS = $(AM_CPPFLAGS)
 
 unit_utils_io_SOURCES = unit-utils-io.c
-unit_utils_io_LDADD = ../libutils_io.la
+unit_utils_io_LDADD = ../libutils_io.la ../libcryptsetup.la
 unit_utils_io_LDFLAGS = $(AM_LDFLAGS) -static
 unit_utils_io_CFLAGS = $(AM_CFLAGS) -I$(top_srcdir)/lib
 unit_utils_io_CPPFLAGS = $(AM_CPPFLAGS) -include config.h

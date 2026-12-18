@@ -1481,7 +1481,7 @@ int LUKS2_hdr_backup(struct crypt_device *cd, struct luks2_hdr *hdr,
 	}
 
 	if (read_lseek_blockwise(devfd, device_block_size(cd, device),
-			   device_alignment(device), buffer, hdr_size, 0) < hdr_size) {
+			   device_alignment(device), buffer, hdr_size, 0, false) < hdr_size) {
 		device_read_unlock(cd, device);
 		r = -EIO;
 		goto out;
@@ -1558,7 +1558,7 @@ int LUKS2_hdr_restore(struct crypt_device *cd, struct luks2_hdr *hdr, struct dev
 	}
 
 	ret = read_lseek_blockwise(fd, device_block_size(cd, backup_device),
-				   device_alignment(backup_device), buffer, buffer_size, 0);
+				   device_alignment(backup_device), buffer, buffer_size, 0, false);
 	if (ret < buffer_size) {
 		log_err(cd, _("Cannot read header backup file %s."), device_path(backup_device));
 		r = -EIO;
@@ -1630,7 +1630,7 @@ int LUKS2_hdr_restore(struct crypt_device *cd, struct luks2_hdr *hdr, struct dev
 	}
 
 	if (write_lseek_blockwise(devfd, device_block_size(cd, device),
-			    device_alignment(device), buffer, buffer_size, 0) < buffer_size)
+			    device_alignment(device), buffer, buffer_size, 0, false) < buffer_size)
 		r = -EIO;
 	else
 		r = 0;

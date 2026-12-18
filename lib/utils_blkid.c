@@ -252,7 +252,7 @@ int blk_do_wipe(struct blkid_handle *h)
 	}
 
 	/* TODO: missing crypt_wipe_fd() */
-	ret = write_lseek_blockwise(h->fd, bsize, alignment, buf, len, offset_val);
+	ret = write_lseek_blockwise(h->fd, bsize, alignment, buf, len, offset_val, false);
 	free(buf);
 	if (ret < 0)
 		return -EIO;

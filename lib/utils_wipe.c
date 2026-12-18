@@ -92,7 +92,7 @@ static int crypt_wipe_special(struct crypt_device *cd, int fd, size_t bsize,
 			return -EIO;
 
 		written = write_lseek_blockwise(fd, bsize, alignment,
-						buffer, size, offset);
+						buffer, size, offset, false);
 		if (written < 0 || written != (ssize_t)size)
 			return -EIO;
 	}
@@ -101,7 +101,7 @@ static int crypt_wipe_special(struct crypt_device *cd, int fd, size_t bsize,
 	if (crypt_random_get(cd, buffer, size, CRYPT_RND_NORMAL) < 0)
 		return -EIO;
 
-	written = write_lseek_blockwise(fd, bsize, alignment, buffer, size, offset);
+	written = write_lseek_blockwise(fd, bsize, alignment, buffer, size, offset, false);
 	if (written < 0 || written != (ssize_t)size)
 		return -EIO;
 
@@ -147,7 +147,7 @@ static int wipe_block(struct crypt_device *cd, int devfd, crypt_wipe_pattern pat
 	}
 
 	if (write_blockwise(devfd, device_block_size, alignment, sf,
-			    wipe_block_size) == (ssize_t)wipe_block_size)
+			    wipe_block_size, false) == (ssize_t)wipe_block_size)
 		return 0;
 
 	return -EIO;

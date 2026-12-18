@@ -70,7 +70,7 @@ int VERITY_read_sb(struct crypt_device *cd,
 
 	if (read_lseek_blockwise(devfd, device_block_size(cd, device),
 				 device_alignment(device), &sb, hdr_size,
-				 sb_offset) < hdr_size)
+				 sb_offset, false) < hdr_size)
 		return -EIO;
 
 	if (memcmp(sb.signature, VERITY_SIGNATURE, sizeof(sb.signature))) {
@@ -202,7 +202,7 @@ int VERITY_write_sb(struct crypt_device *cd,
 	memcpy(sb.uuid, uuid, sizeof(sb.uuid));
 
 	r = write_lseek_blockwise(devfd, block_size, device_alignment(device),
-				  (char*)&sb, hdr_size, sb_offset) < hdr_size ? -EIO : 0;
+				  (char*)&sb, hdr_size, sb_offset, false) < hdr_size ? -EIO : 0;
 	if (r)
 		log_err(cd, _("Error during update of verity header on device %s."),
 			device_path(device));
