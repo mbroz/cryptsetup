@@ -807,6 +807,8 @@ static int action_open_fvault2(void)
 		if (r < 0)
 			goto out;
 		r = crypt_activate_by_volume_key(cd, activated_name, key, keysize, activate_flags);
+		if (r == -EPERM)
+			log_err(_("Volume key does not match the volume."));
 	} else {
 		tries = set_tries_tty(false);
 		do {

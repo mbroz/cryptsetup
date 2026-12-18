@@ -896,6 +896,39 @@ out:
 	return r;
 }
 
+/* The second half of XTS key is derived from the first one and family UUID */
+static int _derive_tweak_key(
+	struct crypt_device *cd,
+	const struct fvault2_params *params,
+	const void *key,
+	void *tweak_key)
+{
+	int r;
+	uint8_t family_uuid_bin[FVAULT2_UUID_BIN_SIZE];
+	struct crypt_hash *hash = NULL;
+
+	if (uuid_parse(params->family_uuid, family_uuid_bin) < 0) {
+		log_dbg(cd, "Could not parse logical volume family UUID: %s.",
+			params->family_uuid);
+		return -EINVAL;
+	}
+
+	r = crypt_hash_init(&hash, "sha256");
+	if (r < 0)
+		return r;
+	r = crypt_hash_write(hash, key, FVAULT2_AES_KEY_SIZE);
+	if (r < 0)
+		goto out;
+	r = crypt_hash_write(hash, (char *)family_uuid_bin,
+		FVAULT2_UUID_BIN_SIZE);
+	if (r < 0)
+		goto out;
+	r = crypt_hash_final(hash, tweak_key, FVAULT2_AES_KEY_SIZE);
+out:
+	crypt_hash_destroy(hash);
+	return r;
+}
+
 int FVAULT2_get_volume_key(
 	struct crypt_device *cd,
 	const char *passphrase,
@@ -904,18 +937,9 @@ int FVAULT2_get_volume_key(
 	struct volume_key **r_vol_key)
 {
 	int r = 0;
-	uint8_t family_uuid_bin[FVAULT2_UUID_BIN_SIZE];
-	struct crypt_hash *hash = NULL;
 	void *passphrase_key = NULL, *kek = NULL, *vol_key= NULL;
 
 	*r_vol_key = NULL;
-
-	if (uuid_parse(params->family_uuid, family_uuid_bin) < 0) {
-		log_dbg(cd, "Could not parse logical volume family UUID: %s.",
-			params->family_uuid);
-		r = -EINVAL;
-		goto out;
-	}
 
 	passphrase_key = crypt_safe_alloc(FVAULT2_AES_KEY_SIZE);
 	if (passphrase_key == NULL) {
@@ -951,18 +975,8 @@ int FVAULT2_get_volume_key(
 	if (r < 0)
 		goto out;
 
-	r = crypt_hash_init(&hash, "sha256");
-	if (r < 0)
-		goto out;
-	r = crypt_hash_write(hash, vol_key, FVAULT2_AES_KEY_SIZE);
-	if (r < 0)
-		goto out;
-	r = crypt_hash_write(hash, (char *)family_uuid_bin,
-		FVAULT2_UUID_BIN_SIZE);
-	if (r < 0)
-		goto out;
-	r = crypt_hash_final(hash, (char *)vol_key + FVAULT2_AES_KEY_SIZE,
-		FVAULT2_AES_KEY_SIZE);
+	r = _derive_tweak_key(cd, params, vol_key,
+		(char *)vol_key + FVAULT2_AES_KEY_SIZE);
 	if (r < 0)
 		goto out;
 
@@ -973,8 +987,35 @@ out:
 	crypt_safe_free(passphrase_key);
 	crypt_safe_free(kek);
 	crypt_safe_free(vol_key);
-	if (hash != NULL)
-		crypt_hash_destroy(hash);
+	return r;
+}
+
+/*
+ * The first half of the volume key cannot be verified without a passphrase,
+ * check only that the second half matches the first one and family UUID.
+ */
+int FVAULT2_verify_volume_key(
+	struct crypt_device *cd,
+	const struct volume_key *vk,
+	const struct fvault2_params *params)
+{
+	int r;
+	const char *key = crypt_volume_key_get_key(vk);
+	void *tweak_key;
+
+	if (!key || crypt_volume_key_length(vk) != FVAULT2_XTS_KEY_SIZE)
+		return -EINVAL;
+
+	tweak_key = crypt_safe_alloc(FVAULT2_AES_KEY_SIZE);
+	if (tweak_key == NULL)
+		return -ENOMEM;
+
+	r = _derive_tweak_key(cd, params, key, tweak_key);
+	if (r == 0 && crypt_backend_memeq(key + FVAULT2_AES_KEY_SIZE,
+					  tweak_key, FVAULT2_AES_KEY_SIZE))
+		r = -EPERM;
+
+	crypt_safe_free(tweak_key);
 	return r;
 }
 

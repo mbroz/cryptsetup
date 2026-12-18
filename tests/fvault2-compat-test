@@ -128,6 +128,12 @@ dump=$(produce_dump_key $IMG heslo123 --volume-key-file $TST_DIR/vk)
 check_dump "$dump" 'Volume key' ''
 [ "$(sha256sum $TST_DIR/vk | head -c 64)" = "b8866a9bd9d93f7e89dbc1e0067bed059d720eb739b206c62d2ce1e7a825795b" ] || fail "Volume key file check failed."
 echo $PWD | $CRYPTSETUP open --type fvault2 --test-passphrase $IMG || fail
+$CRYPTSETUP open --type fvault2 --test-passphrase --volume-key-file $TST_DIR/vk $IMG || fail
+dd if=/dev/zero of=$TST_DIR/vk_bad bs=32 count=1 2>/dev/null
+$CRYPTSETUP open --type fvault2 --test-passphrase --volume-key-file $TST_DIR/vk_bad $IMG 2>/dev/null && fail
+# key with the correct first half, but with the second half from another volume
+(head -c 16 $TST_DIR/vk; head -c 16 /dev/zero) >$TST_DIR/vk_bad
+$CRYPTSETUP open --type fvault2 --test-passphrase --volume-key-file $TST_DIR/vk_bad $IMG 2>/dev/null && fail
 echo " [OK]"
 
 if [ $(id -u) != 0 ]; then
