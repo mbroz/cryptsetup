@@ -208,21 +208,29 @@ static int _activate(const char *dm_device,
 			goto out;
 		}
 
-		if (fstat(root_hash_fd, &st) || !S_ISREG(st.st_mode) || st.st_size < hash_size_hex) {
+		/* File must contain the whole root hash only (one terminating newline is allowed). */
+		if (fstat(root_hash_fd, &st) || !S_ISREG(st.st_mode) ||
+		    st.st_size < hash_size_hex || st.st_size > hash_size_hex + 1) {
 			log_err(_("Invalid root hash file %s."), ARG_STR(OPT_ROOT_HASH_FILE_ID));
 			r = -EINVAL;
 			goto out;
 		}
 
-		root_hash_from_file = malloc(hash_size_hex + 1);
+		root_hash_from_file = malloc(st.st_size + 1);
 		if (!root_hash_from_file) {
 			r = -ENOMEM;
 			goto out;
 		}
 
-		if (read_buffer(root_hash_fd, root_hash_from_file, hash_size_hex) != hash_size_hex) {
+		if (read_buffer(root_hash_fd, root_hash_from_file, st.st_size) != st.st_size) {
 			log_err(_("Cannot read root hash file %s."), ARG_STR(OPT_ROOT_HASH_FILE_ID));
 			r = -EIO;
+			goto out;
+		}
+
+		if (st.st_size > hash_size_hex && root_hash_from_file[hash_size_hex] != '\n') {
+			log_err(_("Invalid root hash file %s."), ARG_STR(OPT_ROOT_HASH_FILE_ID));
+			r = -EINVAL;
 			goto out;
 		}
 
