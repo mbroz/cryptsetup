@@ -440,6 +440,12 @@ static int reencrypt_luks2_load(struct crypt_device *cd, const char *data_device
 	if (ri != CRYPT_REENCRYPT_CLEAN)
 		return -EINVAL;
 
+	/* Reencryption parameters are not set if metadata requires repair. */
+	if (params.flags & CRYPT_REENCRYPT_REPAIR_NEEDED) {
+		log_err(_("Device requires reencryption recovery. Run repair first."));
+		return -EINVAL;
+	}
+
 	r = reencrypt_verify_and_update_params(&params, &hash);
 	if (r < 0)
 		return r;
