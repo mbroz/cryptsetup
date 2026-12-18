@@ -181,11 +181,11 @@ static int interactive_pass(const char *prompt, char *pass, size_t maxlen,
 	memcpy(&tmp, &orig, sizeof(tmp));
 	tmp.c_lflag &= ~ECHO;
 
-	if (prompt && write(outfd, prompt, strlen(prompt)) < 0)
-		goto out;
-
+	/* Disable echo and flush input before the prompt is printed. */
 	tcsetattr(infd, TCSAFLUSH, &tmp);
-	if (timeout)
+	if (prompt && write(outfd, prompt, strlen(prompt)) < 0)
+		failed = -1;
+	else if (timeout)
 		failed = timed_read(infd, pass, maxlen, &realsize, timeout);
 	else
 		failed = untimed_read(infd, pass, maxlen, &realsize);
