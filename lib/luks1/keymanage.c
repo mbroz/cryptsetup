@@ -286,7 +286,7 @@ int LUKS_hdr_restore(
 	struct device *device = crypt_metadata_device(ctx);
 	int fd, r = 0, devfd = -1, diff_uuid = 0;
 	ssize_t ret, buffer_size = 0;
-	char *buffer = NULL, msg[200];
+	char *buffer = NULL, msg[1024];
 	struct luks_phdr hdr_file;
 
 	r = LUKS_read_phdr_backup(backup_device, &hdr_file, 0, ctx);
@@ -336,10 +336,11 @@ int LUKS_hdr_restore(
 			diff_uuid = 1;
 	}
 
-	if (snprintf(msg, sizeof(msg), _("Device %s %s%s"), device_path(device),
+	r = snprintf(msg, sizeof(msg), _("Device %s %s%s"), device_path(device),
 		 r ? _("does not contain LUKS header. Replacing header can destroy data on that device.") :
 		     _("already contains LUKS header. Replacing header will destroy existing keyslots."),
-		     diff_uuid ? _("\nWARNING: real device header has different UUID than backup!") : "") < 0) {
+		     diff_uuid ? _("\nWARNING: real device header has different UUID than backup!") : "");
+	if (r < 0 || (size_t) r >= sizeof(msg)) {
 		r = -ENOMEM;
 		goto out;
 	}
