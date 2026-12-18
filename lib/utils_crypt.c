@@ -396,3 +396,39 @@ bool crypt_is_cipher_multikey(const char *cipher_spec)
 	/* "-lmk" means 64 keys */
 	return len >= 4 && !strncmp(cipher_spec + len - 4, "-lmk", 4);
 }
+
+/*
+ * Cipher modes that are not supported (not safe for disk encryption).
+ */
+static const char *unsupported_cipher_modes[] = {
+	"ctr",
+	"ecb",
+	NULL
+};
+
+/*
+ * Check if cipher_spec contains an unsupported mode
+ * The mode is matched as a whole alphanumeric word, this covers
+ * "cipher-mode-iv", "capi:mode(cipher)-iv" and kernel driver names
+ * like "capi:mode-cipher-driver-iv".
+ */
+bool crypt_is_cipher_mode_unsupported(const char *cipher_spec)
+{
+	const char *p;
+	size_t len;
+	unsigned int i;
+
+	/* Null cipher is always cipher_null-ecb */
+	if (!cipher_spec || crypt_is_cipher_null(cipher_spec))
+		return false;
+
+	for (i = 0; unsupported_cipher_modes[i]; i++) {
+		len = strlen(unsupported_cipher_modes[i]);
+		for (p = cipher_spec; (p = strstr(p, unsupported_cipher_modes[i])); p += len)
+			if ((p == cipher_spec || !isalnum((unsigned char)p[-1])) &&
+			    !isalnum((unsigned char)p[len]))
+				return true;
+	}
+
+	return false;
+}

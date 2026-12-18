@@ -408,6 +408,11 @@ int crypt_check_cipher(struct crypt_device *cd,
 	if (crypt_is_cipher_multikey(cipher_spec))
 		return -EINVAL;
 
+	if (crypt_is_cipher_mode_unsupported(cipher_spec)) {
+		log_err(cd, _("LUKS cipher mode %s is invalid."), cipher_mode);
+		return -EINVAL;
+	}
+
 	empty_key = malloc(keylength);
 	if (!empty_key)
 		return -ENOMEM;

@@ -168,6 +168,56 @@ static int test_cipher_null(void)
 	return EXIT_SUCCESS;
 }
 
+/*
+ * Unsupported cipher modes
+ */
+struct unsupp_mode_test_vector {
+	const char *cipher;
+	bool unsupported;
+};
+static struct unsupp_mode_test_vector unsupp_mode_test_vectors[] = {
+	{ "aes-ctr-null", true },
+	{ "aes-ctr-plain64", true },
+	{ "aes-ctr-random", true },
+	{ "aes-ctr", true },
+	{ "capi:ctr(aes)-plain64", true },
+	{ "capi:rfc3686(ctr(aes))-plain64", true },
+	{ "capi:authenc(hmac(sha256),ctr(aes))-random", true },
+	{ "capi:ctr-aes-aesni-null", true },
+	{ "aes-ecb", true },
+	{ "aes-ecb-null", true },
+	{ "capi:ecb(aes)-null", true },
+	{ "capi:xts(ecb(aes-generic))-plain64", true },
+	{ "cipher_null-ecb", false },
+	{ "null", false },
+	{ "aes-xts-plain64", false },
+	{ "aes-cbc-essiv:sha256", false },
+	{ "aes-hctr2-plain64", false },
+	{ "capi:hctr2(aes)-plain64", false },
+	{ "capi:xts(aes)-plain64", false },
+	{ "aes", false },
+	{ "", false },
+	{ NULL, false },
+};
+
+static int test_cipher_mode_unsupported(void)
+{
+	unsigned int i;
+
+	printf("MODECHECK:");
+	for (i = 0; i < ARRAY_SIZE(unsupp_mode_test_vectors); i++) {
+		printf("[%s]", unsupp_mode_test_vectors[i].cipher ?: "NULL");
+		if (crypt_is_cipher_mode_unsupported(unsupp_mode_test_vectors[i].cipher) !=
+			unsupp_mode_test_vectors[i].unsupported) {
+			printf("[FAILED]\n");
+			return EXIT_FAILURE;
+		}
+	}
+	printf("[OK]\n");
+
+	return EXIT_SUCCESS;
+}
+
 struct hex_test_vector {
 	const char *hex;
 	const char *bytes;
@@ -252,6 +302,9 @@ int main(__attribute__ ((unused)) int argc, __attribute__ ((unused))char *argv[]
 
 	if (test_cipher_null())
 		exit_test("CIPHER null test failed.", EXIT_FAILURE);
+
+	if (test_cipher_mode_unsupported())
+		exit_test("CIPHER mode unsupported test failed.", EXIT_FAILURE);
 
 	if (test_hex_conversion())
 		exit_test("HEX conversion test failed.", EXIT_FAILURE);
