@@ -2197,8 +2197,8 @@ static void IntegrityTest(void)
 	CRYPT_FREE(cd);
 
 	OK_(crypt_init(&cd, DEVICE_1));
-	//params.tag_size = 8;
-	//FAIL_(crypt_load(cd, CRYPT_INTEGRITY, &params), "tag size mismatch");
+	params.tag_size = 8;
+	FAIL_(crypt_load(cd, CRYPT_INTEGRITY, &params), "tag size mismatch");
 	params.tag_size = 4;
 	OK_(crypt_load(cd, CRYPT_INTEGRITY, &params));
 	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, NULL, 0, 0));
