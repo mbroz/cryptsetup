@@ -284,11 +284,28 @@ int INTEGRITY_create_dmd_device(struct crypt_device *cd,
 	if (r < 0)
 		return r;
 
-	return dm_integrity_target_set(cd, &dmd->segment, 0, dmd->size,
+	r = dm_integrity_target_set(cd, &dmd->segment, 0, dmd->size,
 			INTEGRITY_metadata_device(cd), crypt_data_device(cd),
 			crypt_get_integrity_tag_size(cd), crypt_get_data_offset(cd),
 			crypt_get_sector_size(cd), vk, journal_crypt_key,
 			journal_mac_key, params);
+	if (r < 0)
+		return r;
+
+	/*
+	 * The kernel uses the fix_hmac table option only for format.
+	 * For an existing device, it follows the (unprotected) superblock
+	 * flag, so the legacy mode (superblock not protected by journal HMAC)
+	 * must be always requested by the caller.
+	 * Superblock flags are not available for refresh of an active device.
+	 */
+	if (journal_mac_key && dmd->segment.u.integrity.fix_hmac &&
+	    !(sb_flags & SB_FLAG_FIXED_HMAC) && !(flags & CRYPT_ACTIVATE_REFRESH)) {
+		log_err(cd, _("Superblock is not protected by journal HMAC (see legacy activation options to override)."));
+		return -EINVAL;
+	}
+
+	return 0;
 }
 
 int INTEGRITY_activate_dmd_device(struct crypt_device *cd,
