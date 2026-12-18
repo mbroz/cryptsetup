@@ -1798,6 +1798,20 @@ reencrypt_recover 512 journal $HASH7 $IMG_HDR
 echo "ERR reads to sectors [$ERROFFSET,$(($ERROFFSET+$ERRLENGTH-1))]"
 reencrypt_recover_read_error 512 checksum $HASH7 $IMG_HDR
 
+echo -n "suspend without header (two segments) ..."
+error_reads $OVRDEV $OLD_DEV 8192 8
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV --header $IMG_HDR --hotzone-size 1M --force-offline-reencrypt -q $FAST_PBKDF_ARGON >/dev/null 2>&1 && fail
+fix_ios $OVRDEV $OLD_DEV
+open_crypt $PWD1 $IMG_HDR
+[ $(dmsetup table --target crypt $DEV_NAME | wc -l) -eq 2 ] || fail
+# key wipe would be applied only to the first segment
+$CRYPTSETUP luksSuspend $DEV_NAME 2>/dev/null && fail
+dmsetup info $DEV_NAME | grep -q "SUSPENDED" && fail
+$CRYPTSETUP close $DEV_NAME || fail
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV --header $IMG_HDR -q $FAST_PBKDF_ARGON || fail
+check_hash $PWD1 $HASH7 $IMG_HDR
+echo "[OK]"
+
 if [ -n "$DM_SECTOR_SIZE" ]; then
 	echo "sector size 512->4096"
 

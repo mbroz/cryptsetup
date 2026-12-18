@@ -4465,6 +4465,16 @@ int crypt_suspend(struct crypt_device *cd,
 		goto out;
 	}
 
+	/*
+	 * The key wipe message is sent only to the first target. Device with more
+	 * segments (LUKS2 reencryption) would keep other keys in the kernel.
+	 */
+	if (!single_segment(&dmd)) {
+		log_err(cd, _("Suspend is not supported for device %s."), name);
+		r = -ENOTSUP;
+		goto out;
+	}
+
 	/* check UUID of integrity device underneath crypt device */
 	if (crypt_get_integrity_tag_size(cd))
 	    iname = dm_get_active_iname(cd, name);
