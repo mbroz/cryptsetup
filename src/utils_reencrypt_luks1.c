@@ -102,7 +102,7 @@ static int device_check(struct reenc_ctx *rc, const char *device, header_magic s
 	ssize_t s;
 	uint16_t version;
 	size_t buf_size = pagesize();
-	struct stat st;
+	struct stat st, st_fd;
 
 	if (stat(device, &st)) {
 		log_err(_("Cannot open device %s."), device);
@@ -119,6 +119,13 @@ static int device_check(struct reenc_ctx *rc, const char *device, header_magic s
 		}
 		log_err(_("Cannot open device %s."), device);
 		return -EINVAL;
+	}
+
+	/* path could be replaced after stat(), O_EXCL must match what was really opened */
+	if (fstat(devfd, &st_fd) || S_ISBLK(st_fd.st_mode) != S_ISBLK(st.st_mode)) {
+		log_err(_("Cannot open device %s."), device);
+		r = -EINVAL;
+		goto out;
 	}
 
 	if (set_magic == CHECK_OPEN) {
