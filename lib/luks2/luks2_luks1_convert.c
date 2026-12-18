@@ -885,7 +885,7 @@ int LUKS2_luks2_to_luks1(struct crypt_device *cd, struct luks2_hdr *hdr2, struct
 
 		hdr1->keyblock[i].keyMaterialOffset = offset;
 		hdr1->keyblock[i].keyMaterialOffset -=
-				((2 * LUKS2_HDR_16K_LEN - LUKS_ALIGN_KEYSLOTS) / SECTOR_SIZE);
+				((2 * hdr2->hdr_size - LUKS_ALIGN_KEYSLOTS) / SECTOR_SIZE);
 
 		if (!jobj_keyslot)
 			continue;
@@ -987,8 +987,8 @@ int LUKS2_luks2_to_luks1(struct crypt_device *cd, struct luks2_hdr *hdr2, struct
 	if (r)
 		return r > 0 ? -EBUSY : r;
 
-	/* move keyslots 32k -> 4k offset */
-	buf_offset = 2 * LUKS2_HDR_16K_LEN;
+	/* move keyslots from LUKS2 keyslots area (32k for default metadata size) -> 4k offset */
+	buf_offset = 2 * hdr2->hdr_size;
 	buf_size   = LUKS2_keyslots_size(hdr2);
 	r = move_keyslot_areas(cd, buf_offset, 8 * SECTOR_SIZE, buf_size);
 	if (r < 0) {
@@ -998,6 +998,11 @@ int LUKS2_luks2_to_luks1(struct crypt_device *cd, struct luks2_hdr *hdr2, struct
 
 	crypt_wipe_device(cd, crypt_metadata_device(cd), CRYPT_WIPE_ZERO, 0,
 			  8 * SECTOR_SIZE, 8 * SECTOR_SIZE, NULL, NULL);
+
+	/* wipe the rest of LUKS2 metadata and keyslots area not overwritten by the move */
+	crypt_wipe_device(cd, crypt_metadata_device(cd), CRYPT_WIPE_ZERO,
+			  LUKS_ALIGN_KEYSLOTS + buf_size, buf_offset - LUKS_ALIGN_KEYSLOTS,
+			  1024 * 1024, NULL, NULL);
 
 	/* Write new LUKS1 hdr */
 	return LUKS_write_phdr(hdr1, cd);
