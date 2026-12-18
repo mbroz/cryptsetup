@@ -723,15 +723,21 @@ if [ -n "$DM_INTEGRITY_DISCARDS" ] ; then
 	$INTSETUP open $DEV $DEV_NAME $ARGS --allow-discards || fail "Cannot activate device."
 	kernel_param_grep "allow_discards" || fail "Missing allow_discards"
 	$INTSETUP close $DEV_NAME || fail "Cannot deactivate device."
-	if [ -n "$DM_INTEGRITY_DISCARDS_KEYED" ] ; then
+	# Keyed discards can be backported, kernel must either activate it or fail (no legacy fallback)
+	if $INTSETUP open $DEV $DEV_NAME $ARGS --allow-discards-keyed 2>/dev/null ; then
 		echo -n "[DISCARDS_KEYED]"
-		$INTSETUP open $DEV $DEV_NAME $ARGS --allow-discards-keyed || fail "Cannot activate device."
 		kernel_param_grep "allow_discards_keyed" || fail "Missing allow_discards_keyed"
 		$INTSETUP dump $DEV | grep "flags" | grep -q "discards_keyed" || fail "Flag for discards_keyed not set."
 		$INTSETUP close $DEV_NAME || fail "Cannot deactivate device."
 		# Keyed now is permanent
 		$INTSETUP open $DEV $DEV_NAME $ARGS --allow-discards || fail "Cannot activate device."
 		kernel_param_grep "allow_discards_keyed" || fail "Missing allow_discards_keyed"
+		$INTSETUP close $DEV_NAME || fail "Cannot deactivate device."
+	else
+		[ -n "$DM_INTEGRITY_DISCARDS_KEYED" ] && fail "Cannot activate device."
+		$INTSETUP status $DEV_NAME >/dev/null 2>&1 && fail "Device should not be active."
+		$INTSETUP open $DEV $DEV_NAME $ARGS --allow-discards || fail "Cannot activate device."
+		kernel_param_grep "allow_discards_keyed" && fail "allow_discards_keyed should not be set"
 		$INTSETUP close $DEV_NAME || fail "Cannot deactivate device."
 	fi
 	echo "[OK]"

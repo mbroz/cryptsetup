@@ -2990,6 +2990,7 @@ static int _crypt_format_integrity(struct crypt_device *cd,
 {
 	int r;
 	uint32_t integrity_tag_size;
+	uint64_t dmi_flags;
 	char *integrity = NULL, *journal_integrity = NULL, *journal_crypt = NULL;
 	struct volume_key *journal_crypt_key = NULL, *journal_mac_key = NULL, *ik = NULL;
 
@@ -3088,6 +3089,14 @@ static int _crypt_format_integrity(struct crypt_device *cd,
 			     integrity_inline);
 	if (r)
 		log_err(cd, _("Cannot format integrity for device %s."), mdata_device_path(cd));
+
+	/*
+	 * Keyed discards are never used without kernel support.
+	 * Keep legacy discards for activation with the format context there.
+	 */
+	if (!r && (dm_flags(cd, DM_INTEGRITY, &dmi_flags) ||
+	    !(dmi_flags & DM_INTEGRITY_DISCARD_KEYED_SUPPORTED)))
+		cd->compatibility |= CRYPT_COMPAT_LEGACY_INTEGRITY_DISCARD;
 
 	crypt_free_volume_key(ik);
 out:

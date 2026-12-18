@@ -2247,6 +2247,38 @@ static void IntegrityTest(void)
 	GE_(crypt_status(cd, CDEVICE_1), CRYPT_ACTIVE);
 	OK_(crypt_deactivate(cd, CDEVICE_1));
 	CRYPT_FREE(cd);
+
+	if (!t_dm_integrity_discard_support())
+		return;
+
+	// keyed discards must be either activated or refused (no legacy discards fallback)
+	OK_(crypt_init(&cd, DEVICE_1));
+	OK_(crypt_load(cd, CRYPT_INTEGRITY, &params2));
+	EQ_(crypt_get_compatibility(cd) & CRYPT_COMPAT_LEGACY_INTEGRITY_DISCARD, CRYPT_COMPAT_LEGACY_INTEGRITY_DISCARD);
+	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, integrity_key, integrity_key_size, CRYPT_ACTIVATE_ALLOW_DISCARDS));
+	OK_(crypt_get_active_device(cd, CDEVICE_1, &cad));
+	EQ_(cad.flags & CRYPT_ACTIVATE_ALLOW_DISCARDS, CRYPT_ACTIVATE_ALLOW_DISCARDS);
+	OK_(crypt_deactivate(cd, CDEVICE_1));
+	crypt_set_compatibility(cd, 0);
+	if (crypt_activate_by_volume_key(cd, CDEVICE_1, integrity_key, integrity_key_size, CRYPT_ACTIVATE_ALLOW_DISCARDS) < 0) {
+		EQ_(crypt_status(cd, CDEVICE_1), CRYPT_INACTIVE);
+		CRYPT_FREE(cd);
+	} else {
+		CRYPT_FREE(cd);
+		OK_(crypt_init_by_name(&cd, CDEVICE_1));
+		EQ_(crypt_get_compatibility(cd) & CRYPT_COMPAT_LEGACY_INTEGRITY_DISCARD, 0);
+		OK_(crypt_deactivate(cd, CDEVICE_1));
+		CRYPT_FREE(cd);
+	}
+
+	// discards must work with format context (legacy discards on old kernels)
+	OK_(crypt_init(&cd, DEVICE_1));
+	OK_(crypt_format(cd, CRYPT_INTEGRITY, NULL, NULL, NULL, integrity_key, integrity_key_size, &params2));
+	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, integrity_key, integrity_key_size, CRYPT_ACTIVATE_ALLOW_DISCARDS));
+	OK_(crypt_get_active_device(cd, CDEVICE_1, &cad));
+	EQ_(cad.flags & CRYPT_ACTIVATE_ALLOW_DISCARDS, CRYPT_ACTIVATE_ALLOW_DISCARDS);
+	OK_(crypt_deactivate(cd, CDEVICE_1));
+	CRYPT_FREE(cd);
 }
 
 static void WipeTest(void)

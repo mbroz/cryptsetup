@@ -719,6 +719,11 @@ int t_dm_integrity_recalculate_support(void)
 	return t_dm_crypt_flags & T_DM_INTEGRITY_RECALC_SUPPORTED;
 }
 
+int t_dm_integrity_discard_support(void)
+{
+	return t_dm_crypt_flags & T_DM_INTEGRITY_DISCARDS_SUPPORTED;
+}
+
 int t_dm_capi_string_supported(void)
 {
 	return t_dm_crypt_flags & T_DM_CAPI_STRING_SUPPORTED;

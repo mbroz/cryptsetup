@@ -1870,6 +1870,13 @@ int dm_create_device(struct crypt_device *cd, const char *name,
 		r = -EINVAL;
 	}
 
+	if (dmd->segment.type == DM_INTEGRITY && (dmd->flags & CRYPT_ACTIVATE_ALLOW_DISCARDS) &&
+	    dmd->segment.u.integrity.discard_keyed &&
+	    !(dmt_flags & DM_INTEGRITY_DISCARD_KEYED_SUPPORTED)) {
+		log_err(cd, _("Keyed discard/TRIM is not supported."));
+		r = -EINVAL;
+	}
+
 	if (dmd->segment.type == DM_INTEGRITY && (dmd->flags & CRYPT_ACTIVATE_NO_JOURNAL_BITMAP) &&
 	    !(dmt_flags & DM_INTEGRITY_BITMAP_SUPPORTED)) {
 		log_err(cd, _("Requested dm-integrity bitmap mode is not supported."));
@@ -3567,9 +3574,11 @@ int dm_integrity_target_set(struct crypt_device *cd,
 	if (crypt_get_compatibility(cd) & CRYPT_COMPAT_LEGACY_INTEGRITY_RECALC)
 		tgt->u.integrity.legacy_recalc = true;
 
-	if (vk && !_do_dm_flags(cd, DM_INTEGRITY, &dmi_flags) &&
-	    (dmi_flags & DM_INTEGRITY_DISCARD_KEYED_SUPPORTED) &&
-	    !(crypt_get_compatibility(cd) & CRYPT_COMPAT_LEGACY_INTEGRITY_DISCARD))
+	/*
+	 * Keyed discards must not silently fall back to legacy discards,
+	 * activation fails if the kernel does not support it.
+	 */
+	if (vk && !(crypt_get_compatibility(cd) & CRYPT_COMPAT_LEGACY_INTEGRITY_DISCARD))
 		tgt->u.integrity.discard_keyed = true;
 
 	if (ip) {
