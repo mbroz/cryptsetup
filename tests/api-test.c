@@ -1743,6 +1743,7 @@ static void VerityTest(void)
 	const char *root_hex =  "ab018b003a967fc782effb293b6dccb60b4f40c06bf80d16391acf686d28b5d6";
 	char salt[256], root_hash[256], root_hash_out[256];
 	size_t root_hash_out_size = 256;
+	uint64_t data_size;
 	struct crypt_active_device cad;
 	struct crypt_params_verity params = {
 		.data_device = DEVICE_EMPTY,
@@ -1835,6 +1836,16 @@ static void VerityTest(void)
 	EQ_(4096, params.hash_block_size);
 	EQ_(1, params.hash_type);
 	EQ_(crypt_get_volume_key_size(cd), 32);
+
+	/* Requested data size must match superblock */
+	data_size = params.data_size;
+	memset(&params, 0, sizeof(params));
+	params.data_device = DEVICE_EMPTY;
+	params.flags = CRYPT_VERITY_CHECK_HASH;
+	params.data_size = data_size + 1;
+	FAIL_(crypt_load(cd, CRYPT_VERITY, &params), "Data size does not match superblock.");
+	params.data_size = data_size;
+	OK_(crypt_load(cd, CRYPT_VERITY, &params));
 
 	OK_(crypt_activate_by_volume_key(cd, NULL, root_hash, 32, 0));
 	OK_(crypt_set_data_device(cd, DEVICE_1));

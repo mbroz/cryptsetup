@@ -113,8 +113,11 @@ Instruct the kernel to verify blocks only once they are read from the data devic
 *WARNING:* It provides a reduced level of security because only offline tampering of the data device's content will be detected, not online tampering.
 
 *--data-blocks* _blocks_::
-Size of the data device used in verification.
+Size of the data device used in verification (in data blocks).
 If not specified, the whole device is used.
++
+The option is used for the _format_ action, and for the _open_ and _verify_ actions with the --no-superblock option.
+If the on-disk superblock is used, the _open_ and _verify_ actions ignore this option and use the size stored in the superblock.
 
 *--data-block-size* _bytes_::
 Used block size for the data device.
@@ -250,17 +253,18 @@ Calculates and stores verification data on hash_device for the whole data_device
 Verification data (hashes) is stored on the same device as data (starting at hash-offset).
 Hash offset must be greater than the number of blocks in the data area.
 
-*veritysetup --data-blocks=256 --hash-offset=1052672 create test-device <device> <device> <root_hash>*
+*veritysetup --hash-offset=1052672 open <device> test-device <device> <root_hash>*
 
 Activates the verity device named test-device.
-Options --data-blocks and --hash-offset are the same as in the format command.
+Option --hash-offset is the same as in the format command.
+The size of the data area is read from the superblock.
 The <root_hash> was calculated in the format command.
 
-*veritysetup --data-blocks=256 --hash-offset=1052672 verify <data_device> <hash_device> <root_hash>*
+*veritysetup --hash-offset=1052672 verify <data_device> <hash_device> <root_hash>*
 
 Verifies device without activation (in userspace).
 
-*veritysetup --data-blocks=256 --hash-offset=1052672 --root-hash-file <path> verify <data_device> <hash_device>*
+*veritysetup --hash-offset=1052672 --root-hash-file <path> verify <data_device> <hash_device>*
 
 Verifies device without activation (in userspace).
 Root hash is passed via file rather than inline.

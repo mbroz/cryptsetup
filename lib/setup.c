@@ -997,6 +997,15 @@ static int _crypt_load_verity(struct crypt_device *cd, struct crypt_params_verit
 		goto out;
 	}
 
+	/* Superblock is not covered by the root hash, check data size if requested */
+	if (params && params->data_size &&
+	    params->data_size != cd->u.verity.hdr.data_size) {
+		log_err(cd, _("VERITY superblock data size %" PRIu64 " does not match requested size %" PRIu64 "."),
+			cd->u.verity.hdr.data_size, params->data_size);
+		r = -EINVAL;
+		goto out;
+	}
+
 	if (params)
 		cd->u.verity.hdr.flags = params->flags;
 
