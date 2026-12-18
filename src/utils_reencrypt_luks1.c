@@ -1388,7 +1388,8 @@ int reencrypt_luks1_in_progress(const char *device)
 {
 	struct stat st;
 
-	if (stat(device, &st) || (size_t)st.st_size < pagesize())
+	/* Block device reports zero size in stat */
+	if (stat(device, &st) || (S_ISREG(st.st_mode) && (size_t)st.st_size < pagesize()))
 		return -EINVAL;
 
 	return device_check(NULL, device, CHECK_UNUSABLE, false);
