@@ -1050,6 +1050,12 @@ static int initialize_uuid(struct reenc_ctx *rc)
 		/* Reencryption already in progress - magic header? */
 		r = device_check(rc, hdr_device(rc), CHECK_UNUSABLE, true);
 
+	/* UUID from header is used in file and device names, it must be valid. */
+	if (!r && (!rc->device_uuid || uuid_parse(rc->device_uuid, device_uuid) == -1)) {
+		log_dbg("UUID in LUKS header is invalid.");
+		r = -EINVAL;
+	}
+
 	crypt_free(cd);
 	return r;
 }
