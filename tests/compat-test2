@@ -1590,7 +1590,7 @@ for cipher in $CIPHERS ; do
 done
 echo
 # unsupported modes
-for cipher in aes-ctr-plain64 aes-ctr-null aes-xctr-plain64 aes-ecb ; do
+for cipher in aes-ctr-plain64 aes-ctr-null aes-xctr-plain64 aes-ecb aes-CTR-plain64 ; do
 	$CRYPTSETUP -q luksFormat --type luks2 $LOOPDEV $KEY1 $FAST_PBKDF_OPT --cipher $cipher --key-size $key_size 2>/dev/null && fail
 	$CRYPTSETUP -q luksFormat --type luks2 $LOOPDEV $KEY1 $FAST_PBKDF_OPT --keyslot-cipher $cipher --keyslot-key-size $key_size 2>/dev/null && fail
 done

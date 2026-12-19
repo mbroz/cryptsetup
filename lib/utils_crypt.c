@@ -409,13 +409,15 @@ static const char *unsupported_cipher_modes[] = {
 
 /*
  * Check if cipher_spec contains an unsupported mode
- * The mode is matched as a whole alphanumeric word, this covers
+ * The specification is split to alphanumeric words and every word
+ * is compared to the mode name (case-insensitive, userspace crypto
+ * backends can accept upper-case names). This covers
  * "cipher-mode-iv", "capi:mode(cipher)-iv" and kernel driver names
  * like "capi:mode-cipher-driver-iv".
  */
 bool crypt_is_cipher_mode_unsupported(const char *cipher_spec)
 {
-	const char *p;
+	const char *word;
 	size_t len;
 	unsigned int i;
 
@@ -423,11 +425,18 @@ bool crypt_is_cipher_mode_unsupported(const char *cipher_spec)
 	if (!cipher_spec || crypt_is_cipher_null(cipher_spec))
 		return false;
 
-	for (i = 0; unsupported_cipher_modes[i]; i++) {
-		len = strlen(unsupported_cipher_modes[i]);
-		for (p = cipher_spec; (p = strstr(p, unsupported_cipher_modes[i])); p += len)
-			if ((p == cipher_spec || !isalnum((unsigned char)p[-1])) &&
-			    !isalnum((unsigned char)p[len]))
+	for (word = cipher_spec; *word; word += len) {
+		/* Skip separators */
+		while (*word && !isalnum((unsigned char)*word))
+			word++;
+
+		len = 0;
+		while (isalnum((unsigned char)word[len]))
+			len++;
+
+		for (i = 0; unsupported_cipher_modes[i]; i++)
+			if (strlen(unsupported_cipher_modes[i]) == len &&
+			    !strncasecmp(word, unsupported_cipher_modes[i], len))
 				return true;
 	}
 
