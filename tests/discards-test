@@ -26,13 +26,20 @@ scsi_debug_teardown() {
 	done
 
 	test ! -b "$1" || rmmod scsi_debug >/dev/null 2>&1
+
+	# wait until the module is really gone
+	_tries=30
+	while [ -d /sys/module/scsi_debug -a $_tries -gt 0 ]; do
+		sleep .1
+		_tries=$((_tries-1))
+	done
+	udevadm settle >/dev/null 2>&1
 }
 
 cleanup() {
 	[ -b /dev/mapper/$DEV_NAME ] && dmsetup remove --retry $DEV_NAME
 	udevadm settle >/dev/null 2>&1
 	scsi_debug_teardown "$DEV"
-	sleep 1
 }
 
 fail()
@@ -79,8 +86,15 @@ add_device() {
 		exit 77
 	fi
 
-	sleep 1
-	DEV=$(grep -l -e scsi_debug /sys/block/*/device/model | cut -f4 -d /)
+	# wait for the block device to appear
+	local _tries=30
+	while [ $_tries -gt 0 ]; do
+		DEV=$(grep -l -e scsi_debug /sys/block/*/device/model 2>/dev/null | cut -f4 -d /)
+		[ -n "$DEV" -a -b "/dev/$DEV" ] && break
+		sleep .1
+		_tries=$((_tries-1))
+	done
+	udevadm settle >/dev/null 2>&1
 
 	DEV="/dev/$DEV"
 	[ -b $DEV ] || fail "Cannot find $DEV."

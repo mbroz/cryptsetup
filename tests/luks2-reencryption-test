@@ -16,6 +16,7 @@ FAST_PBKDF_ARGON="--pbkdf-force-iterations 4 --pbkdf-memory 32 --pbkdf-parallel 
 DEFAULT_ARGON="argon2i"
 
 DEV=""
+SCSI_DEV=""
 OVRDEV="123reenc321"
 DEVBIG="reenc2134"
 DEV_NAME=reenc9768
@@ -130,7 +131,8 @@ remove_mapping()
 	[ -n "$LOOPDEV" ] && losetup -d $LOOPDEV
 	unset LOOPDEV
 	rm -f $IMG $IMG_JSON $IMG_HDR $KEY1 $VKEY1 $VKEY2 $BACKUP_FILE $DEVBIG $DEV_LINK $HEADER_LUKS2_PV $IMG_FS >/dev/null 2>&1
-	scsi_debug_teardown $DEV
+	scsi_debug_teardown $SCSI_DEV
+	SCSI_DEV=""
 }
 
 cleanup_keyring()
@@ -173,7 +175,7 @@ fips_mode()
 }
 
 add_scsi_device() {
-	scsi_debug_teardown $DEV
+	scsi_debug_teardown $SCSI_DEV
 	if [ -d /sys/module/scsi_debug ] ; then
 		echo "Cannot use scsi_debug module (in use or compiled-in), test skipped."
 		exit 77
@@ -184,8 +186,16 @@ add_scsi_device() {
 		exit 77
 	fi
 
-	sleep 1
-	DEV="/dev/"$(grep -l -e scsi_debug /sys/block/*/device/model | cut -f4 -d /)
+	# wait for the block device to appear
+	local _tries=30
+	while [ $_tries -gt 0 ]; do
+		SCSI_DEV="/dev/"$(grep -l -e scsi_debug /sys/block/*/device/model 2>/dev/null | cut -f4 -d /)
+		[ -b "$SCSI_DEV" ] && break
+		sleep .1
+		_tries=$((_tries-1))
+	done
+	udevadm settle >/dev/null 2>&1
+	DEV=$SCSI_DEV
 	[ -b $DEV ] || fail "Cannot find $DEV."
 }
 
@@ -2141,9 +2151,9 @@ $CRYPTSETUP close $DEV_NAME
 $CRYPTSETUP reencrypt $DEV -d $KEY1 -q || fail
 echo $PWD1 | $CRYPTSETUP -q luksAddKey $FAST_PBKDF2 $DEV -S1 -d $KEY1 || fail
 
-echo $PWD3 | $CRYPTSETUP -q luksAddKey $FAST_PBKDF2 $DEV -S2 --unbound --key-size 32 || fail
-echo $PWD3 | $CRYPTSETUP -q luksAddKey $FAST_PBKDF2 $DEV -S22 --unbound --key-size 32 || fail
-echo $PWD3 | $CRYPTSETUP -q luksAddKey $FAST_PBKDF2 $DEV -S23 --unbound --key-size 32 || fail
+echo $PWD3 | $CRYPTSETUP -q luksAddKey $FAST_PBKDF2 $DEV -S2 --unbound --key-size 64 || fail
+echo $PWD3 | $CRYPTSETUP -q luksAddKey $FAST_PBKDF2 $DEV -S22 --unbound --key-size 64 || fail
+echo $PWD3 | $CRYPTSETUP -q luksAddKey $FAST_PBKDF2 $DEV -S23 --unbound --key-size 64 || fail
 
 echo $PWD1 | $CRYPTSETUP reencrypt $DEV -S1 -q || fail
 $CRYPTSETUP open --test-passphrase -d $KEY1 $DEV 2>/dev/null && fail

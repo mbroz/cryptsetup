@@ -69,6 +69,13 @@
 static int _fips_mode = 0;
 static int _fips_mode_kernel = 0;
 
+static const struct crypt_pbkdf_type min_pbkdf2 = {
+	.type = "pbkdf2",
+	.hash = "sha256",
+	.iterations = 1000,
+	.flags = CRYPT_PBKDF_NO_BENCHMARK
+};
+
 static char *DEVICE_1 = NULL;
 static char *DEVICE_2 = NULL;
 static char *DEVICE_3 = NULL;
@@ -875,11 +882,13 @@ static void AddDeviceLuks(void)
 	// format
 	OK_(crypt_init(&cd, DMDIR H_DEVICE_WRONG));
 	params.data_alignment = 0;
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	FAIL_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params), "Not enough space for keyslots material");
 	CRYPT_FREE(cd);
 
 	// test payload_offset = 0 for encrypted device with external header device
 	OK_(crypt_init(&cd, DMDIR H_DEVICE));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	EQ_(crypt_get_data_offset(cd), 0);
 	CRYPT_FREE(cd);
@@ -889,6 +898,7 @@ static void AddDeviceLuks(void)
 
 	// test payload_offset = 0. format() should look up alignment offset from device topology
 	OK_(crypt_init(&cd, DEVICE_2));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	OK_(!(crypt_get_data_offset(cd) > 0));
 	CRYPT_FREE(cd);
@@ -897,6 +907,7 @@ static void AddDeviceLuks(void)
 	params.data_alignment = 0;
 	OK_(crypt_init(&cd, DEVICE_2));
 	OK_(crypt_set_data_offset(cd, OFFSET_8M));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	EQ_(crypt_get_data_offset(cd), OFFSET_8M);
 	CRYPT_FREE(cd);
@@ -912,6 +923,7 @@ static void AddDeviceLuks(void)
 	OK_(crypt_init(&cd, DEVICE_2));
 	FAIL_(crypt_set_data_offset(cd, OFFSET_2M + 1), "Not aligned to 4096"); // must be aligned to 4k
 	OK_(crypt_set_data_offset(cd, OFFSET_2M));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	FAIL_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params), "Alignment not compatible");
 	OK_(crypt_set_data_offset(cd, OFFSET_4M));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
@@ -930,17 +942,20 @@ static void AddDeviceLuks(void)
 
 	// 1 sector less than required
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_WRONG));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	FAIL_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params),	"Device too small");
 	CRYPT_FREE(cd);
 
 	// 0 sectors for encrypted area
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_0S));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	FAIL_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, 0), "Encrypted area too small");
 	CRYPT_FREE(cd);
 
 	// 1 sector for encrypted area
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	EQ_(crypt_get_data_offset(cd), params.data_alignment);
 	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, 0));
@@ -965,6 +980,7 @@ static void AddDeviceLuks(void)
 
 	// generate keyslot material at the end of luks header
 	OK_(crypt_init(&cd, DMDIR H_DEVICE));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	EQ_(crypt_keyslot_add_by_volume_key(cd, 7, key, key_size, passphrase, strlen(passphrase)), 7);
 	EQ_(crypt_activate_by_passphrase(cd, CDEVICE_1, 7, passphrase, strlen(passphrase) ,0), 7);
@@ -988,6 +1004,7 @@ static void AddDeviceLuks(void)
 
 	// test uuid mismatch and _init_by_name_and_header
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, 0));
 	EQ_(0, crypt_header_is_detached(cd));
@@ -995,6 +1012,7 @@ static void AddDeviceLuks(void)
 	params.data_alignment = 0;
 	params.data_device = DEVICE_2;
 	OK_(crypt_init(&cd, DMDIR H_DEVICE));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	CRYPT_FREE(cd);
 	// there we've got uuid mismatch
@@ -1011,6 +1029,7 @@ static void AddDeviceLuks(void)
 	params.data_device = NULL;
 
 	OK_(crypt_init(&cd, DEVICE_2));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 
 	// even with no keyslots defined it can be activated by volume key
@@ -1038,6 +1057,7 @@ static void AddDeviceLuks(void)
 	EQ_(0, pbkdf.max_memory_kb);
 	EQ_(0, pbkdf.parallel_threads);
 	FAIL_(crypt_keyslot_get_pbkdf(cd, 2, &pbkdf), "Keyslot 2 is inactive.");
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 
 	OK_(prepare_keyfile(KEYFILE1, KEY1, strlen(KEY1)));
 	OK_(prepare_keyfile(KEYFILE2, KEY2, strlen(KEY2)));
@@ -1128,6 +1148,7 @@ static void UseTempVolumes(void)
 	// Tepmporary device without keyslot but with on-disk LUKS header
 	OK_(crypt_init(&cd, DEVICE_2));
 	FAIL_(crypt_activate_by_volume_key(cd, CDEVICE_2, NULL, 0, 0), "not yet formatted");
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, "aes", "cbc-essiv:sha256", NULL, NULL, 16, NULL));
 	OK_(crypt_activate_by_volume_key(cd, CDEVICE_2, NULL, 0, 0));
 	GE_(crypt_status(cd, CDEVICE_2), CRYPT_ACTIVE);
@@ -1214,6 +1235,7 @@ static void LuksHeaderRestore(void)
 
 	// invalid headers
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	FAIL_(crypt_header_restore(cd, CRYPT_LUKS1, EVL_HEADER_1), "Header corrupted");
 	FAIL_(crypt_header_restore(cd, CRYPT_LUKS1, EVL_HEADER_2), "Header corrupted");
@@ -1237,6 +1259,7 @@ static void LuksHeaderRestore(void)
 	// volume key_size mismatch
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
 	memcpy(key2, key, key_size / 2);
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key2, key_size / 2, &params));
 	FAIL_(crypt_header_restore(cd, CRYPT_LUKS1, VALID_HEADER), "Volume keysize mismatch");
 	CRYPT_FREE(cd);
@@ -1244,6 +1267,7 @@ static void LuksHeaderRestore(void)
 	// payload offset mismatch
 	params.data_alignment = 8192;
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	FAIL_(crypt_header_restore(cd, CRYPT_LUKS1, VALID_HEADER), "Payload offset mismatch");
 	//_system("dmsetup table;sleep 1",1);
@@ -1308,6 +1332,7 @@ static void LuksHeaderLoad(void)
 	params.data_alignment = 0;
 	params.data_device = DMDIR L_DEVICE_OK;
 	OK_(crypt_init(&cd, DMDIR H_DEVICE));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	CRYPT_FREE(cd);
 	OK_(crypt_init(&cd, DMDIR H_DEVICE));
@@ -1323,6 +1348,7 @@ static void LuksHeaderLoad(void)
 
 	// repeat with init with two devices
 	OK_(crypt_init_data_device(&cd, DMDIR H_DEVICE, DMDIR L_DEVICE_OK));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	CRYPT_FREE(cd);
 	OK_(crypt_init_data_device(&cd, DMDIR H_DEVICE, DMDIR L_DEVICE_OK));
@@ -1352,6 +1378,7 @@ static void LuksHeaderLoad(void)
 	params.data_alignment = 2048;
 	params.data_device = NULL;
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_0S));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	FAIL_(crypt_set_metadata_size(cd, 0x004000, 0x004000), "Wrong context type");
 	OK_(crypt_get_metadata_size(cd, &mdata_size, &keyslots_size));
@@ -1415,6 +1442,7 @@ static void LuksHeaderBackup(void)
 
 	// create LUKS device and backup the header
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, 0));
 	EQ_(crypt_keyslot_add_by_volume_key(cd, 7, key, key_size, passphrase, strlen(passphrase)), 7);
@@ -1500,6 +1528,7 @@ static void ResizeDeviceLuks(void)
 
 	// test header and encrypted payload all in one device
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, 0));
 	OK_(crypt_resize(cd, CDEVICE_1, 42));
@@ -1520,6 +1549,7 @@ static void ResizeDeviceLuks(void)
 	params.data_device = DMDIR L_DEVICE_0S;
 	// test case for external header
 	OK_(crypt_init(&cd, DMDIR H_DEVICE));
+	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
 	OK_(crypt_format(cd, CRYPT_LUKS1, cipher, cipher_mode, NULL, key, key_size, &params));
 	OK_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, 0));
 	OK_(crypt_resize(cd, CDEVICE_1, 666));
@@ -1542,6 +1572,7 @@ static void ResizeDeviceLuks(void)
 
 	/* do not allow resize of other device */
 	OK_(crypt_init(&cd2, DMDIR L_DEVICE_WRONG));
+	OK_(crypt_set_pbkdf_type(cd2, &min_pbkdf2));
 	OK_(crypt_format(cd2, CRYPT_LUKS1, cipher, cipher_mode, crypt_get_uuid(cd), key, key_size, &params));
 	OK_(crypt_activate_by_volume_key(cd2, CDEVICE_2, key, key_size, 0));
 	FAIL_(crypt_resize(cd2, CDEVICE_1, 1), "Device got resized by wrong device context.");
