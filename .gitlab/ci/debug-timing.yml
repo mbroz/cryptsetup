@@ -1,0 +1,86 @@
+# DEBUG ONLY, not for merge.
+.debian-prep:
+  extends:
+    - .fail_if_coredump_generated
+  before_script:
+    - sudo apt-get -y update
+    - >
+      sudo apt-get -y install -y -qq git gcc clang make autoconf automake autopoint
+      pkgconf libtool libtool-bin gettext libssl-dev libdevmapper-dev
+      libpopt-dev uuid-dev libsepol-dev libjson-c-dev libssh-dev libblkid-dev
+      tar libargon2-dev libpwquality-dev sharutils dmsetup jq xxd expect
+      keyutils netcat-openbsd passwd openssh-client sshpass asciidoctor
+      swtpm meson ninja-build python3-jinja2 gperf libcap-dev libtss2-dev
+      libmount-dev swtpm-tools tpm2-tools
+    - sudo apt-get -y build-dep cryptsetup
+    - sudo -E git clean -xdf
+
+.dnf-openssl-backend:
+  variables:
+    DISTRO: cryptsetup-fedora-rawhide
+    PKGS: >-
+      autoconf automake device-mapper-devel gcc gettext-devel json-c-devel
+      libargon2-devel libblkid-devel libpwquality-devel libselinux-devel
+      libssh-devel libtool libuuid-devel make popt-devel
+      libsepol-devel.x86_64 netcat openssh-clients passwd pkgconfig sharutils
+      sshpass tar uuid-devel vim-common device-mapper expect gettext git jq
+      keyutils openssl-devel openssl asciidoctor swtpm meson ninja-build
+      python3-jinja2 gperf libcap-devel tpm2-tss-devel libmount-devel swtpm-tools
+  extends:
+    - .fail_if_coredump_generated
+  before_script:
+    - sudo dnf clean all
+    - (r=3;while ! sudo dnf -y -q install $PKGS ; do ((--r))||exit;sleep 5;echo "Retrying";done)
+    - sudo -E git clean -xdf
+
+.debug-timing-script:
+  stage: test
+  interruptible: true
+  timeout: 3 hours
+  rules:
+    - if: $CI_PROJECT_PATH != "cryptsetup/cryptsetup"
+      when: never
+    - when: always
+  script:
+    - uname -a
+    - nproc
+    - grep -m1 "model name" /proc/cpuinfo || true
+    - grep -m1 -o -w -e aes -e avx2 /proc/cpuinfo | sort -u || true
+    - meson setup build
+    - ninja -C build
+    - sudo rm -f /tmp/cryptsetup-bench.log /tmp/trace-luks2-reencryption-test.log
+    - cd build
+    - sudo -E env CRYPTSETUP_TEST_TRACE=/tmp/trace-luks2-reencryption-test.log meson test --print-errorlogs || true
+    - python3 ../tests/bench-per-test.py meson-logs/testlog.json /tmp/cryptsetup-bench.log || true
+    - python3 ../tests/trace-summary.py /tmp/trace-luks2-reencryption-test.log /tmp/cryptsetup-bench.log 8 || true
+    - sudo cp /tmp/cryptsetup-bench.log /tmp/trace-luks2-reencryption-test.log . || true
+    - sudo xz -T0 cryptsetup-bench.log trace-luks2-reencryption-test.log || true
+    - sudo chmod a+r *.xz meson-logs/testlog.json || true
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - build/cryptsetup-bench.log.xz
+      - build/trace-luks2-reencryption-test.log.xz
+      - build/meson-logs/testlog.json
+
+test-debug-timing-debian:
+  extends:
+    - .debian-prep
+    - .debug-timing-script
+  tags:
+    - libvirt
+    - cryptsetup-debian-unstable
+  variables:
+    DISTRO: cryptsetup-debian-unstable
+    RUN_SSH_PLUGIN_TEST: "0"
+
+test-debug-timing-rawhide:
+  extends:
+    - .dnf-openssl-backend
+    - .debug-timing-script
+  tags:
+    - libvirt
+    - cryptsetup-fedora-rawhide
+  variables:
+    RUN_SSH_PLUGIN_TEST: "0"

@@ -1,5 +1,13 @@
 #!/bin/bash
 
+# DEBUG ONLY: timestamp for every executed command
+if [ -n "$CRYPTSETUP_TEST_TRACE" ]; then
+	exec 9>"$CRYPTSETUP_TEST_TRACE"
+	BASH_XTRACEFD=9
+	PS4='+@${EPOCHREALTIME} ${LINENO}: '
+	set -x
+fi
+
 #PS4='$LINENO:'
 [ -z "$CRYPTSETUP_PATH" ] && CRYPTSETUP_PATH=".."
 CRYPTSETUP=$CRYPTSETUP_PATH/cryptsetup
