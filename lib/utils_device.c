@@ -44,6 +44,11 @@ struct device {
 	size_t alignment;
 	size_t block_size;
 	size_t loop_block_size;
+
+	/* identity of object opened in device_ready(), zero if unknown */
+	dev_t devno; /* block device */
+	dev_t file_dev; /* regular file (also backing file of loop) */
+	ino_t file_ino;
 };
 
 static size_t device_fs_block_size_fd(int fd)
@@ -229,6 +234,14 @@ static int device_ready(struct crypt_device *cd, struct device *device)
 	if (tmp_size > device->block_size)
 		device->block_size = tmp_size;
 
+	/* Store identity of the opened object, the path can be replaced later. */
+	if (S_ISBLK(st.st_mode)) {
+		device->devno = st.st_rdev;
+	} else {
+		device->file_dev = st.st_dev;
+		device->file_ino = st.st_ino;
+	}
+
 	close(devfd);
 	return r;
 }
@@ -263,6 +276,26 @@ static int _open_locked(struct crypt_device *cd, struct device *device, int flag
 
 /*
  * The path can be replaced (rename, symlink) between two opens.
+ * A newly opened object must be the same block device or file
+ * (backing file of a loop device) as stored in device_ready().
+ */
+static int device_verify_stat(const struct device *device, const struct stat *st)
+{
+	if (!device->devno && !device->file_ino)
+		return 0;
+
+	if (S_ISBLK(st->st_mode) && device->devno)
+		return st->st_rdev == device->devno ? 0 : -EINVAL;
+
+	if (S_ISREG(st->st_mode) && device->file_ino)
+		return (st->st_ino == device->file_ino &&
+			st->st_dev == device->file_dev) ? 0 : -EINVAL;
+
+	return -EINVAL;
+}
+
+/*
+ * The path can be replaced (rename, symlink) between two opens.
  * A newly opened fd must refer to the same file or block device
  * as the already cached one.
  */
@@ -271,11 +304,17 @@ static int device_verify_fd(struct crypt_device *cd, struct device *device, int 
 	struct stat st, st_cached;
 	int cached_fd;
 
+	if (fstat(devfd, &st) < 0)
+		return -EINVAL;
+
+	if (device_verify_stat(device, &st))
+		goto err;
+
 	cached_fd = device->ro_dev_fd >= 0 ? device->ro_dev_fd : device->dev_fd;
 	if (cached_fd < 0)
 		return 0;
 
-	if (fstat(devfd, &st) < 0 || fstat(cached_fd, &st_cached) < 0)
+	if (fstat(cached_fd, &st_cached) < 0)
 		return -EINVAL;
 
 	if (S_ISBLK(st.st_mode) && S_ISBLK(st_cached.st_mode)) {
@@ -283,7 +322,7 @@ static int device_verify_fd(struct crypt_device *cd, struct device *device, int 
 			return 0;
 	} else if (st.st_ino == st_cached.st_ino && st.st_dev == st_cached.st_dev)
 		return 0;
-
+err:
 	log_dbg(cd, "Device %s does not match already opened device.", device_path(device));
 	return -EINVAL;
 }
@@ -797,6 +836,12 @@ static int device_info(struct crypt_device *cd,
 		goto out;
 	}
 
+	if (fstat(fd, &st) < 0 || device_verify_stat(device, &st)) {
+		log_dbg(cd, "Device %s does not match already opened device.", device->path);
+		r = -EINVAL;
+		goto out;
+	}
+
 	r = 0;
 	if (S_ISREG(st.st_mode)) {
 		//FIXME: add readonly check
@@ -867,7 +912,8 @@ static int device_internal_prepare(struct crypt_device *cd, struct device *devic
 		device->loop_block_size ?: SECTOR_SIZE);
 
 	/* Keep the loop open, detached on last close. */
-	loop_fd = crypt_loop_attach(&loop_device, device->path, 0, 1, &readonly, device->loop_block_size);
+	loop_fd = crypt_loop_attach(&loop_device, device->path, 0, 1, &readonly, device->loop_block_size,
+				    device->file_dev, device->file_ino);
 	if (loop_fd == -1) {
 		log_err(cd, _("Attaching loopback device failed "
 			"(loop device with autoclear flag is required)."));

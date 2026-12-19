@@ -103,9 +103,11 @@ static char *crypt_loop_get_device(void)
 }
 
 int crypt_loop_attach(char **loop, const char *file, uint64_t offset,
-		      int autoclear, int *readonly, size_t blocksize)
+		      int autoclear, int *readonly, size_t blocksize,
+		      dev_t file_dev, ino_t file_ino)
 {
 	struct loop_config config = {0};
+	struct stat st;
 	char *lo_file_name;
 	int loop_fd = -1, file_fd = -1, r = 1;
 	int fallback = 0;
@@ -118,6 +120,11 @@ int crypt_loop_attach(char **loop, const char *file, uint64_t offset,
 		file_fd = open(file, O_RDONLY);
 	}
 	if (file_fd < 0)
+		goto out;
+
+	/* The path can be replaced, attach only the expected file. */
+	if (file_ino && (fstat(file_fd, &st) < 0 ||
+	    st.st_ino != file_ino || st.st_dev != file_dev))
 		goto out;
 
 	config.fd = file_fd;
