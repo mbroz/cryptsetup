@@ -437,6 +437,17 @@ img_prepare
 img_update_json 'del(.digests."0".digest)'
 img_check_fail
 
+# Digest hash shorter than 160 bits must be rejected (as in LUKS1).
+# The stored digest is valid 20 bytes of PBKDF2-MD5 for the zeroed volume key.
+img_prepare_raw "--volume-key-file /dev/zero"
+img_json_save
+img_update_json '
+	.digests."0".hash = "md5" |
+	.digests."0".iterations = 1000 |
+	.digests."0".salt = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" |
+	.digests."0".digest = "O8jP1N2BbVa+knkDidUMNJBkINU="'
+$CRYPTSETUP open --test-passphrase $CS_PWPARAMS $IMG 2>/dev/null && fail
+
 img_prepare '--reduce-device-size 2M'
 img_update_json '.keyslots."2".area.shift_size = ((.keyslots."2".area.shift_size|tonumber / 2)|tostring)'
 img_check_fail
