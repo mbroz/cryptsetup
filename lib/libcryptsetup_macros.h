@@ -65,6 +65,11 @@
 # define LUKS_STRIPES 4000
 #endif
 
+/* LUKS digest size, also minimal hash output size for PBKDF2 */
+#ifndef LUKS_DIGESTSIZE
+# define LUKS_DIGESTSIZE 20
+#endif
+
 #ifndef LUKS2_OBJECTS_MAX
 # define LUKS2_OBJECTS_MAX 32
 #endif
