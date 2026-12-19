@@ -220,8 +220,6 @@ int INTEGRITY_tag_size(const char *integrity,
 		iv_tag_size = 12;
 	else if (!strcmp(cipher_mode, "ccm-random"))
 		iv_tag_size = 8;
-	else if (!strcmp(cipher_mode, "ctr-random"))
-		iv_tag_size = 16;
 	else if (!strcmp(cipher, "aegis256") && !strcmp(cipher_mode, "random"))
 		iv_tag_size = 32;
 	else if (!strcmp(cipher_mode, "random"))

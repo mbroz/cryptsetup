@@ -734,7 +734,8 @@ static int luks2_keyslot_validate(struct crypt_device *cd, json_object *jobj_key
 		if (!crypt_is_cipher_valid(json_object_get_string(jobj1)))
 			return -EINVAL;
 
-		if (crypt_is_cipher_multikey(json_object_get_string(jobj1)))
+		if (crypt_is_cipher_multikey(json_object_get_string(jobj1)) ||
+		    crypt_is_cipher_mode_unsupported(json_object_get_string(jobj1)))
 			return -EINVAL;
 
 		if (json_object_get_int(jobj2) < LUKS2_MIN_KEYSLOT_KEY_BYTES)

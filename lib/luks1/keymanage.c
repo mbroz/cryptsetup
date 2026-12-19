@@ -557,7 +557,8 @@ static int _check_and_convert_hdr(const struct device *device,
 	if (snprintf(cipher_spec, sizeof(cipher_spec), "%s-%s", hdr->cipherName, hdr->cipherMode) < 0)
 		r = -EINVAL;
 	else if (!crypt_is_cipher_valid(cipher_spec) ||
-		 crypt_is_cipher_multikey(cipher_spec)) {
+		 crypt_is_cipher_multikey(cipher_spec) ||
+		 crypt_is_cipher_mode_unsupported(cipher_spec)) {
 		log_err(ctx, _("LUKS cipher mode %s is invalid."), hdr->cipherMode);
 		r = -EINVAL;
 	}
