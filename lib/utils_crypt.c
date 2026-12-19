@@ -404,6 +404,8 @@ static const char *unsupported_cipher_modes[] = {
 	"ctr",
 	"xctr",
 	"ecb",
+	"cfb1",
+	"cfb8",
 	NULL
 };
 
