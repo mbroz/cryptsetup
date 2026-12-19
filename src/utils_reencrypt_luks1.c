@@ -567,6 +567,12 @@ static int backup_fake_header(struct reenc_ctx *rc)
 {
 	struct crypt_device *cd_new = NULL;
 	struct crypt_params_luks1 params = {0};
+	/* Fake header uses empty passphrase, minimal PBKDF2 cost is enough */
+	struct crypt_pbkdf_type pbkdf = {
+		.type = CRYPT_KDF_PBKDF2,
+		.iterations = 1000,
+		.flags = CRYPT_PBKDF_NO_BENCHMARK
+	};
 	char cipher [MAX_CIPHER_LEN], cipher_mode[MAX_CIPHER_LEN];
 	const char *header_file_fake;
 	int r;
@@ -598,6 +604,11 @@ static int backup_fake_header(struct reenc_ctx *rc)
 	r = crypt_init(&cd_new, header_file_fake);
 	if (r < 0)
 		return r;
+
+	pbkdf.hash = params.hash;
+	r = crypt_set_pbkdf_type(cd_new, &pbkdf);
+	if (r < 0)
+		goto out;
 
 	r = crypt_format(cd_new, CRYPT_LUKS1, "cipher_null", "ecb",
 			 NO_UUID, NULL, ARG_UINT32(OPT_KEY_SIZE_ID) / 8, &params);
