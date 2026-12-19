@@ -387,7 +387,11 @@ add_scsi_device() {
 
 	sleep 1
 	DEV="/dev/"$(grep -l -e scsi_debug /sys/block/*/device/model | cut -f4 -d /)
-	[ -b $DEV ] || return 1
+	if [ ! -b $DEV ] ; then
+		# module loaded, but no device (e.g. no zoned device support in kernel)
+		rmmod scsi_debug >/dev/null 2>&1
+		return 1
+	fi
 	return 0
 }
 
