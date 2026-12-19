@@ -865,6 +865,14 @@ static int hdr_validate_segments(struct crypt_device *cd, json_object *hdr_jobj)
 		    hdr_validate_crypt_segment(cd, val, key, jobj_digests, size))
 			return 1;
 
+		/* linear segment must not contain encryption or integrity */
+		if (!strcmp(json_object_get_string(jobj_type), "linear") &&
+		    (json_object_object_get_ex(val, "encryption", NULL) ||
+		     json_object_object_get_ex(val, "integrity", NULL))) {
+			log_dbg(cd, "Illegal field in linear segment %s.", key);
+			return 1;
+		}
+
 		/* opal */
 		if (!strncmp(json_object_get_string(jobj_type), "hw-opal", 7)) {
 			if (!size) {
