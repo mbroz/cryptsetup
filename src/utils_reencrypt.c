@@ -72,6 +72,33 @@ static int set_keyslot_params(struct crypt_device *cd, int keyslot)
 	return crypt_set_pbkdf_type(cd, &pbkdf);
 }
 
+/*
+ * No new keyslot is created here, context PBKDF is used only for
+ * the reencryption verification digest. Do not run PBKDF benchmark for it
+ * (as in reencryption initialization, see set_keyslot_params).
+ */
+static int set_digest_pbkdf_params(struct crypt_device *cd)
+{
+	struct crypt_pbkdf_type pbkdf;
+	int i;
+
+	/* if requested any of those just reinitialize context pbkdf */
+	if (set_pbkdf || ARG_SET(OPT_HASH_ID) || ARG_SET(OPT_PBKDF_FORCE_ITERATIONS_ID) ||
+	    ARG_SET(OPT_ITER_TIME_ID))
+		return set_pbkdf_params(cd, CRYPT_LUKS2);
+
+	for (i = 0; i < crypt_keyslot_max(CRYPT_LUKS2); i++) {
+		if (crypt_keyslot_get_pbkdf(cd, i, &pbkdf))
+			continue;
+
+		pbkdf.flags |= CRYPT_PBKDF_NO_BENCHMARK;
+
+		return crypt_set_pbkdf_type(cd, &pbkdf);
+	}
+
+	return 0;
+}
+
 static int get_active_device_name(struct crypt_device *cd,
 	const char *data_device,
 	char **r_active_name)
@@ -472,6 +499,10 @@ static int reencrypt_luks2_load(struct crypt_device *cd, const char *data_device
 		r = reencrypt_multi_key_unlock(cd, &params, &kc, &kc2);
 	else
 		r = reencrypt_single_key_unlock(cd, &params, &kc);
+	if (r < 0)
+		goto out;
+
+	r = set_digest_pbkdf_params(cd);
 	if (r < 0)
 		goto out;
 
@@ -1005,9 +1036,11 @@ static int decrypt_luks2_datashift_init(struct crypt_device **cd,
 
 	remove_header = false;
 
-	r = crypt_reencrypt_init_by_keyslot_context(*cd, active_name, kc, NULL,
-						    ARG_INT32(OPT_KEY_SLOT_ID),
-						    CRYPT_ANY_SLOT, NULL, NULL, &params);
+	r = set_digest_pbkdf_params(*cd);
+	if (r >= 0)
+		r = crypt_reencrypt_init_by_keyslot_context(*cd, active_name, kc, NULL,
+							    ARG_INT32(OPT_KEY_SLOT_ID),
+							    CRYPT_ANY_SLOT, NULL, NULL, &params);
 
 	if (r < 0 && crypt_reencrypt_status(*cd, NULL) == CRYPT_REENCRYPT_NONE) {
 		/* if restore is successful we can remove header backup */
@@ -1059,6 +1092,10 @@ static int decrypt_luks2_init(struct crypt_device *cd, const char *data_device)
 	_set_reencryption_flags(&params.flags);
 
 	r = reencrypt_single_key_unlock(cd, &params, &kc);
+	if (r < 0)
+		goto out;
+
+	r = set_digest_pbkdf_params(cd);
 	if (r < 0)
 		goto out;
 
