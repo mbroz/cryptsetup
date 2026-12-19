@@ -1,0 +1,75 @@
+#!/bin/bash
+# DEBUG ONLY, not for merge.
+# Prints scsi_debug module state on the CI runner.
+# $1 = "env"   : print tools and kernel info
+# $1 = "state" : print module state, $2 is a label
+# $1 = "cycle" : check modprobe --dry-run and a load/unload cycle with visible errors
+
+state()
+{
+	echo "--- scsi_debug state: $1"
+	if [ -d /sys/module/scsi_debug ] ; then
+		echo "/sys/module/scsi_debug exists"
+		echo "refcnt: $(cat /sys/module/scsi_debug/refcnt 2>&1)"
+		echo "initstate: $(cat /sys/module/scsi_debug/initstate 2>&1)"
+		echo "holders: $(ls /sys/module/scsi_debug/holders 2>&1)"
+	else
+		echo "/sys/module/scsi_debug does not exist"
+	fi
+	echo "lsmod: $(lsmod | grep scsi_debug)"
+	for m in /sys/block/*/device/model; do
+		[ -e "$m" ] || continue
+		d=$(echo $m | cut -f4 -d /)
+		echo "block $d model: $(cat $m) node: $(ls -l /dev/$d 2>&1)"
+		echo "block $d holders: $(ls /sys/block/$d/holders 2>&1)"
+	done
+	echo "dm devices: $(dmsetup ls 2>&1)"
+	echo "---"
+}
+
+case "$1" in
+env)
+	echo "--- environment"
+	uname -a
+	cat /etc/alpine-release 2>&1
+	echo "modprobe: $(command -v modprobe) -> $(readlink -f $(command -v modprobe))"
+	echo "rmmod: $(command -v rmmod) -> $(readlink -f $(command -v rmmod))"
+	modprobe --version 2>&1 | head -n 2
+	apk info -e kmod busybox 2>&1
+	apk info -v 2>/dev/null | grep -e "^kmod" -e "^busybox" -e "^eudev" -e "^linux-"
+	echo "builtin: $(grep scsi_debug /lib/modules/$(uname -r)/modules.builtin 2>&1)"
+	echo "module file: $(find /lib/modules/$(uname -r) -name 'scsi_debug*' 2>&1)"
+	echo "modprobe.d/modules-load: $(grep -r scsi_debug /etc/modprobe.d /etc/modules /etc/modules-load.d /lib/modprobe.d 2>&1)"
+	echo "uptime: $(cat /proc/uptime)"
+	echo "udev: $(ps ax 2>/dev/null | grep -e udevd -e mdev | grep -v grep)"
+	echo "---"
+	;;
+state)
+	state "$2"
+	;;
+cycle)
+	state "before dry-run"
+	modprobe --dry-run scsi_debug
+	echo "modprobe --dry-run scsi_debug exit code: $?"
+	state "after dry-run"
+	if [ -d /sys/module/scsi_debug ] ; then
+		rmmod scsi_debug
+		echo "rmmod exit code: $?"
+		state "after rmmod of preloaded module"
+	fi
+	modprobe scsi_debug dev_size_mb=16 delay=0
+	echo "modprobe scsi_debug exit code: $?"
+	state "after modprobe, no wait"
+	sleep 1
+	state "after modprobe, 1 second"
+	_tries=0
+	while [ -d /sys/module/scsi_debug -a $_tries -lt 30 ]; do
+		rmmod scsi_debug
+		echo "rmmod try $_tries exit code: $? refcnt: $(cat /sys/module/scsi_debug/refcnt 2>/dev/null)"
+		[ -d /sys/module/scsi_debug ] && sleep .1
+		_tries=$((_tries+1))
+	done
+	state "after rmmod loop"
+	;;
+esac
+exit 0
