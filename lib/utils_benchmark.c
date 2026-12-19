@@ -7,6 +7,8 @@
  */
 
 #include <stdlib.h>
+#include <stdio.h>
+#include <time.h>
 #include <errno.h>
 
 #include "internal.h"
@@ -90,6 +92,29 @@ int crypt_benchmark_pbkdf(struct crypt_device *cd,
 	int (*progress)(uint32_t time_ms, void *usrptr),
 	void *usrptr)
 {
+	/* DEBUG ONLY: log every PBKDF benchmark run */
+	{
+		FILE *bf = fopen("/tmp/cryptsetup-bench.log", "a");
+		FILE *cf = fopen("/proc/self/cmdline", "r");
+		struct timespec ts = {};
+		char cl[1024];
+		size_t n = 0, k;
+
+		clock_gettime(CLOCK_REALTIME, &ts);
+		if (cf) {
+			n = fread(cl, 1, sizeof(cl) - 1, cf);
+			fclose(cf);
+		}
+		for (k = 0; k < n; k++)
+			if (!cl[k])
+				cl[k] = ' ';
+		cl[n] = 0;
+		if (bf) {
+			fprintf(bf, "%lld.%06ld BENCH %s vk=%zu | %s\n", (long long)ts.tv_sec,
+				ts.tv_nsec / 1000, pbkdf ? pbkdf->type : "?", volume_key_size, cl);
+			fclose(bf);
+		}
+	}
 	int r, priority;
 	const char *kdf_opt;
 	uint32_t memory_kb;
