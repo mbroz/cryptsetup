@@ -3423,6 +3423,10 @@ int dm_uuid_cmp(const char *dm_uuid, const char *hdr_uuid)
 		j++;
 	}
 
+	/* header UUID must match the whole UUID part of DM UUID */
+	if (str[j] && str[j] != '-')
+		return -EINVAL;
+
 	return 0;
 }
 
