@@ -4242,6 +4242,27 @@ static int reencrypt_wipe_unused_device_area(struct crypt_device *cd,
 	if (rh->jobj_segment_moved && rh->mode == CRYPT_REENCRYPT_ENCRYPT) {
 		offset = json_segment_get_offset(rh->jobj_segment_moved, 0);
 		length = json_segment_get_size(rh->jobj_segment_moved, 0);
+
+		/*
+		 * The moved segment covers only the data it holds, which may be less
+		 * than one data shift. The area reserved for it at the end of the device
+		 * is larger in that case and its remainder still carries the original
+		 * plaintext. Wipe one data shift from the segment start instead, but
+		 * never beyond the end of the data device.
+		 */
+		if (length < data_shift_value(&rh->rp)) {
+			r = device_size(crypt_data_device(cd), &dev_size);
+			if (r < 0)
+				return r;
+
+			if (dev_size <= offset)
+				return -EINVAL;
+
+			length = data_shift_value(&rh->rp);
+			if (length > dev_size - offset)
+				length = dev_size - offset;
+		}
+
 		log_dbg(cd, "Wiping %" PRIu64 " bytes of backup segment data at offset %" PRIu64,
 			length, offset);
 		r = crypt_wipe_device(cd, crypt_data_device(cd), CRYPT_WIPE_RANDOM,
