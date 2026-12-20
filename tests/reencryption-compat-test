@@ -27,6 +27,8 @@ PWD3="1-9Qu5Ejfnqv"
 
 LUKS1_DECRYPT_UUID=d238e48a-0ed3-4169-b841-f26b44693134
 LUKS1_DECRYPT="LUKS-$LUKS1_DECRYPT_UUID"
+LUKS1_BAD_UUID_DIR="LUKS-x"
+LUKS1_BAD_UUID="reenc-bad-uuid"
 
 MNT_DIR=./mnt_luks
 START_DIR=$(pwd)
@@ -61,6 +63,8 @@ remove_mapping()
 	[ -b /dev/mapper/$DEV_NAME ] && dmsetup remove --retry $DEV_NAME
 	[ ! -z "$LOOPDEV1" ] && losetup -d $LOOPDEV1 >/dev/null 2>&1
 	rm -f $IMG $IMG_HDR $ORIG_IMG $KEY1 $HEADER_LUKS2_PV $DEV_LINK $LUKS1_DECRYPT.{org\|new\|log} >/dev/null 2>&1
+	rm -f $LUKS1_BAD_UUID.org $LUKS1_BAD_UUID.new $LUKS1_BAD_UUID.log >/dev/null 2>&1
+	rmdir $LUKS1_BAD_UUID_DIR >/dev/null 2>&1
 	umount $MNT_DIR > /dev/null 2>&1
 	rmdir $MNT_DIR > /dev/null 2>&1
 	LOOPDEV1=""
@@ -541,6 +545,26 @@ test -f $LUKS1_DECRYPT.org && fail
 test -f $LUKS1_DECRYPT.new && fail
 test -f $LUKS1_DECRYPT.log && fail
 fi # if ! fips_mode
+
+# Temporary file names contain header UUID, here LUKS-x/../reenc-bad-uuid.[org|new|log]
+echo "[15] Reject LUKS1 header with invalid UUID"
+prepare 8192
+echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks1 $FAST_PBKDF $LOOPDEV1 || fail
+mkdir $LUKS1_BAD_UUID_DIR || fail
+echo -n "data" > $LUKS1_BAD_UUID.org
+echo -n -e "x/../$LUKS1_BAD_UUID\0" | dd of=$LOOPDEV1 bs=1 seek=168 conv=notrunc >/dev/null 2>&1 || fail
+echo $PWD2 | $REENC $LOOPDEV1 -q $FAST_PBKDF 2>/dev/null && fail
+[ "$(cat $LUKS1_BAD_UUID.org 2>/dev/null)" = "data" ] || fail
+echo $PWD1 | $REENC $LOOPDEV1 -q --decrypt 2>/dev/null && fail
+[ "$(cat $LUKS1_BAD_UUID.org 2>/dev/null)" = "data" ] || fail
+test -f $LUKS1_BAD_UUID.new && fail
+test -f $LUKS1_BAD_UUID.log && fail
+$CRYPTSETUP isLuks --type luks1 $LOOPDEV1 || fail
+# the same UUID in header marked as reencryption in progress
+echo -n -e "LUKS\xde\xad" | dd of=$LOOPDEV1 bs=1 conv=notrunc >/dev/null 2>&1 || fail
+$REENC $LOOPDEV1 -q $FAST_PBKDF </dev/null 2>/dev/null && fail
+[ "$(cat $LUKS1_BAD_UUID.org 2>/dev/null)" = "data" ] || fail
+test -f $LUKS1_BAD_UUID.log && fail
 
 remove_mapping
 exit 0
