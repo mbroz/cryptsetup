@@ -2294,6 +2294,9 @@ static int reencrypt_swap_backing_device(struct crypt_device *cd, const char *na
 	if (!r) {
 		log_dbg(cd, "Resuming device %s", name);
 		r = dm_resume_device(cd, name, DM_SUSPEND_SKIP_LOCKFS | DM_SUSPEND_NOFLUSH);
+		/* The inactive table holds the overlay device open. */
+		if (r)
+			(void)dm_clear_device(cd, name);
 	}
 
 out:
