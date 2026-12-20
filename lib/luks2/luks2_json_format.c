@@ -298,7 +298,7 @@ int LUKS2_generate_hdr(
 	else if (opal_key_size && cipher_spec)
 		jobj_segment = json_segment_create_opal_crypt(data_offset, &device_size_bytes,
 							      opal_segment_number, opal_key_size, 0,
-							      cipher_spec, integrity,
+							      cipher_spec, integrity, integrity_key_size,
 							      sector_size, 0);
 	else
 		jobj_segment = json_segment_create_opal(data_offset, &device_size_bytes,

@@ -304,8 +304,8 @@ json_object *json_segment_create_opal(uint64_t offset, const uint64_t *length,
 json_object *json_segment_create_opal_crypt(uint64_t offset, const uint64_t *length,
 					    uint32_t segment_number, uint32_t key_size,
 					    uint64_t iv_offset, const char *cipher,
-					    const char *integrity, uint32_t sector_size,
-					    unsigned reencryption);
+					    const char *integrity, uint32_t integrity_key_size,
+					    uint32_t sector_size, unsigned reencryption);
 int json_segments_segment_in_reencrypt(json_object *jobj_segments);
 bool json_segment_cmp(json_object *jobj_segment_1, json_object *jobj_segment_2);
 bool json_segment_contains_flag(json_object *jobj_segment, const char *flag_str, size_t len);

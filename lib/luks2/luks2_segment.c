@@ -343,8 +343,8 @@ json_object *json_segment_create_opal(uint64_t offset, const uint64_t *length,
 json_object *json_segment_create_opal_crypt(uint64_t offset, const uint64_t *length,
 					    uint32_t segment_number, uint32_t key_size,
 					    uint64_t iv_offset, const char *cipher,
-					    const char *integrity, uint32_t sector_size,
-					    unsigned reencryption)
+					    const char *integrity, uint32_t integrity_key_size,
+					    uint32_t sector_size, unsigned reencryption)
 {
 	json_object *jobj = _segment_create_generic("hw-opal-crypt", offset, length);
 	if (!jobj)
@@ -352,7 +352,7 @@ json_object *json_segment_create_opal_crypt(uint64_t offset, const uint64_t *len
 
 	json_add_opal_fields(jobj, length, segment_number, key_size);
 
-	if (json_add_crypt_fields(jobj, iv_offset, cipher, integrity, 0, sector_size, reencryption))
+	if (json_add_crypt_fields(jobj, iv_offset, cipher, integrity, integrity_key_size, sector_size, reencryption))
 		return jobj;
 
 	json_object_put(jobj);
