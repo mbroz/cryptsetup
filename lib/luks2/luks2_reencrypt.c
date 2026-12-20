@@ -1283,7 +1283,7 @@ static int reencrypt_context_init(struct crypt_device *cd,
 	return rh->length < 512 ? -EINVAL : 0;
 }
 
-static size_t reencrypt_buffer_length(struct luks2_reencrypt *rh)
+static uint64_t reencrypt_buffer_length(struct luks2_reencrypt *rh)
 {
 	if (rh->rp.type == REENC_PROTECTION_DATASHIFT)
 		return data_shift_value(&rh->rp);
@@ -1298,6 +1298,7 @@ static int reencrypt_load_clean(struct crypt_device *cd,
 	struct luks2_reencrypt **rh)
 {
 	int r;
+	uint64_t buffer_length;
 	struct luks2_reencrypt *tmp = crypt_zalloc(sizeof (*tmp));
 
 	if (!tmp)
@@ -1309,8 +1310,16 @@ static int reencrypt_load_clean(struct crypt_device *cd,
 	if (r)
 		goto err;
 
+	/* Data shift size is 64bit, it must not be truncated on 32bit systems. */
+	buffer_length = reencrypt_buffer_length(tmp);
+	if (buffer_length > SIZE_MAX) {
+		log_dbg(cd, "Reencryption buffer length %" PRIu64 " is too large.", buffer_length);
+		r = -ENOMEM;
+		goto err;
+	}
+
 	if (posix_memalign(&tmp->reenc_buffer, device_alignment(crypt_data_device(cd)),
-			   reencrypt_buffer_length(tmp))) {
+			   buffer_length)) {
 		r = -ENOMEM;
 		goto err;
 	}
@@ -2820,6 +2829,11 @@ static int reencrypt_verify_datashift_params(struct crypt_device *cd,
 
 	if (!params->data_shift)
 		return -EINVAL;
+	/* Reencryption buffer is allocated for the whole data shift size. */
+	if (params->data_shift > (SIZE_MAX >> SECTOR_SHIFT)) {
+		log_err(cd, _("Data shift value is too large."));
+		return -EINVAL;
+	}
 	if (MISALIGNED(params->data_shift, sector_size >> SECTOR_SHIFT)) {
 		log_err(cd, _("Data shift value is not aligned to encryption sector size (%" PRIu32 " bytes)."),
 			sector_size);
