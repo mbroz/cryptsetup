@@ -2246,6 +2246,12 @@ static int _encrypt(struct crypt_device *cd, const char *type, enum device_statu
 		return -EINVAL;
 	}
 
+	if (dev_st == DEVICE_LUKS1_UNUSABLE) {
+		log_err(_("Device %s is already in LUKS reencryption. Aborting operation."),
+			uuid_or_device(ARG_STR(OPT_HEADER_ID) ?: action_argv[0]));
+		return -EINVAL;
+	}
+
 	if (dev_st == DEVICE_NOT_LUKS &&
 	    (!ARG_SET(OPT_HEADER_ID) || !stat(ARG_STR(OPT_HEADER_ID), &st))) {
 		device_ptr = ARG_SET(OPT_HEADER_ID) ? ARG_STR(OPT_HEADER_ID) : action_argv[0];
@@ -2282,7 +2288,7 @@ static int _encrypt(struct crypt_device *cd, const char *type, enum device_statu
 	if (!type)
 		type = crypt_get_default_type();
 
-	if (dev_st == DEVICE_LUKS1_UNUSABLE || isLUKS1(type)) {
+	if (isLUKS1(type)) {
 		r = reencrypt_is_header_detached(ARG_STR(OPT_HEADER_ID), action_argv[0]);
 		if (r < 0)
 			return r;

@@ -515,6 +515,24 @@ echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks1 --header $IMG_HDR $FAST_PBKD
 echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --new --type luks1 --header $IMG_HDR  2>/dev/null && fail
 echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --new --type luks2 --header $IMG_HDR  2>/dev/null && fail
 
+#data device or header is marked as LUKS1 reencryption in progress
+wipe_dev $LOOPDEV1
+rm -f $IMG_HDR
+echo -n -e "LUKS\xde\xad\x00\x01" | dd of=$LOOPDEV1 bs=1 conv=notrunc >/dev/null 2>&1 || fail
+echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --new --reduce-device-size 4096S 2>/dev/null && fail
+echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --new --type luks1 --reduce-device-size 1024S 2>/dev/null && fail
+echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --new --type luks2 --reduce-device-size 4096S 2>/dev/null && fail
+echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --new --header $IMG_HDR  2>/dev/null && fail
+test -f $IMG_HDR && fail
+wipe_dev $LOOPDEV1
+dd if=/dev/zero of=$IMG_HDR bs=1M count=4 >/dev/null 2>&1
+echo -n -e "LUKS\xde\xad\x00\x01" | dd of=$IMG_HDR bs=1 conv=notrunc >/dev/null 2>&1 || fail
+echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --new --header $IMG_HDR  2>/dev/null && fail
+echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --new --type luks1 --header $IMG_HDR  2>/dev/null && fail
+echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --new --type luks2 --header $IMG_HDR  2>/dev/null && fail
+$CRYPTSETUP isLuks $LOOPDEV1 && fail
+$CRYPTSETUP isLuks $IMG_HDR && fail
+
 check_blkid
 if [ "$HAVE_BLKID" -gt 0 ]; then
 	echo "[13] Prevent nested encryption of broken LUKS device"
