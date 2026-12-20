@@ -3282,6 +3282,12 @@ int dm_resume_and_reinstate_key(struct crypt_device *cd, const char *name,
 	}
 	if (!_dm_message(name, msg) ||
 	    _dm_resume_device(name, 0)) {
+		/*
+		 * The device remains suspended, do not keep the key there.
+		 * Wrapped keys are not wiped, the same as in suspend.
+		 */
+		if (!crypt_cipher_wrapped_key(crypt_get_cipher(cd), crypt_get_cipher_mode(cd)))
+			(void)_dm_message(name, "key wipe");
 		r = -EINVAL;
 		goto out;
 	}
