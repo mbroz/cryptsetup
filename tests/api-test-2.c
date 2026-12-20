@@ -58,6 +58,7 @@ typedef int32_t key_serial_t;
 #define IMAGE_EMPTY_SMALL_2 "empty_small2.img"
 #define IMAGE_RESIZE_FILE "resize_file.img"
 #define IMAGE_RESIZE_FILE2 "resize_file2.img"
+#define DEVICE_LINK "device_link"
 #define IMAGE_PV_LUKS2_SEC "blkid-luks2-pv.img"
 
 #define KEYFILE1 "key1.file"
@@ -622,6 +623,7 @@ static void _cleanup(void)
 	remove(IMAGE_EMPTY_SMALL_2);
 	remove(IMAGE_RESIZE_FILE);
 	remove(IMAGE_RESIZE_FILE2);
+	remove(DEVICE_LINK);
 
 	_remove_keyfiles();
 
@@ -777,6 +779,28 @@ static void UseLuks2Device(void)
 	FAIL_(crypt_activate_by_volume_key(cd, CDEVICE_1, key, key_size, 0), "key mismatch");
 	CRYPT_FREE(cd);
 	key[1] = ~key[1];
+
+	// symlink changed to another block device after load
+	OK_(symlink(DEVICE_1, DEVICE_LINK));
+	OK_(crypt_init(&cd, DEVICE_LINK));
+	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(remove(DEVICE_LINK));
+	OK_(symlink(DEVICE_2, DEVICE_LINK));
+	FAIL_(crypt_activate_by_passphrase(cd, CDEVICE_1, CRYPT_ANY_SLOT, KEY1, strlen(KEY1), 0), "device replaced");
+	EQ_(crypt_status(cd, CDEVICE_1), CRYPT_INACTIVE);
+	CRYPT_FREE(cd);
+	OK_(remove(DEVICE_LINK));
+
+	// symlink changed to another file after load (loop device is attached in activation)
+	OK_(symlink(IMAGE1, DEVICE_LINK));
+	OK_(crypt_init(&cd, DEVICE_LINK));
+	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+	OK_(remove(DEVICE_LINK));
+	OK_(symlink(IMAGE_EMPTY, DEVICE_LINK));
+	FAIL_(crypt_activate_by_passphrase(cd, CDEVICE_1, CRYPT_ANY_SLOT, KEY1, strlen(KEY1), 0), "file replaced");
+	EQ_(crypt_status(cd, CDEVICE_1), CRYPT_INACTIVE);
+	CRYPT_FREE(cd);
+	OK_(remove(DEVICE_LINK));
 
 #if KERNEL_KEYRING
 	OK_(crypt_init(&cd, DEVICE_1));
