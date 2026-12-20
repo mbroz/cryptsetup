@@ -6603,6 +6603,11 @@ int crypt_get_hw_opal_locking_ranges_by_keyslot_context(struct crypt_device *cd,
 	if (r < 0)
 		return -EINVAL;
 
+	/* Do not send OPAL key to device with detached header only. */
+	r = _check_header_data_overlap(cd, device_path(crypt_data_device(cd)));
+	if (r < 0)
+		return r;
+
 	r = kc->get_luks2_volume_key(cd, kc, keyslot, &vk);
 	if (r < 0)
 		return r;
