@@ -1285,8 +1285,7 @@ static int hdr_update_copy_for_rollback(struct crypt_device *cd, struct luks2_hd
 	return json_object_copy(hdr->jobj, jobj_copy) ? -ENOMEM : 0;
 }
 
-/* FIXME: should we expose do_recovery parameter explicitly? */
-int LUKS2_hdr_read(struct crypt_device *cd, struct luks2_hdr *hdr, int repair)
+int LUKS2_hdr_read(struct crypt_device *cd, struct luks2_hdr *hdr, int recovery, int repair)
 {
 	int r;
 
@@ -1297,7 +1296,7 @@ int LUKS2_hdr_read(struct crypt_device *cd, struct luks2_hdr *hdr, int repair)
 		return r;
 	}
 
-	r = LUKS2_disk_hdr_read(cd, hdr, crypt_metadata_device(cd), 1, !repair);
+	r = LUKS2_disk_hdr_read(cd, hdr, crypt_metadata_device(cd), recovery, !repair);
 	if (r == -EAGAIN) {
 		/* unlikely: auto-recovery is required and failed due to read lock being held */
 		device_read_unlock(cd, crypt_metadata_device(cd));
@@ -1310,7 +1309,7 @@ int LUKS2_hdr_read(struct crypt_device *cd, struct luks2_hdr *hdr, int repair)
 			return r;
 		}
 
-		r = LUKS2_disk_hdr_read(cd, hdr, crypt_metadata_device(cd), 1, !repair);
+		r = LUKS2_disk_hdr_read(cd, hdr, crypt_metadata_device(cd), recovery, !repair);
 
 		device_write_unlock(cd, crypt_metadata_device(cd));
 	} else
@@ -1581,7 +1580,7 @@ int LUKS2_hdr_restore(struct crypt_device *cd, struct luks2_hdr *hdr, struct dev
 		goto out;
 	}
 
-	r = LUKS2_hdr_read(cd, &tmp_hdr, 0);
+	r = LUKS2_hdr_read(cd, &tmp_hdr, 1, 0);
 	if (r == 0) {
 		log_dbg(cd, "Device %s already contains LUKS2 header, checking UUID and requirements.", device_path(device));
 		LUKS2_config_get_requirements(cd, &tmp_hdr, &reqs);

@@ -775,7 +775,7 @@ struct crypt_pbkdf_type *crypt_get_pbkdf(struct crypt_device *cd)
 /*
  * crypt_load() helpers
  */
-static int _crypt_load_luks2(struct crypt_device *cd, int reload, int repair)
+static int _crypt_load_luks2(struct crypt_device *cd, int reload, int recovery, int repair)
 {
 	int r;
 	char *type = NULL;
@@ -783,7 +783,7 @@ static int _crypt_load_luks2(struct crypt_device *cd, int reload, int repair)
 
 	log_dbg(cd, "%soading LUKS2 header (repair %sabled).", reload ? "Rel" : "L", repair ? "en" : "dis");
 
-	r = LUKS2_hdr_read(cd, &hdr2, repair);
+	r = LUKS2_hdr_read(cd, &hdr2, recovery, repair);
 	if (r)
 		return r;
 
@@ -835,7 +835,7 @@ static void _luks2_rollback(struct crypt_device *cd)
 }
 
 static int _crypt_load_luks(struct crypt_device *cd, const char *requested_type,
-			    bool quiet, bool repair)
+			    bool quiet, bool recovery, bool repair)
 {
 	char *cipher_spec;
 	struct luks_phdr hdr = {};
@@ -909,7 +909,7 @@ static int _crypt_load_luks(struct crypt_device *cd, const char *requested_type,
 		 * for LUKS2 requirements and decide if it's safe to
 		 * perform repair.
 		 */
-		r =  _crypt_load_luks2(cd, cd->type != NULL, repair);
+		r =  _crypt_load_luks2(cd, cd->type != NULL, recovery, repair);
 		if (!r)
 			device_set_block_size(crypt_data_device(cd), LUKS2_get_sector_size(&cd->u.luks2.hdr));
 		else if (!quiet)
@@ -1186,7 +1186,7 @@ int crypt_load(struct crypt_device *cd,
 			return -EINVAL;
 		}
 
-		r = _crypt_load_luks(cd, requested_type, true, false);
+		r = _crypt_load_luks(cd, requested_type, true, true, false);
 	} else if (isVERITY(requested_type)) {
 		if (cd->type && !isVERITY(cd->type)) {
 			log_dbg(cd, "Context is already initialized to type %s", cd->type);
@@ -1423,7 +1423,12 @@ static int _init_by_name_crypt(struct crypt_device *cd, const char *name)
 		cd->u.loopaes.key_size = crypt_volume_key_length(tgt->u.crypt.vk) / key_nums;
 	} else if (isLUKS1(cd->type) || isLUKS2(cd->type)) {
 		if (crypt_metadata_device(cd)) {
-			r = _crypt_load_luks(cd, cd->type, true, false);
+			/*
+			 * The device can contain a LUKS2 header that does not
+			 * belong to the active device (detached header in use).
+			 * Never run LUKS2 header auto-recovery here.
+			 */
+			r = _crypt_load_luks(cd, cd->type, true, false, false);
 			if (r < 0) {
 				log_dbg(cd, "LUKS device header does not match active device.");
 				crypt_set_null_type(cd);
@@ -3349,7 +3354,7 @@ int crypt_repair(struct crypt_device *cd,
 		return -EINVAL;
 
 	/* Load with repair */
-	r = _crypt_load_luks(cd, requested_type, false, true);
+	r = _crypt_load_luks(cd, requested_type, false, true, true);
 	if (r < 0)
 		return r;
 
@@ -4222,7 +4227,7 @@ int crypt_header_backup(struct crypt_device *cd,
 		return -EINVAL;
 
 	/* Load with repair */
-	r = _crypt_load_luks(cd, requested_type, false, false);
+	r = _crypt_load_luks(cd, requested_type, false, true, false);
 	if (r < 0)
 		return r;
 
@@ -4286,14 +4291,14 @@ int crypt_header_restore(struct crypt_device *cd,
 	} else if (isLUKS2(cd->type) && (!requested_type || isLUKS2(requested_type))) {
 		r = LUKS2_hdr_restore(cd, &cd->u.luks2.hdr, backup_device);
 		if (r)
-			(void) _crypt_load_luks2(cd, 1, 0);
+			(void) _crypt_load_luks2(cd, 1, 1, 0);
 	} else if (isLUKS1(cd->type) && (!requested_type || isLUKS1(requested_type)))
 		r = LUKS_hdr_restore(backup_device, &cd->u.luks1.hdr, cd);
 	else
 		r = -EINVAL;
 
 	if (!r)
-		r = _crypt_load_luks(cd, version == 1 ? CRYPT_LUKS1 : CRYPT_LUKS2, false, true);
+		r = _crypt_load_luks(cd, version == 1 ? CRYPT_LUKS1 : CRYPT_LUKS2, false, true, true);
 out:
 	device_free(cd, backup_device);
 	return r;
