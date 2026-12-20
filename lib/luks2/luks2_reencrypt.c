@@ -4232,12 +4232,13 @@ static int reencrypt_wipe_unused_device_area(struct crypt_device *cd,
 		struct luks2_reencrypt *rh)
 {
 	uint64_t offset, length, dev_size;
-	int r = 0;
+	int r, ret = 0;
 
 	assert(cd);
 	assert(hdr);
 	assert(rh);
 
+	/* Try to wipe all areas even if some wipe fails, return the first error. */
 	if (rh->jobj_segment_moved && rh->mode == CRYPT_REENCRYPT_ENCRYPT) {
 		offset = json_segment_get_offset(rh->jobj_segment_moved, 0);
 		length = json_segment_get_size(rh->jobj_segment_moved, 0);
@@ -4245,10 +4246,9 @@ static int reencrypt_wipe_unused_device_area(struct crypt_device *cd,
 			length, offset);
 		r = crypt_wipe_device(cd, crypt_data_device(cd), CRYPT_WIPE_RANDOM,
 				offset, length, 1024 * 1024, NULL, NULL);
+		if (r < 0)
+			ret = r;
 	}
-
-	if (r < 0)
-		return r;
 
 	/*
 	 * After encryption, if the LUKS2 header is placed on data device, wipe any remaining
@@ -4262,18 +4262,17 @@ static int reencrypt_wipe_unused_device_area(struct crypt_device *cd,
 			length, offset);
 		r = crypt_wipe_device(cd, crypt_data_device(cd), CRYPT_WIPE_RANDOM,
 				offset, length, 1024 * 1024, NULL, NULL);
+		if (r < 0 && !ret)
+			ret = r;
 	}
-
-	if (r < 0)
-		return r;
 
 	if (rh->rp.type == REENC_PROTECTION_DATASHIFT && rh->direction == CRYPT_REENCRYPT_FORWARD) {
 		r = device_size(crypt_data_device(cd), &dev_size);
 		if (r < 0)
-			return r;
+			return ret ?: r;
 
 		if (dev_size < data_shift_value(&rh->rp))
-			return -EINVAL;
+			return ret ?: -EINVAL;
 
 		offset = dev_size - data_shift_value(&rh->rp);
 		length = data_shift_value(&rh->rp);
@@ -4281,9 +4280,11 @@ static int reencrypt_wipe_unused_device_area(struct crypt_device *cd,
 			length, offset);
 		r = crypt_wipe_device(cd, crypt_data_device(cd), CRYPT_WIPE_RANDOM,
 				offset, length, 1024 * 1024, NULL, NULL);
+		if (r < 0 && !ret)
+			ret = r;
 	}
 
-	return r;
+	return ret;
 }
 
 static int replace_hotzone_device_with_error(struct crypt_device *cd, struct luks2_reencrypt *rh)
@@ -4371,7 +4372,7 @@ static int reencrypt_teardown_ok(struct crypt_device *cd, struct luks2_hdr *hdr,
 {
 	int i, r;
 	uint64_t dmt_flags;
-	bool finished = !(rh->device_size > rh->progress);
+	bool finished = !(rh->device_size > rh->progress), wipe_failed = false;
 
 	if (rh->rp.type == REENC_PROTECTION_NONE &&
 	    LUKS2_hdr_write(cd, hdr)) {
@@ -4390,8 +4391,10 @@ static int reencrypt_teardown_ok(struct crypt_device *cd, struct luks2_hdr *hdr,
 	}
 
 	if (finished) {
-		if (reencrypt_wipe_unused_device_area(cd, hdr, rh))
+		if (reencrypt_wipe_unused_device_area(cd, hdr, rh)) {
 			log_err(cd, _("Failed to wipe unused data device area."));
+			wipe_failed = true;
+		}
 		if (reencrypt_get_data_offset_new(hdr) && LUKS2_set_keyslots_size(hdr, reencrypt_get_data_offset_new(hdr)))
 			log_dbg(cd, "Failed to set new keyslots area size.");
 		if (rh->digest_old >= 0 && rh->digest_new != rh->digest_old)
@@ -4412,7 +4415,8 @@ static int reencrypt_teardown_ok(struct crypt_device *cd, struct luks2_hdr *hdr,
 		}
 	}
 
-	return 0;
+	/* Reencryption is finished, but unused area can still contain old data. */
+	return wipe_failed ? -EIO : 0;
 }
 
 static void reencrypt_teardown_rollback(struct crypt_device *cd, struct luks2_hdr *hdr,

@@ -137,17 +137,12 @@ static int wipe_block(struct crypt_device *cd, int devfd, crypt_wipe_pattern pat
 	}
 
 	if (blockdev && pattern == CRYPT_WIPE_ZERO &&
-	    !wipe_zeroout(cd, devfd, offset, wipe_block_size)) {
-		/* zeroout ioctl does not move offset */
-		if (lseek(devfd, offset + wipe_block_size, SEEK_SET) < 0) {
-			log_err(cd, _("Cannot seek to device offset."));
-			return -EINVAL;
-		}
+	    !wipe_zeroout(cd, devfd, offset, wipe_block_size))
 		return 0;
-	}
 
-	if (write_blockwise(devfd, device_block_size, alignment, sf,
-			    wipe_block_size, false) == (ssize_t)wipe_block_size)
+	/* Offset can be unaligned to device block size, do not depend on file position. */
+	if (write_lseek_blockwise(devfd, device_block_size, alignment, sf,
+				  wipe_block_size, offset, false) == (ssize_t)wipe_block_size)
 		return 0;
 
 	return -EIO;
