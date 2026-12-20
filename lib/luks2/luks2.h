@@ -168,7 +168,7 @@ struct luks2_keyslot_params {
 
 int LUKS2_hdr_version_unlocked(struct crypt_device *cd, struct device *backup_device);
 
-int LUKS2_hdr_read(struct crypt_device *cd, struct luks2_hdr *hdr, int repair);
+int LUKS2_hdr_read(struct crypt_device *cd, struct luks2_hdr *hdr, int recovery, int repair);
 int LUKS2_hdr_write(struct crypt_device *cd, struct luks2_hdr *hdr);
 int LUKS2_hdr_write_force(struct crypt_device *cd, struct luks2_hdr *hdr);
 int LUKS2_hdr_rollback(struct crypt_device *cd, struct luks2_hdr *hdr);

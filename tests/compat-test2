@@ -1136,6 +1136,19 @@ echo $PWD1 | $CRYPTSETUP -q luksFormat $FAST_PBKDF_OPT --type luks2 $LOOPDEV --h
 SIZE=$(stat --printf=%s $HEADER_IMG)
 test $SIZE -eq 16777216 || fail
 $CRYPTSETUP -q luksDump  $HEADER_IMG | grep -q "offset: $((512 * 131072)) \[bytes\]" || fail
+# stale LUKS2 header on data device must not be recovered over active device data
+echo $PWD2 | $CRYPTSETUP -q luksFormat $FAST_PBKDF_OPT --type luks2 $LOOPDEV --luks2-metadata-size 4m || fail
+echo $PWD1 | $CRYPTSETUP -q luksFormat $FAST_PBKDF_OPT --type luks2 $LOOPDEV --header $HEADER_IMG || fail
+echo $PWD1 | $CRYPTSETUP luksOpen $LOOPDEV --header $HEADER_IMG $DEV_NAME || fail
+# overwrite stale primary header only (data offset is 0, secondary header is at 4 MiB)
+dd if=/dev/zero of=/dev/mapper/$DEV_NAME bs=1M count=1 oflag=direct >/dev/null 2>&1 || fail
+DATA_SUM=$(dd if=$LOOPDEV bs=1M count=5 iflag=direct 2>/dev/null | sha256sum)
+$CRYPTSETUP -q status  $DEV_NAME | grep "type:" | grep -q "n/a" || fail
+[ "$(dd if=$LOOPDEV bs=1M count=5 iflag=direct 2>/dev/null | sha256sum)" = "$DATA_SUM" ] || fail
+$CRYPTSETUP luksSuspend $DEV_NAME || fail
+echo $PWD1 | $CRYPTSETUP luksResume $DEV_NAME --header $HEADER_IMG || fail
+$CRYPTSETUP luksClose $DEV_NAME || fail
+[ "$(dd if=$LOOPDEV bs=1M count=5 iflag=direct 2>/dev/null | sha256sum)" = "$DATA_SUM" ] || fail
 
 prepare "[28] Repair metadata" wipe
 xz -dk $HEADER_LUKS2_PV.xz
