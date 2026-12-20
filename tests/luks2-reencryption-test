@@ -1475,6 +1475,20 @@ echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q || fail
 check_hash_dev_head /dev/mapper/$DEV_NAME 2048 $HASH2
 $CRYPTSETUP close $DEV_NAME || fail
 
+# Original data must not remain at the end of the device when data size is smaller than data shift
+tr '\0' 'x' < /dev/zero | dd of=$DEV bs=1M iflag=fullblock conv=notrunc >/dev/null 2>&1
+HASH_X=$(dd if=$DEV bs=512 count=2048 2>/dev/null | sha1sum | cut -d' ' -f1)
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV --encrypt --reduce-device-size 64M -q $FAST_PBKDF_ARGON || fail
+check_hash_head $PWD1 2048 $HASH_X
+grep -q -a "xxxxxxxxxxxxxxxx" $DEV && fail "Original data not wiped."
+
+tr '\0' 'x' < /dev/zero | dd of=$DEV bs=1M iflag=fullblock conv=notrunc >/dev/null 2>&1
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV --encrypt --reduce-device-size 64M --init-only -q $FAST_PBKDF_ARGON $DEV_NAME >/dev/null || fail
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q || fail
+check_hash_dev_head /dev/mapper/$DEV_NAME 2048 $HASH_X
+$CRYPTSETUP close $DEV_NAME || fail
+grep -q -a "xxxxxxxxxxxxxxxx" $DEV && fail "Original data not wiped."
+
 # encryption with both data shift and reduced data size
 prepare_linear_dev 65
 
