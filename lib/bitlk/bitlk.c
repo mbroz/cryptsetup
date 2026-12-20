@@ -1092,28 +1092,34 @@ static int get_startup_key(struct crypt_device *cd,
 	uint16_t key_entry_size = 0;
 	uint16_t key_entry_type = 0;
 	uint16_t key_entry_value = 0;
+	int r;
 
 	if (passwordLen < (BITLK_BEK_FILE_HEADER_LEN + sizeof(key_entry_size) + sizeof(key_entry_type) + sizeof(key_entry_value)))
 		return -EPERM;
 
+	/* any passphrase can get here, wipe local copies on exit */
 	memcpy(&bek_header, password, BITLK_BEK_FILE_HEADER_LEN);
 
 	/* metadata should contain GUID of the VMK this startup key is used for */
 	guid_to_string(&bek_header.guid, guid_buf);
-	if (strcmp(guid_buf, vmk->guid) == 0)
-		log_dbg(cd, "Found matching startup key for VMK %s", vmk->guid);
-	else
-		return -EPERM;
+	if (strcmp(guid_buf, vmk->guid) != 0) {
+		r = -EPERM;
+		goto out;
+	}
+
+	log_dbg(cd, "Found matching startup key for VMK %s", vmk->guid);
 
 	if (le32_to_cpu(bek_header.metadata_version) != 1) {
 		log_err(cd, _("Unsupported BEK metadata version %" PRIu32), le32_to_cpu(bek_header.metadata_version));
-		return -ENOTSUP;
+		r = -ENOTSUP;
+		goto out;
 	}
 
 	if (le32_to_cpu(bek_header.metadata_size) != passwordLen) {
 		log_err(cd, _("Unexpected BEK metadata size %" PRIu32 " does not match BEK file length"),
 			le32_to_cpu(bek_header.metadata_size));
-		return -EINVAL;
+		r = -EINVAL;
+		goto out;
 	}
 
 	/* we are expecting exactly one metadata entry starting immediately after the header */
@@ -1121,7 +1127,8 @@ static int get_startup_key(struct crypt_device *cd,
 	key_entry_size = le16_to_cpu(key_entry_size);
 	if (key_entry_size < BITLK_ENTRY_HEADER_LEN) {
 		log_dbg(cd, "Unexpected metadata entry size %" PRIu16 " when parsing BEK file", key_entry_size);
-		return -EINVAL;
+		r = -EINVAL;
+		goto out;
 	}
 
 	/* type and value of this entry */
@@ -1133,14 +1140,18 @@ static int get_startup_key(struct crypt_device *cd,
 	key_entry_value = le16_to_cpu(key_entry_value);
 
 	if (key_entry_type == BITLK_ENTRY_TYPE_STARTUP_KEY && key_entry_value == BITLK_ENTRY_VALUE_EXTERNAL_KEY) {
-		return parse_external_key_entry(cd, password,
-						BITLK_BEK_FILE_HEADER_LEN + BITLK_ENTRY_HEADER_LEN + BITLK_STARTUP_KEY_HEADER_LEN,
-						passwordLen, su_key, params);
+		r = parse_external_key_entry(cd, password,
+					     BITLK_BEK_FILE_HEADER_LEN + BITLK_ENTRY_HEADER_LEN + BITLK_STARTUP_KEY_HEADER_LEN,
+					     passwordLen, su_key, params);
 	} else {
 		log_err(cd, _("Unexpected metadata entry found when parsing startup key."));
 		log_dbg(cd, "Entry type: %u, entry value: %u", key_entry_type, key_entry_value);
-		return -EINVAL;
+		r = -EINVAL;
 	}
+out:
+	crypt_safe_memzero(&bek_header, sizeof(bek_header));
+	crypt_safe_memzero(guid_buf, sizeof(guid_buf));
+	return r;
 }
 
 static int bitlk_kdf(const char *password,
