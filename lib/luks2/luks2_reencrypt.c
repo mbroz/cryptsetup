@@ -3110,6 +3110,24 @@ static int reencrypt_init(struct crypt_device *cd,
 	log_dbg(cd, "Initializing reencryption (mode: %s) in LUKS2 metadata.",
 		    crypt_reencrypt_mode_to_str(params->mode));
 
+	/*
+	 * Regular segments are not covered by the reencryption digest, but later
+	 * their count, sizes and the in-reencryption flag are used as reencryption
+	 * progress. Start only with a single segment not marked in reencryption.
+	 * Encryption replaces regular segments below.
+	 */
+	if (params->mode != CRYPT_REENCRYPT_ENCRYPT) {
+		if (json_segments_segment_in_reencrypt(LUKS2_get_segments_jobj(hdr)) >= 0) {
+			log_dbg(cd, "Segment in reencryption without reencryption requirement flag.");
+			return -EINVAL;
+		}
+
+		if (LUKS2_segments_count(hdr) != 1) {
+			log_err(cd, _("Reencryption of device with multiple data segments is not supported."));
+			return -ENOTSUP;
+		}
+	}
+
 	move_first_segment = (params->flags & CRYPT_REENCRYPT_MOVE_FIRST_SEGMENT);
 
 	old_sector_size = LUKS2_get_sector_size(hdr);
