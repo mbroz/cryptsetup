@@ -725,5 +725,32 @@ jq -e "$AREAS_ALIGNED" $IMG_JSON >/dev/null || fail
 img_run_reenc_ok_data_shift
 $CRYPTSETUP open --test-passphrase $IMG $CS_PARAMS || fail
 
+echo "[11] Reencryption initialization with mangled data segments"
+# data segment split in two on idle device must not be used as reencryption progress
+img_prepare_raw
+img_json_save
+img_update_json '
+	.segments = {
+		"0" : (.segments."0" +
+			{"size" : ((1 * 1024 * 1024)|tostring)}),
+		"1" : (.segments."0" +
+			{"offset" : ((.segments."0".offset|tonumber) + (1 * 1024 * 1024))|tostring} +
+			{"iv_tweak" : ((.segments."0".iv_tweak|tonumber) + 2048)|tostring})
+	} |
+	.digests."0".segments = ["0","1"]'
+img_check_ok
+$CRYPTSETUP reencrypt $IMG $CS_PARAMS --force-offline-reencrypt --resilience none 2>/dev/null && fail
+$CRYPTSETUP luksDump $IMG | grep -q "online-reencrypt" && fail
+img_check_ok
+
+# in-reencryption flag on idle device must not be used as interrupted hotzone
+img_prepare_raw
+img_json_save
+img_update_json '.segments."0".flags = ["in-reencryption"]'
+img_check_ok
+$CRYPTSETUP reencrypt $IMG $CS_PARAMS --force-offline-reencrypt --resilience none 2>/dev/null && fail
+$CRYPTSETUP luksDump $IMG | grep -q "online-reencrypt" && fail
+img_check_ok
+
 remove_mapping
 exit 0
