@@ -409,9 +409,8 @@ static int opal_range_check_attributes_session_fd(struct crypt_device *cd,
 	if (!lrs)
 		return -ENOMEM;
 
-	*lrs = (struct opal_lr_status) {
-		.session = *session
-	};
+	/* Session contains key, do not use struct assignment (stack copy) */
+	crypt_safe_memcpy(&lrs->session, session, sizeof(*session));
 
 	r = opal_ioctl(cd, fd, IOC_OPAL_GET_LR_STATUS, lrs);
 	if (r != OPAL_STATUS_SUCCESS) {
