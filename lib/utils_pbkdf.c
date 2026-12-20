@@ -117,6 +117,12 @@ int verify_pbkdf_params(struct crypt_device *cd,
 		return -EINVAL;
 	}
 
+	if (!strcmp(pbkdf_type, CRYPT_KDF_PBKDF2) &&
+	    crypt_hmac_size(pbkdf->hash) < LUKS_DIGESTSIZE) {
+		log_err(cd, _("Requested hash %s is not supported."), pbkdf->hash);
+		return -EINVAL;
+	}
+
 	r = crypt_pbkdf_get_limits(pbkdf->type, &pbkdf_limits);
 	if (r < 0)
 		return r;

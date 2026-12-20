@@ -113,6 +113,9 @@ static int luks2_keyslot_get_pbkdf_params(json_object *jobj_keyslot,
 		if (!json_object_object_get_ex(jobj_kdf, "hash", &jobj2))
 			return -EINVAL;
 		pbkdf->hash = json_object_get_string(jobj2);
+		/* The hash must provide at least LUKS_DIGESTSIZE bytes (as in LUKS1) */
+		if (crypt_hmac_size(pbkdf->hash) < LUKS_DIGESTSIZE)
+			return -EINVAL;
 		if (!json_object_object_get_ex(jobj_kdf, "iterations", &jobj2))
 			return -EINVAL;
 		pbkdf->iterations = json_object_get_int(jobj2);

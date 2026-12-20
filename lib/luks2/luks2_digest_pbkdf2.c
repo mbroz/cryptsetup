@@ -55,7 +55,9 @@ static int PBKDF2_digest_verify(struct crypt_device *cd,
 	if (r < 0)
 		goto out;
 	r = -EINVAL;
-	if (len < LUKS_DIGESTSIZE ||
+	/* The hash must provide at least LUKS_DIGESTSIZE bytes (as in LUKS1) */
+	if (crypt_hmac_size(hashSpec) < LUKS_DIGESTSIZE ||
+	    len < LUKS_DIGESTSIZE ||
 	    len > sizeof(checkHashBuf) ||
 	    (len != LUKS_DIGESTSIZE && len != (size_t)crypt_hash_size(hashSpec)))
 		goto out;
@@ -119,8 +121,10 @@ static int PBKDF2_digest_store(struct crypt_device *cd,
 	}
 
 	hmac_size = crypt_hmac_size(pbkdf.hash);
-	if (hmac_size < 0 || hmac_size > (int)sizeof(digest_raw))
+	if (hmac_size < LUKS_DIGESTSIZE || hmac_size > (int)sizeof(digest_raw)) {
+		log_err(cd, _("Requested LUKS hash %s is not supported."), pbkdf.hash);
 		return -EINVAL;
+	}
 
 	r = crypt_pbkdf(CRYPT_KDF_PBKDF2, pbkdf.hash, volume_key, volume_key_len,
 			salt, LUKS_SALTSIZE, digest_raw, hmac_size,
