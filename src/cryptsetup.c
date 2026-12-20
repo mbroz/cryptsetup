@@ -2879,7 +2879,8 @@ static int luksDump_with_opal(struct crypt_device *cd)
 	if (r < 0)
 		goto out;
 
-	log_std("LUKS header information for %s\n", crypt_get_device_name(cd));
+	log_std("LUKS header information for %s\n",
+		crypt_get_metadata_device_name(cd) ?: crypt_get_device_name(cd));
 	if (hw_enc == CRYPT_SW_AND_OPAL_HW) {
 		log_std("Cipher name:   \t%s (over HW OPAL)\n", crypt_get_cipher(cd));
 		log_std("Cipher mode:   \t%s (over HW OPAL)\n", crypt_get_cipher_mode(cd));
@@ -2904,14 +2905,18 @@ out:
 static int action_luksDump(void)
 {
 	struct crypt_device *cd = NULL;
+	const char *header_device, *data_device = NULL;
 	int r;
 
-	if ((r = crypt_init(&cd, uuid_or_device_header(NULL))))
+	/* Only OPAL dump accesses the data device, others use metadata only. */
+	header_device = uuid_or_device_header(ARG_SET(OPT_DUMP_HW_OPAL_ID) ? &data_device : NULL);
+
+	if ((r = crypt_init_data_device(&cd, header_device, data_device)))
 		goto out;
 
 	if ((r = crypt_load(cd, luksType(device_type), NULL))) {
 		log_err(_("Device %s is not a valid LUKS device."),
-			uuid_or_device_header(NULL));
+			header_device);
 		goto out;
 	}
 
