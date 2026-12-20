@@ -1933,8 +1933,12 @@ int dm_reload_device(struct crypt_device *cd, const char *name,
 			log_err(cd, _("Discard/TRIM is not supported."));
 	}
 
-	if (!r && resume)
+	if (!r && resume) {
 		r = _dm_resume_device(name, dmflags | act2dmflags(dmd->flags));
+		/* Do not keep the new table (and possibly the key) in the inactive slot. */
+		if (r)
+			(void)_dm_simple(DM_DEVICE_CLEAR, name, 0);
+	}
 
 	dm_exit_context();
 	return r;
