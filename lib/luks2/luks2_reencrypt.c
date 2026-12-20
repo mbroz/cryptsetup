@@ -2332,6 +2332,37 @@ out:
 	return r;
 }
 
+/*
+ * Existing device with the overlay name can be reused (or removed)
+ * only if it is a helper (SUBDEV) device of this LUKS2 device.
+ */
+static int reencrypt_check_overlay_device(struct crypt_device *cd, const char *overlay)
+{
+	int r;
+	struct crypt_dm_active_device dmd;
+
+	r = dm_status_device(cd, overlay);
+	if (r == -ENODEV)
+		return 0;
+	if (r < 0)
+		return r;
+
+	r = dm_query_device(cd, overlay, DM_ACTIVE_UUID, &dmd);
+	if (r < 0)
+		return r;
+
+	if (dm_uuid_type_cmp(dmd.uuid, CRYPT_SUBDEV) ||
+	    dm_uuid_cmp(dmd.uuid, crypt_get_uuid(cd)))
+		r = -EEXIST;
+	else
+		r = 0;
+
+	dm_targets_free(cd, &dmd);
+	free(CONST_CAST(void*)dmd.uuid);
+
+	return r;
+}
+
 static int reencrypt_init_device_stack(struct crypt_device *cd,
 		                     struct luks2_reencrypt *rh)
 {
@@ -2340,6 +2371,12 @@ static int reencrypt_init_device_stack(struct crypt_device *cd,
 
 	assert(rh);
 	assert(!rh->hotzone_device);
+
+	r = reencrypt_check_overlay_device(cd, rh->overlay_name);
+	if (r) {
+		log_err(cd, _("Device %s already exists."), rh->overlay_name);
+		return r;
+	}
 
 	/* Activate hotzone device 1:1 linear mapping to data_device */
 	r = reencrypt_activate_hotzone_device(cd, rh->hotzone_name, rh->device_size, CRYPT_ACTIVATE_PRIVATE);

@@ -3111,6 +3111,24 @@ echo $PWD1 | $CRYPTSETUP reencrypt --header $IMG_HDR $DEVBIG --resume-only --for
 CHECK_HASH2=$(sha256sum $DEVBIG | cut -d' ' -f 1)
 [ "$CHECK_HASH1" != "$CHECK_HASH2" ] && fail "Image changed!"
 
+echo "[40] Online reencryption with existing foreign overlay device"
+preparebig 64
+echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 $FAST_PBKDF_ARGON $DEV || fail
+echo $PWD1 | $CRYPTSETUP open $DEV $DEV_NAME || fail
+# foreign device with the same size
+dmsetup create $DEV_OVERLAY --table "0 $(blockdev --getsz /dev/mapper/$DEV_NAME) error" || fail
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q $FAST_PBKDF_ARGON 2>/dev/null && fail
+dmsetup table $DEV_OVERLAY 2>/dev/null | grep -q -w error || fail
+dmsetup remove --retry $DEV_OVERLAY || fail
+# foreign device with different size
+dmsetup create $DEV_OVERLAY --table "0 8 error" || fail
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV --resume-only -q 2>/dev/null && fail
+dmsetup table $DEV_OVERLAY 2>/dev/null | grep -q -w error || fail
+dmsetup remove --retry $DEV_OVERLAY || fail
+check_device_removed $DEV_HOTZONE_FORWARD
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV --resume-only -q || fail
+$CRYPTSETUP luksDump $DEV | grep -q "online-reencrypt" && fail
+
 remove_mapping
 cleanup_keyring
 remove_foreign_vk_key $FOREIGN_KEY_NAME_VK
