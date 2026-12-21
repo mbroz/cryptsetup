@@ -57,7 +57,8 @@ int sshplugin_download_password(struct crypt_device *cd, ssh_session ssh,
 	}
 
 	pass_len = sftp_attr->size > KEYFILE_LENGTH_MAX ? KEYFILE_LENGTH_MAX : sftp_attr->size;
-	pass = malloc(pass_len);
+	/* crypt_safe_alloc() fails for zero size, allocate one byte for empty remote key. */
+	pass = crypt_safe_alloc(pass_len ?: 1);
 	if (!pass) {
 		crypt_log(cd, CRYPT_LOG_ERROR, _("Not enough memory.\n"));
 		r = SSH_FX_FAILURE;
@@ -79,7 +80,7 @@ out:
 	if (r != SSH_OK) {
 		crypt_log(cd, CRYPT_LOG_ERROR, ssh_get_error(ssh));
 		crypt_log(cd, CRYPT_LOG_ERROR, "\n");
-		free(pass);
+		crypt_safe_free(pass);
 	}
 
 	if (sftp_attr)
