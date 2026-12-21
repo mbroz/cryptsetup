@@ -4624,6 +4624,11 @@ static void Luks2Reencryption(void)
 
 	rparams.flags = 0;
 	OK_(crypt_reencrypt_init_by_passphrase(cd, NULL, PASSPHRASE, strlen(PASSPHRASE), 21, 9, "aes", "xts-plain64", &rparams));
+	/* header reload must not drop loaded reencryption context */
+	FAIL_(crypt_load(cd, CRYPT_LUKS2, NULL), "Reencryption context loaded");
+	FAIL_(crypt_repair(cd, CRYPT_LUKS2, NULL), "Reencryption context loaded");
+	FAIL_(crypt_header_backup(cd, CRYPT_LUKS2, BACKUP_FILE), "Reencryption context loaded");
+	FAIL_(crypt_header_restore(cd, CRYPT_LUKS2, BACKUP_FILE), "Reencryption context loaded");
 	OK_(crypt_reencrypt_run(cd, NULL, NULL));
 
 	/* check keyslots are reassigned to segment after reencryption */

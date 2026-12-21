@@ -783,6 +783,12 @@ static int _crypt_load_luks2(struct crypt_device *cd, int reload, int recovery, 
 
 	log_dbg(cd, "%soading LUKS2 header (repair %sabled).", reload ? "Rel" : "L", repair ? "en" : "dis");
 
+	/* Reload would drop the reencryption context (volume keys, locks) */
+	if (reload && cd->u.luks2.rh) {
+		log_err(cd, _("Illegal operation with reencryption in-progress."));
+		return -EINVAL;
+	}
+
 	r = LUKS2_hdr_read(cd, &hdr2, recovery, repair);
 	if (r)
 		return r;
@@ -4290,6 +4296,12 @@ int crypt_header_restore(struct crypt_device *cd,
 
 	if (!cd || (cd->type && !isLUKS(cd->type)) || !backup_file)
 		return -EINVAL;
+
+	/* Do not overwrite the header used by the loaded reencryption context */
+	if (isLUKS2(cd->type) && crypt_get_luks2_reencrypt(cd)) {
+		log_err(cd, _("Illegal operation with reencryption in-progress."));
+		return -EINVAL;
+	}
 
 	r = init_crypto(cd);
 	if (r < 0)
