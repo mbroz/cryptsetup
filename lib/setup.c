@@ -5078,6 +5078,18 @@ int crypt_keyslot_change_by_passphrase(struct crypt_device *cd,
 	if ((r = onlyLUKS(cd)))
 		return r;
 
+	/*
+	 * New keyslot (if different from the old one) must be valid and unused.
+	 * If the old keyslot is not yet known, check only that the new one is valid here.
+	 */
+	if (keyslot_new != CRYPT_ANY_SLOT && keyslot_new != keyslot_old &&
+	    (keyslot_old != CRYPT_ANY_SLOT ||
+	     crypt_keyslot_status(cd, keyslot_new) == CRYPT_SLOT_INVALID)) {
+		r = keyslot_verify_or_find_empty(cd, &keyslot_new);
+		if (r < 0)
+			return r;
+	}
+
 	if (isLUKS1(cd->type))
 		r = LUKS_open_key_with_hdr(keyslot_old, passphrase, passphrase_size,
 					   &cd->u.luks1.hdr, &vk, cd);
@@ -5098,7 +5110,16 @@ int crypt_keyslot_change_by_passphrase(struct crypt_device *cd,
 		log_dbg(cd, "Keyslot mismatch.");
 		goto out;
 	}
-	keyslot_old = r;
+
+	if (keyslot_old == CRYPT_ANY_SLOT) {
+		keyslot_old = r;
+		/* The old keyslot is known only now, check the new keyslot here */
+		if (keyslot_new != CRYPT_ANY_SLOT && keyslot_new != keyslot_old) {
+			r = keyslot_verify_or_find_empty(cd, &keyslot_new);
+			if (r < 0)
+				goto out;
+		}
+	}
 
 	if (isLUKS1(cd->type)) {
 		if (keyslot_new == CRYPT_ANY_SLOT) {

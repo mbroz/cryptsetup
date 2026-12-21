@@ -3746,6 +3746,11 @@ static void Luks2KeyslotParams(void)
 	EQ_(key_size_ret, keyslot_key_size);
 
 	OK_(crypt_set_pbkdf_type(cd, &min_pbkdf2));
+	FAIL_(crypt_keyslot_change_by_passphrase(cd, 1, 0, PASSPHRASE1, strlen(PASSPHRASE1), PASSPHRASE, strlen(PASSPHRASE)), "keyslot in use");
+	FAIL_(crypt_keyslot_change_by_passphrase(cd, CRYPT_ANY_SLOT, 0, PASSPHRASE1, strlen(PASSPHRASE1), PASSPHRASE, strlen(PASSPHRASE)), "keyslot in use");
+	FAIL_(crypt_keyslot_change_by_passphrase(cd, 1, 32, PASSPHRASE1, strlen(PASSPHRASE1), PASSPHRASE, strlen(PASSPHRASE)), "invalid keyslot");
+	EQ_(0, crypt_activate_by_passphrase(cd, NULL, 0, PASSPHRASE, strlen(PASSPHRASE), 0));
+	EQ_(1, crypt_activate_by_passphrase(cd, NULL, 1, PASSPHRASE1, strlen(PASSPHRASE1), 0));
 	EQ_(8, crypt_keyslot_change_by_passphrase(cd, 1, 8, PASSPHRASE1, strlen(PASSPHRASE1), PASSPHRASE, strlen(PASSPHRASE)));
 	OK_(strcmp(crypt_keyslot_get_encryption(cd, 8, &key_size_ret), cipher_spec));
 	EQ_(key_size_ret, key_size);
