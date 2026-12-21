@@ -18,6 +18,25 @@ struct safe_allocation {
 #define OVERHEAD offsetof(struct safe_allocation, data)
 
 /*
+ * Memory locks apply to whole pages and do not nest. If several allocations
+ * share a page, unlocking of one allocation unlocks memory of the others.
+ *
+ * A safe allocation is therefore aligned to the page size and always
+ * uses whole pages, so no other allocation is in the locked pages.
+ */
+static size_t safe_alloc_size(size_t size, size_t pagesize)
+{
+	size_t alloc_size;
+
+	if (!size || size > (SIZE_MAX - OVERHEAD - pagesize))
+		return 0;
+
+	alloc_size = size + OVERHEAD + pagesize - 1;
+
+	return alloc_size - (alloc_size % pagesize);
+}
+
+/*
  * Replacement for memset(s, 0, n) on stack that can be optimized out
  * Also used in safe allocations for explicit memory wipe.
  */
@@ -42,19 +61,22 @@ void *crypt_safe_memcpy(void *dst, const void *src, size_t size)
 void *crypt_safe_alloc(size_t size)
 {
 	struct safe_allocation *alloc;
+	size_t pagesize = crypt_getpagesize();
+	size_t alloc_size = safe_alloc_size(size, pagesize);
+	void *p;
 
-	if (!size || size > (SIZE_MAX - OVERHEAD))
+	if (!alloc_size)
 		return NULL;
 
-	alloc = malloc(size + OVERHEAD);
-	if (!alloc)
+	if (posix_memalign(&p, pagesize, alloc_size))
 		return NULL;
 
+	alloc = (struct safe_allocation *)p;
 	crypt_backend_memzero(alloc, size + OVERHEAD);
 	alloc->size = size;
 
 	/* Ignore failure if it is over limit. */
-	if (!mlock(alloc, size + OVERHEAD))
+	if (!mlock(alloc, alloc_size))
 		alloc->locked = true;
 
 	/* coverity[leaked_storage] */
@@ -76,7 +98,7 @@ void crypt_safe_free(void *data)
 	crypt_backend_memzero(data, alloc->size);
 
 	if (alloc->locked) {
-		munlock(alloc, alloc->size + OVERHEAD);
+		munlock(alloc, safe_alloc_size(alloc->size, crypt_getpagesize()));
 		alloc->locked = false;
 	}
 
