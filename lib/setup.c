@@ -2837,7 +2837,8 @@ static int _crypt_format_verity(struct crypt_device *cd,
 				 struct crypt_params_verity *params)
 {
 	int r = 0, hash_size;
-	uint64_t data_device_size, hash_blocks_size;
+	uint64_t data_device_size, hash_area_end;
+	struct crypt_params_verity vp;
 	struct device *fec_device = NULL;
 	char *fec_device_path = NULL, *hash_name = NULL, *root_hash = NULL, *salt = NULL;
 
@@ -2922,9 +2923,16 @@ static int _crypt_format_verity(struct crypt_device *cd,
 			goto out;
 		}
 
-		hash_blocks_size = VERITY_hash_blocks(cd, params) * params->hash_block_size;
+		/*
+		 * Hash tree starts after the superblock (if present).
+		 * Use detected data size, params->data_size can be zero here.
+		 */
+		vp = *params;
+		vp.data_size = cd->u.verity.hdr.data_size;
+		hash_area_end = (VERITY_hash_offset_block(&vp) + VERITY_hash_blocks(cd, &vp)) *
+				vp.hash_block_size;
 		if (device_is_identical(crypt_metadata_device(cd), fec_device) > 0 &&
-		    (params->hash_area_offset + hash_blocks_size) > params->fec_area_offset) {
+		    hash_area_end > params->fec_area_offset) {
 			log_err(cd, _("Hash area overlaps with FEC area."));
 			r = -EINVAL;
 			goto out;
