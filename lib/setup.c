@@ -1117,6 +1117,13 @@ static int _crypt_load_bitlk(struct crypt_device *cd)
 	if (r < 0)
 		return r;
 
+	/* Context can be already initialized, wipe it */
+	if (isBITLK(cd->type)) {
+		free(cd->u.bitlk.cipher_spec);
+		BITLK_bitlk_metadata_free(&cd->u.bitlk.params);
+	}
+	memset(&cd->u.bitlk, 0, sizeof(cd->u.bitlk));
+
 	r = BITLK_read_sb(cd, &cd->u.bitlk.params);
 	if (r < 0)
 		goto out;
