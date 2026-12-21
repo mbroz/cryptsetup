@@ -4255,12 +4255,11 @@ int crypt_header_backup(struct crypt_device *cd,
 	log_dbg(cd, "Requested header backup of device %s (%s) to "
 		"file %s.", mdata_device_path(cd), requested_type ?: "any type", backup_file);
 
-	if (isLUKS1(cd->type) && (!requested_type || isLUKS1(requested_type)))
+	/* Loaded context type is LUKS and always matches requested type here */
+	if (isLUKS1(cd->type))
 		r = LUKS_hdr_backup(backup_file, cd);
-	else if (isLUKS2(cd->type) && (!requested_type || isLUKS2(requested_type)))
-		r = LUKS2_hdr_backup(cd, &cd->u.luks2.hdr, backup_file);
 	else
-		r = -EINVAL;
+		r = LUKS2_hdr_backup(cd, &cd->u.luks2.hdr, backup_file);
 
 	return r;
 }
