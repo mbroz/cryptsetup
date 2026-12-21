@@ -3766,6 +3766,12 @@ static int _reload_device(struct crypt_device *cd, const char *name,
 	else
 		sdmd->flags &= ~CRYPT_ACTIVATE_READONLY;
 
+	/* IV sector units describe data already on disk, keep what is active */
+	if (tdmd.flags & CRYPT_ACTIVATE_IV_LARGE_SECTORS)
+		sdmd->flags |= CRYPT_ACTIVATE_IV_LARGE_SECTORS;
+	else
+		sdmd->flags &= ~CRYPT_ACTIVATE_IV_LARGE_SECTORS;
+
 	/*
 	 * Only LUKS2 allows altering between volume key
 	 * passed by hexbyte representation and reference
@@ -3896,6 +3902,12 @@ static int _reload_device_with_integrity(struct crypt_device *cd,
 		sdmdi->flags |= CRYPT_ACTIVATE_READONLY;
 	else
 		sdmdi->flags &= ~CRYPT_ACTIVATE_READONLY;
+
+	/* IV sector units describe data already on disk, keep what is active */
+	if (tdmd.flags & CRYPT_ACTIVATE_IV_LARGE_SECTORS)
+		sdmd->flags |= CRYPT_ACTIVATE_IV_LARGE_SECTORS;
+	else
+		sdmd->flags &= ~CRYPT_ACTIVATE_IV_LARGE_SECTORS;
 
 	/*
 	 * To make it easier pass src key directly after
