@@ -266,6 +266,12 @@ int VERITY_FEC_process(struct crypt_device *cd,
 	}
 
 	r = FEC_process_inputs(cd, params, inputs, ninputs, fd, check_fec, errors);
+
+	/* Write error can be reported only on sync. */
+	if (!r && !check_fec && fsync(fd) < 0) {
+		log_err(cd, _("Failed to sync data."));
+		r = -EIO;
+	}
 out:
 	if (inputs[0].fd != -1)
 		close(inputs[0].fd);

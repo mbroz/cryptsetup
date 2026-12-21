@@ -343,7 +343,11 @@ static int VERITY_create_or_verify_hash(struct crypt_device *cd, bool verify,
 			 * and other BSDs, unflushed data is invisible to a
 			 * separate FILE* opened on the same path.
 			 */
-			fflush(hash_file);
+			if (fflush(hash_file) && !verify) {
+				log_dbg(cd, "Cannot flush hash device.");
+				r = -EIO;
+				goto out;
+			}
 
 			hash_file_2 = fopen(device_path(crypt_metadata_device(cd)), "r");
 			if (!hash_file_2) {
@@ -388,14 +392,18 @@ out:
 				log_dbg(cd, "Verification of root hash succeeded.");
 		}
 	} else {
+		/* Write error can be reported only on flush or sync. */
+		if (!r && (fflush(hash_file) || fsync(fileno(hash_file)))) {
+			log_dbg(cd, "Cannot sync hash device.");
+			r = -EIO;
+		}
+
 		if (r == -EIO)
 			log_err(cd, _("Input/output error while creating hash area."));
 		else if (r)
 			log_err(cd, _("Creation of hash area failed."));
-		else {
-			fsync(fileno(hash_file));
+		else
 			memcpy(root_hash, calculated_digest, digest_size);
-		}
 	}
 
 	if (data_file)
