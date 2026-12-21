@@ -4696,13 +4696,19 @@ static int crypt_volume_key_load_in_custom_keyring(struct crypt_device *cd,
 	if (!vk || !key_type_name(cd->keyring_key_type))
 		return -EINVAL;
 
+	/*
+	 * The second volume key can appear after key names were set
+	 * (reencryption initialized later). Fail before any key is linked.
+	 */
+	if (crypt_volume_key_next(vk) && !cd->user_key_name2)
+		return -EINVAL;
+
 	kid1 = crypt_single_volume_key_load_in_custom_keyring(cd, vk, cd->user_key_name1);
 	if (kid1 <= 0)
 		return -EINVAL;
 
 	vk = crypt_volume_key_next(vk);
 	if (vk) {
-		assert(cd->user_key_name2);
 		kid2 = crypt_single_volume_key_load_in_custom_keyring(cd, vk, cd->user_key_name2);
 		if (kid2 <= 0) {
 			crypt_unlink_key_from_custom_keyring(cd, kid1);
