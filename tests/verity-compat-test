@@ -594,6 +594,12 @@ dd if=/dev/zero of=$IMG bs=4096 count=256 >/dev/null 2>&1
 $VERITYSETUP format $IMG $IMG_HASH --fec-device=$IMG_HASH --fec-offset=4096 >/dev/null 2>&1 && fail "Test [hash/fec area overlap with option \"--data-blocks\" not entered] failed"
 $VERITYSETUP format $IMG $IMG_HASH --fec-device=$IMG_HASH --fec-offset=16384 >/dev/null 2>&1 || fail "Test [hash/fec area with option \"--data-blocks\" not entered] failed"
 echo "[OK]"
+echo -n "Device-size :: 8192 B | Data-blocks :: 9 blocks| Block-size :: 512 B | Hash-offset :: 4608 B (no superblock) | "
+dd if=/dev/zero of=$IMG bs=4096 count=2 >/dev/null 2>&1
+PARAMS="--no-superblock --salt=$DEV_SALT --data-block-size=512 --hash-block-size=4096 --hash-offset=4608"
+$VERITYSETUP format $IMG $IMG $PARAMS --data-blocks=9 >/dev/null 2>&1 && fail "Test [overlap - unaligned hash-offset in data area] failed"
+$VERITYSETUP format $IMG $IMG $PARAMS --data-blocks=8 >/dev/null 2>&1 || fail "Test [unaligned hash-offset] failed"
+echo "[OK]"
 remove_mapping
 
 if check_version 1 3; then
