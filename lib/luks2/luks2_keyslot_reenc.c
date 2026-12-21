@@ -171,9 +171,16 @@ static int reenc_keyslot_store_data(struct crypt_device *cd,
 
 	devfd = device_open_locked(cd, device, O_RDWR);
 	if (devfd >= 0) {
+		/*
+		 * Resilience data must be on stable storage before the header
+		 * marking the hotzone as being reencrypted is written. Otherwise,
+		 * recovery after a crash could use data of the previous hotzone.
+		 */
 		if (write_lseek_blockwise(devfd, device_block_size(cd, device),
 					  device_alignment(device), CONST_CAST(void *)buffer,
 					  buffer_len, area_offset, false) < 0)
+			r = -EIO;
+		else if (fsync(devfd) < 0)
 			r = -EIO;
 		else
 			r = 0;
