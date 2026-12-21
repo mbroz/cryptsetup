@@ -395,6 +395,11 @@ else
 		echo -e "$PWD1" | $CRYPTSETUP open -q $PLAIN_OPT $DEV $DEV_NAME --sector-size $S --iv-large-sectors || fail
 		check_sector_size $S
 		dmsetup table $DEV_NAME | grep -q "iv_large_sectors" || fail
+		# refresh must keep IV large sectors option
+		echo -e "$PWD1" | $CRYPTSETUP refresh -q $PLAIN_OPT $DEV_NAME --allow-discards || fail
+		check_sector_size $S
+		dmsetup table $DEV_NAME | grep -q "allow_discards" || fail
+		dmsetup table $DEV_NAME | grep -q "iv_large_sectors" || fail
 		$CRYPTSETUP close $DEV_NAME || fail
 	done
 	echo
