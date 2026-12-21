@@ -841,6 +841,12 @@ static int _crypt_load_luks(struct crypt_device *cd, const char *requested_type,
 	struct luks_phdr hdr = {};
 	int r, version;
 
+	/* Never load LUKS header over context of another type */
+	if (cd->type && !isLUKS(cd->type)) {
+		log_dbg(cd, "Context is already initialized to type %s", cd->type);
+		return -EINVAL;
+	}
+
 	r = init_crypto(cd);
 	if (r < 0)
 		return r;
@@ -1188,11 +1194,6 @@ int crypt_load(struct crypt_device *cd,
 	cd->keyslots_size = 0;
 
 	if (!requested_type || isLUKS1(requested_type) || isLUKS2(requested_type)) {
-		if (cd->type && !isLUKS1(cd->type) && !isLUKS2(cd->type)) {
-			log_dbg(cd, "Context is already initialized to type %s", cd->type);
-			return -EINVAL;
-		}
-
 		r = _crypt_load_luks(cd, requested_type, true, true, false);
 	} else if (isVERITY(requested_type)) {
 		if (cd->type && !isVERITY(cd->type)) {

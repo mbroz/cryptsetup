@@ -1273,6 +1273,19 @@ static void LuksHeaderRestore(void)
 	//_system("dmsetup table;sleep 1",1);
 	CRYPT_FREE(cd);
 
+	// do not load LUKS header (still present on device) to plain context
+	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
+	OK_(crypt_format(cd, CRYPT_PLAIN, cipher, cipher_mode, NULL, NULL, key_size, &pl_params));
+	FAIL_(crypt_load(cd, CRYPT_LUKS1, NULL), "Context is already PLAIN type");
+	FAIL_(crypt_header_backup(cd, NULL, BACKUP_FILE), "Cannot backup header of PLAIN type device");
+	FAIL_(crypt_header_backup(cd, CRYPT_LUKS1, BACKUP_FILE), "Cannot backup header of PLAIN type device");
+	FAIL_(crypt_repair(cd, NULL, NULL), "Cannot repair PLAIN type device");
+	FAIL_(crypt_repair(cd, CRYPT_LUKS1, NULL), "Cannot repair PLAIN type device");
+	OK_(strcmp(crypt_get_type(cd), CRYPT_PLAIN));
+	OK_(strcmp(crypt_get_cipher(cd), cipher));
+	OK_(strcmp(crypt_get_cipher_mode(cd), cipher_mode));
+	CRYPT_FREE(cd);
+
 	/* check crypt_header_restore() properly loads crypt_device context */
 	OK_(crypt_init(&cd, DMDIR L_DEVICE_OK));
 	OK_(crypt_wipe(cd, NULL, CRYPT_WIPE_ZERO, 0, 1*1024*1024, 1*1024*1024, 0, NULL, NULL));
