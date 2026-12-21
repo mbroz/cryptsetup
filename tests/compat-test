@@ -840,6 +840,9 @@ $CRYPTSETUP luksDump _fakedev_ --header $HEADER_IMG | grep -q "Key Slot 5: ENABL
 $CRYPTSETUP luksKillSlot -q _fakedev_ --header $HEADER_IMG 5 || fail
 $CRYPTSETUP luksDump _fakedev_ --header $HEADER_IMG | grep -q "Key Slot 5: DISABLED" || fail
 echo $PWD1 | $CRYPTSETUP open --test-passphrase $HEADER_IMG || fail
+# unused keyslot 7 with offset that wraps header size on 32bit
+echo -n -e '\xff\xff\xff\xff' | dd of=$HEADER_IMG bs=1 seek=584 conv=notrunc >/dev/null 2>&1
+echo $PWD1 | $CRYPTSETUP open --test-passphrase $HEADER_IMG >/dev/null 2>&1 && fail
 
 prepare "[29] Repair metadata" wipe
 $CRYPTSETUP -q luksFormat --type luks1 $FAST_PBKDF_OPT $LOOPDEV $KEY1 --key-slot 0 || fail
