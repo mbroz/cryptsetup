@@ -2564,7 +2564,7 @@ int crypt_format_luks2_opal(struct crypt_device *cd,
 		if (params->integrity_params && params->integrity_params->integrity_key_size)
 			integrity_key_size = params->integrity_params->integrity_key_size;
 
-		r = LUKS2_check_encryption_params(cd, cipher, cipher_mode, integrity, 0,
+		r = LUKS2_check_encryption_params(cd, cipher, cipher_mode, integrity, integrity_key_size,
 						  volume_keys_size - opal_params->user_key_size,
 						  params, &integrity, &integrity_key_size);
 		if (r < 0)

@@ -210,6 +210,19 @@ dm_crypt_keyring_support()
 	return 1
 }
 
+dm_crypt_integrity_key_size_support()
+{
+	VER_STR=$(dmsetup targets | grep crypt | cut -f2 -dv)
+	[ -z "$VER_STR" ] && fail "Failed to parse dm-crypt version."
+
+	VER_MAJ=$(echo $VER_STR | cut -f 1 -d.)
+	VER_MIN=$(echo $VER_STR | cut -f 2 -d.)
+
+	[ $VER_MAJ -gt 1 ] && return 0
+	[ $VER_MAJ -eq 1 -a $VER_MIN -ge 28 ] && return 0
+	return 1
+}
+
 dm_crypt_keyring_new_kernel()
 {
 	KER_STR=$(uname -r)
@@ -1658,6 +1671,20 @@ for opal_mode in --hw-opal-only --hw-opal; do
 	echo $OPAL_PIN32 | $CRYPTSETUP luksErase -q $OPAL2_DEV || fail
 done
 reset_device_psid
+
+prepare "[54] OPAL2 + dmcrypt with specific integrity key size" wipe
+# integrity key size below the minimum must be rejected
+echo -e "$PWD1\n$OPAL2_ADMIN_PIN" | $CRYPTSETUP -q luksFormat $FAST_PBKDF_OPT --type luks2 --hw-opal -c aes-xts-plain64 -s 512 --integrity hmac-sha256 --integrity-key-size 64 --integrity-no-wipe $OPAL2_DEV 2>/dev/null && fail
+echo -e "$PWD1\n$OPAL2_ADMIN_PIN" | $CRYPTSETUP -q luksFormat $FAST_PBKDF_OPT --type luks2 --hw-opal -c aes-xts-plain64 -s 512 --integrity hmac-sha256 --integrity-key-size 128 --integrity-no-wipe $OPAL2_DEV || fail
+# the size must be stored in metadata, otherwise dm-crypt uses part of the encryption key for HMAC
+$CRYPTSETUP luksDump $OPAL2_DEV | grep -q "integrity key size: 128 \[bits\]" || fail
+if dm_crypt_integrity_key_size_support; then
+	echo $PWD1 | $CRYPTSETUP open $OPAL2_DEV $DEV_NAME || fail
+	$CRYPTSETUP status $DEV_NAME | grep -q "integrity keysize: 128 \[bits\]" || fail
+	dmsetup table $DEV_NAME | grep -q "integrity_key_size:16" || fail
+	$CRYPTSETUP close $DEV_NAME || fail
+fi
+echo $OPAL2_ADMIN_PIN | $CRYPTSETUP luksErase $OPAL2_DEV -q || fail
 
 # FIXME: Add partition based tests
 
