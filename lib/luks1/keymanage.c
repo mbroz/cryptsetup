@@ -73,13 +73,14 @@ static int _to_lower(char *str, unsigned max_len)
 	return r;
 }
 
-size_t LUKS_device_sectors(const struct luks_phdr *hdr)
+uint64_t LUKS_device_sectors(const struct luks_phdr *hdr)
 {
 	int sorted_areas[LUKS_NUMKEYS] = { 0, 1, 2, 3, 4, 5, 6, 7 };
 
 	LUKS_sort_keyslots(hdr, sorted_areas);
 
-	return hdr->keyblock[sorted_areas[LUKS_NUMKEYS-1]].keyMaterialOffset + AF_split_sectors(hdr->keyBytes, LUKS_STRIPES);
+	return (uint64_t)hdr->keyblock[sorted_areas[LUKS_NUMKEYS-1]].keyMaterialOffset +
+	       AF_split_sectors(hdr->keyBytes, LUKS_STRIPES);
 }
 
 size_t LUKS_keyslots_offset(const struct luks_phdr *hdr)
@@ -188,6 +189,15 @@ static int LUKS_check_keyslots(struct crypt_device *ctx, const struct luks_phdr 
 		}
 	}
 	/* do not check last keyslot on purpose, it must be tested in device size check */
+
+	/* Header with keyslots is processed in one buffer, size must fit in ssize_t (32bit) */
+	next = sorted_areas[LUKS_NUMKEYS-1];
+	if ((phdr->keyblock[next].keyMaterialOffset + secs_per_stripes) > (SSIZE_MAX >> SECTOR_SHIFT)) {
+		log_dbg(ctx, "Invalid offset %u in keyslot %u (header size is too large).",
+			phdr->keyblock[next].keyMaterialOffset, next);
+		log_err(ctx, _("LUKS keyslot %u is invalid."), next);
+		return -1;
+	}
 
 	return 0;
 }
