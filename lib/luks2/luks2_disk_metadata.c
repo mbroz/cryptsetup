@@ -367,9 +367,12 @@ static int LUKS2_check_sequence_id(struct crypt_device *cd, struct luks2_hdr *hd
 
 	/* there's nothing to check if there's no LUKS2 header */
 	if ((be16_to_cpu(dhdr.version) != 2) ||
-	    memcmp(dhdr.magic, LUKS2_MAGIC_1ST, LUKS2_MAGIC_L) ||
-	    strcmp(dhdr.uuid, hdr->uuid))
+	    memcmp(dhdr.magic, LUKS2_MAGIC_1ST, LUKS2_MAGIC_L))
 		return 0;
+
+	/* UUID was changed or header was replaced by another context */
+	if (strncmp(dhdr.uuid, hdr->uuid, LUKS2_UUID_L))
+		return 1;
 
 	return hdr->seqid != be64_to_cpu(dhdr.seqid);
 }
