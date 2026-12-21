@@ -325,24 +325,21 @@ static int get_keyslot_for_passphrase(struct arguments *arguments, const char *p
 
 	r = crypt_load(cd, CRYPT_LUKS2, NULL);
 	if (r < 0) {
-		crypt_safe_memzero(password, password_len);
-		free(password);
+		crypt_safe_free(password);
 		crypt_free(cd);
 		return r;
 	}
 
 	r = crypt_activate_by_passphrase(cd, NULL, CRYPT_ANY_SLOT, password, password_len, 0);
 	if (r < 0) {
-		crypt_safe_memzero(password, password_len);
-		free(password);
+		crypt_safe_free(password);
 		crypt_free(cd);
 		return r;
 	}
 
 	arguments->keyslot = r;
 
-	crypt_safe_memzero(password, password_len);
-	free(password);
+	crypt_safe_free(password);
 	crypt_free(cd);
 
 	return 0;

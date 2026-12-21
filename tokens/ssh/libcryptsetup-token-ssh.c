@@ -46,11 +46,10 @@ const char *cryptsetup_token_version(void)
 	return TOKEN_VERSION_MAJOR "." TOKEN_VERSION_MINOR;
 }
 
-void cryptsetup_token_buffer_free(void *buffer, size_t buffer_len)
+void cryptsetup_token_buffer_free(void *buffer, size_t buffer_len __attribute__((unused)))
 {
 	/* libcryptsetup API call */
-	crypt_safe_memzero(buffer, buffer_len);
-	free(buffer);
+	crypt_safe_free(buffer);
 }
 
 static json_object *get_token_jobj(struct crypt_device *cd, int token)
