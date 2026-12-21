@@ -2234,6 +2234,16 @@ done
 # TODO: test compiled with e.g.: -fsanitize=address -fsanitize=undefined -fsanitize=bounds-strict -fno-omit-frame-pointer
 $CRYPTSETUP reencrypt $DEV --token-only -q 2>/dev/null && fail
 
+# full token list (16 tokens) that cannot unlock keyslot must not abort
+echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 --offset 32768 -S0 $FAST_PBKDF_ARGON $DEV || fail
+TK=0
+while [ $TK -le 15 ]; do
+	$CRYPTSETUP token add --key-description "aaa" -S0 --token-id $TK $DEV || fail
+	TK=$((TK+1))
+done
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV --init-only -q $FAST_PBKDF_ARGON || fail
+$CRYPTSETUP luksDump $DEV | grep -q "online-reencrypt" || fail
+
 echo "[23] Reencryption with specified new volume key"
 prepare dev_size_mb=32
 echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 -s 256 -c aes-cbc-essiv:sha256 --offset 8192 $FAST_PBKDF_ARGON $DEV || fail

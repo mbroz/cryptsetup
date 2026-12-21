@@ -1160,7 +1160,7 @@ static struct crypt_keyslot_context *try_token(struct crypt_device *cd,
 
 	assert(cd);
 	assert(kcs);
-	assert(kcs->last_tkn < ARRAY_SIZE(kcs->tkns));
+	assert(kcs->last_tkn <= ARRAY_SIZE(kcs->tkns));
 	assert(keyslot >= 0);
 
 	for (i = 0; i < kcs->last_tkn; i++) {
