@@ -27,6 +27,7 @@ PWD3="1-9Qu5Ejfnqv"
 
 LUKS1_DECRYPT_UUID=d238e48a-0ed3-4169-b841-f26b44693134
 LUKS1_DECRYPT="LUKS-$LUKS1_DECRYPT_UUID"
+LUKS1_ENCRYPT="LUKS-cafecafe-cafe-cafe-cafe-cafecafeeeee"
 LUKS1_BAD_UUID_DIR="LUKS-x"
 LUKS1_BAD_UUID="reenc-bad-uuid"
 
@@ -63,6 +64,7 @@ remove_mapping()
 	[ -b /dev/mapper/$DEV_NAME ] && dmsetup remove --retry $DEV_NAME
 	[ ! -z "$LOOPDEV1" ] && losetup -d $LOOPDEV1 >/dev/null 2>&1
 	rm -f $IMG $IMG_HDR $ORIG_IMG $KEY1 $HEADER_LUKS2_PV $DEV_LINK $LUKS1_DECRYPT.{org\|new\|log} >/dev/null 2>&1
+	rm -f $LUKS1_ENCRYPT.org $LUKS1_ENCRYPT.new $LUKS1_ENCRYPT.log >/dev/null 2>&1
 	rm -f $LUKS1_BAD_UUID.org $LUKS1_BAD_UUID.new $LUKS1_BAD_UUID.log >/dev/null 2>&1
 	rmdir $LUKS1_BAD_UUID_DIR >/dev/null 2>&1
 	umount $MNT_DIR > /dev/null 2>&1
@@ -496,6 +498,15 @@ echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --header $IMG_HDR --new --type luks
 check_hash $PWD1 $HASH4 $IMG_HDR
 $CRYPTSETUP isLuks $LOOPDEV1 && fail
 $CRYPTSETUP isLuks $IMG_HDR || fail
+# header directory does not exist (rename fails with ENOENT), temporary files must stay
+prepare 8192
+echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --header $MNT_DIR/$IMG_HDR --new --type luks1 2>/dev/null && fail
+test -f $LUKS1_ENCRYPT.log || fail
+test -f $LUKS1_ENCRYPT.new || fail
+echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF --header $IMG_HDR --new --type luks1 >/dev/null || fail
+check_hash $PWD1 $HASH4 $IMG_HDR
+test -f $LUKS1_ENCRYPT.log && fail
+test -f $LUKS1_ENCRYPT.new && fail
 
 echo "[12] Prevent nested encryption"
 prepare 8192
