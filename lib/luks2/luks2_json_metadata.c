@@ -1379,6 +1379,8 @@ int LUKS2_hdr_rollback(struct crypt_device *cd, struct luks2_hdr *hdr)
 int LUKS2_hdr_uuid(struct crypt_device *cd, struct luks2_hdr *hdr, const char *uuid)
 {
 	uuid_t partitionUuid;
+	char old_uuid[LUKS2_UUID_L];
+	int r;
 
 	if (uuid && uuid_parse(uuid, partitionUuid) == -1) {
 		log_err(cd, _("Wrong LUKS UUID format provided."));
@@ -1387,9 +1389,24 @@ int LUKS2_hdr_uuid(struct crypt_device *cd, struct luks2_hdr *hdr, const char *u
 	if (!uuid)
 		uuid_generate(partitionUuid);
 
+	/*
+	 * Sequence id check compares on-disk header with in-memory one,
+	 * it must run before the in-memory UUID is changed.
+	 */
+	r = LUKS2_device_write_lock(cd, hdr, crypt_metadata_device(cd));
+	if (r)
+		return r;
+
+	memcpy(old_uuid, hdr->uuid, LUKS2_UUID_L);
 	uuid_unparse(partitionUuid, hdr->uuid);
 
-	return LUKS2_hdr_write(cd, hdr);
+	r = LUKS2_hdr_write(cd, hdr);
+	if (r < 0)
+		memcpy(hdr->uuid, old_uuid, LUKS2_UUID_L);
+
+	device_write_unlock(cd, crypt_metadata_device(cd));
+
+	return r;
 }
 
 int LUKS2_hdr_labels(struct crypt_device *cd, struct luks2_hdr *hdr,

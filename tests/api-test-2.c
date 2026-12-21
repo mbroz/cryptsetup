@@ -1277,6 +1277,14 @@ static void AddDeviceLuks2(void)
 	OK_(crypt_set_uuid(cd, DEVICE_TEST_UUID));
 	OK_(strcmp(DEVICE_TEST_UUID, crypt_get_uuid(cd)));
 
+	/* UUID change with outdated metadata in context */
+	OK_(crypt_init(&cd2, DEVICE_2));
+	OK_(crypt_load(cd2, CRYPT_LUKS2, NULL));
+	OK_(crypt_set_label(cd2, "label", NULL));
+	FAIL_(crypt_set_uuid(cd, DEVICE_1_UUID), "concurrent metadata update");
+	OK_(strcmp(DEVICE_TEST_UUID, crypt_get_uuid(cd)));
+	CRYPT_FREE(cd2);
+
 	FAIL_(crypt_deactivate(cd, CDEVICE_2), "not active");
 	CRYPT_FREE(cd);
 	_cleanup_dmdevices();
