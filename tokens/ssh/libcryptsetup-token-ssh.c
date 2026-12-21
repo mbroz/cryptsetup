@@ -64,10 +64,11 @@ static json_object *get_token_jobj(struct crypt_device *cd, int token)
 }
 
 int cryptsetup_token_open_pin(struct crypt_device *cd, int token, const char *pin,
-	size_t pin_size __attribute__((unused)), char **password, size_t *password_len,
+	size_t pin_size, char **password, size_t *password_len,
 	void *usrptr __attribute__((unused)))
 {
 	int r;
+	char *pin_str = NULL;
 	json_object *jobj_server, *jobj_user, *jobj_path, *jobj_token, *jobj_keypath;
 	ssh_key pkey;
 	ssh_session ssh;
@@ -81,7 +82,19 @@ int cryptsetup_token_open_pin(struct crypt_device *cd, int token, const char *pi
 	json_object_object_get_ex(jobj_token, "ssh_path",   &jobj_path);
 	json_object_object_get_ex(jobj_token, "ssh_keypath",&jobj_keypath);
 
-	r = ssh_pki_import_privkey_file(json_object_get_string(jobj_keypath), pin, NULL, NULL, &pkey);
+	/* PIN is a sized buffer, libssh requires a zero-terminated string */
+	if (pin) {
+		pin_str = crypt_safe_alloc(pin_size + 1);
+		if (!pin_str) {
+			json_object_put(jobj_token);
+			return -ENOMEM;
+		}
+		crypt_safe_memcpy(pin_str, pin, pin_size);
+		pin_str[pin_size] = '\0';
+	}
+
+	r = ssh_pki_import_privkey_file(json_object_get_string(jobj_keypath), pin_str, NULL, NULL, &pkey);
+	crypt_safe_free(pin_str);
 	if (r != SSH_OK) {
 		json_object_put(jobj_token);
 		if (r == SSH_EOF) {
