@@ -1094,6 +1094,8 @@ static void AddDeviceLuks(void)
 	EQ_(CRYPT_SLOT_INACTIVE, crypt_keyslot_status(cd, 7));
 	EQ_(CRYPT_SLOT_ACTIVE_LAST, crypt_keyslot_status(cd, 6));
 
+	FAIL_(crypt_keyslot_change_by_passphrase(cd, 6, 8, passphrase, strlen(passphrase), passphrase2, strlen(passphrase2)), "invalid keyslot");
+	FAIL_(crypt_keyslot_change_by_passphrase(cd, 6, -2, passphrase, strlen(passphrase), passphrase2, strlen(passphrase2)), "invalid keyslot");
 	EQ_(7, crypt_keyslot_change_by_passphrase(cd, 6, 7, passphrase, strlen(passphrase), passphrase2, strlen(passphrase2)));
 	EQ_(CRYPT_SLOT_ACTIVE_LAST, crypt_keyslot_status(cd, 7));
 	EQ_(7, crypt_activate_by_passphrase(cd, NULL, 7, passphrase2, strlen(passphrase2), 0));
