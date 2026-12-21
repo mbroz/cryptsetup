@@ -793,6 +793,9 @@ static int copy_data_forward(struct reenc_ctx *rc, int fd_old, int fd_new,
 	if (write_log(rc) < 0)
 		goto out;
 
+	/* dirty the device during ENCRYPT mode */
+	rc->stained = true;
+
 	while (!quit && rc->device_offset < rc->device_size) {
 		if ((rc->device_size - rc->device_offset) < (uint64_t)block_size)
 			block_size = rc->device_size - rc->device_offset;
