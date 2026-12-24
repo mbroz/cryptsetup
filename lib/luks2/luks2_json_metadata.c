@@ -523,6 +523,98 @@ static int hdr_validate_keyslots(struct crypt_device *cd, json_object *hdr_jobj)
 	return 0;
 }
 
+/* Key size of keyslots assigned to digest, 0 if there is no keyslot or sizes differ */
+static uint32_t digest_keyslots_key_size(json_object *jobj_keyslots, json_object *jobj_digest,
+					 bool *consistent)
+{
+	json_object *jarr_keys, *jobj_keyslot, *jobj_key_size;
+	uint32_t key_size = 0, ks_key_size;
+	int i;
+
+	*consistent = true;
+
+	if (!json_object_object_get_ex(jobj_digest, "keyslots", &jarr_keys))
+		return 0;
+
+	for (i = 0; i < (int) json_object_array_length(jarr_keys); i++) {
+		if (!json_object_object_get_ex(jobj_keyslots,
+				json_object_get_string(json_object_array_get_idx(jarr_keys, i)),
+				&jobj_keyslot) ||
+		    !json_object_object_get_ex(jobj_keyslot, "key_size", &jobj_key_size)) {
+			*consistent = false;
+			return 0;
+		}
+
+		ks_key_size = crypt_jobj_get_uint32(jobj_key_size);
+		if (i && ks_key_size != key_size) {
+			*consistent = false;
+			return 0;
+		}
+		key_size = ks_key_size;
+	}
+
+	return key_size;
+}
+
+/*
+ * A digest verifies one key, so all keyslots assigned to it must store
+ * a key of the same size. A segment is used with one key as well,
+ * except for the segment in reencryption that is assigned
+ * to both the old and the new key digest. The exception applies
+ * only if the reencryption requirement flag is set.
+ */
+static int hdr_validate_key_sizes(struct crypt_device *cd, json_object *hdr_jobj)
+{
+	json_object *jobj_digests, *jobj_keyslots, *jobj_segments, *jarr_segs;
+	uint32_t key_size, digest_key_size;
+	bool consistent, reencrypt;
+	struct luks2_hdr dummy = {
+		.jobj = hdr_jobj
+	};
+
+	/* digests, segments and keyslots are already validated */
+	if (!json_object_object_get_ex(hdr_jobj, "digests", &jobj_digests) ||
+	    !json_object_object_get_ex(hdr_jobj, "keyslots", &jobj_keyslots) ||
+	    !json_object_object_get_ex(hdr_jobj, "segments", &jobj_segments))
+		return 1;
+
+	json_object_object_foreach(jobj_digests, key, val) {
+		digest_keyslots_key_size(jobj_keyslots, val, &consistent);
+		if (!consistent) {
+			log_dbg(cd, "Keyslots assigned to digest %s have different key sizes.", key);
+			return 1;
+		}
+	}
+
+	/* segment in reencryption is valid only with the reencryption requirement flag */
+	reencrypt = LUKS2_reencrypt_requirement_candidate(&dummy);
+
+	json_object_object_foreach(jobj_segments, segment, jobj_segment) {
+		if (reencrypt && json_segment_contains_flag(jobj_segment, "in-reencryption", 0))
+			continue;
+
+		key_size = 0;
+		json_object_object_foreach(jobj_digests, key, val) {
+			UNUSED(key);
+			if (!json_object_object_get_ex(val, "segments", &jarr_segs) ||
+			    !LUKS2_array_jobj(jarr_segs, segment))
+				continue;
+
+			digest_key_size = digest_keyslots_key_size(jobj_keyslots, val, &consistent);
+			if (!digest_key_size)
+				continue;
+
+			if (key_size && digest_key_size != key_size) {
+				log_dbg(cd, "Digests assigned to segment %s have different key sizes.", segment);
+				return 1;
+			}
+			key_size = digest_key_size;
+		}
+	}
+
+	return 0;
+}
+
 static int hdr_validate_tokens(struct crypt_device *cd, json_object *hdr_jobj)
 {
 	json_object *jobj;
@@ -1235,6 +1327,7 @@ int LUKS2_hdr_validate(struct crypt_device *cd, json_object *hdr_jobj, uint64_t 
 		{ hdr_validate_digests  },
 		{ hdr_validate_segments },
 		{ hdr_validate_keyslots },
+		{ hdr_validate_key_sizes },
 		{ hdr_validate_config   },
 		{ hdr_validate_areas    },
 		{ NULL }
