@@ -1271,7 +1271,6 @@ dm_crypt_features
 bin_check jq
 bin_check sha256sum
 bin_check xxd
-bin_check setpriv
 
 if [ -n "$DM_SECTOR_SIZE" ]; then
 	TEST_SECTORS="512 4096"
@@ -3071,20 +3070,24 @@ $CRYPTSETUP -q reencrypt --init-only --volume-key-keyring $KEY_NAME_VK2 --new-vo
 $CRYPTSETUP luksDump $DEV | grep -q "online-reencrypt" && fail "Failed initialization with reencryption flag"
 
 echo "[39] Reencrypt rejects foreign keyring keys"
-prepare dev_size_mb=32
+if command -v setpriv >/dev/null; then
+	prepare dev_size_mb=32
 
-reformat_reencrypt_device
-echo $PWD1 | $CRYPTSETUP luksDump --dump-volume-key --volume-key-file $VKEY2 $DEV >/dev/null || fail
+	reformat_reencrypt_device
+	echo $PWD1 | $CRYPTSETUP luksDump --dump-volume-key --volume-key-file $VKEY2 $DEV >/dev/null || fail
 
-head -c 32 $VKEY1 | plant_foreign_vk_key $FOREIGN_KEY_NAME_VK || skip "Failed to plant another user's volume key (setpriv/uid 65534 unusable)."
-# valid old volume key in our own keyring
-head -c 64 $VKEY2 | keyctl padd user $KEY_NAME_VK2 %:$KEYRING > /dev/null || fail
-# the new volume key must not be read from another user's key
-$CRYPTSETUP -q reencrypt --force-no-keyslots --volume-key-keyring $KEY_NAME_VK2 \
---new-volume-key-keyring $FOREIGN_KEY_NAME_VK $DEV <&- 2>/dev/null && \
-fail "Reencrypt used a volume key planted by another user."
-# device is untouched: the original volume key still unlocks it
-$CRYPTSETUP open --test-passphrase --volume-key-keyring $KEY_NAME_VK2 $DEV <&- || fail
+	head -c 32 $VKEY1 | plant_foreign_vk_key $FOREIGN_KEY_NAME_VK || skip "Failed to plant another user's volume key (setpriv/uid 65534 unusable)."
+	# valid old volume key in our own keyring
+	head -c 64 $VKEY2 | keyctl padd user $KEY_NAME_VK2 %:$KEYRING > /dev/null || fail
+	# the new volume key must not be read from another user's key
+	$CRYPTSETUP -q reencrypt --force-no-keyslots --volume-key-keyring $KEY_NAME_VK2 \
+	--new-volume-key-keyring $FOREIGN_KEY_NAME_VK $DEV <&- 2>/dev/null && \
+	fail "Reencrypt used a volume key planted by another user."
+	# device is untouched: the original volume key still unlocks it
+	$CRYPTSETUP open --test-passphrase --volume-key-keyring $KEY_NAME_VK2 $DEV <&- || fail
+else
+	echo "WARNING: setpriv binary is missing, foreign keyring test skipped."
+fi
 
 echo [40] Reencrypt rejects small LUKS images
 preparebig 32
