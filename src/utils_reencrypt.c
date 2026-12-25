@@ -815,6 +815,10 @@ static int encrypt_luks2_init(struct crypt_device **cd, const char *data_device,
 		params.data_shift = imaxabs(data_shift) / SECTOR_SIZE,
 		params.resilience = "datashift";
 	}
+	r = set_digest_pbkdf_params(*cd);
+	if (r < 0)
+		goto out;
+
 	keyslot = !ARG_SET(OPT_KEY_SLOT_ID) ? 0 : ARG_INT32(OPT_KEY_SLOT_ID);
 	r = crypt_reencrypt_init_by_keyslot_context(*cd, NULL, NULL, kc,
 						    CRYPT_ANY_SLOT, keyslot,
@@ -2135,6 +2139,10 @@ static int reencrypt_luks2_init(struct crypt_device *cd, const char *data_device
 
 	if (vk_change && active_slots && !ARG_SET(OPT_FORCE_NO_KEYSLOTS_ID)) {
 		r = reencrypt_add_new_keyslots(cd, prefer_token, &kcs);
+		if (r < 0)
+			goto out;
+	} else {
+		r = set_digest_pbkdf_params(cd);
 		if (r < 0)
 			goto out;
 	}
