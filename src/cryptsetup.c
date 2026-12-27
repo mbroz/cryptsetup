@@ -3891,6 +3891,9 @@ static const char *verify_tcryptdump(void)
 	if ((ARG_SET(OPT_VERACRYPT_ID) || ARG_SET(OPT_DISABLE_VERACRYPT_ID)) && (!device_type || strcmp(device_type, "tcrypt")))
 		return _("Option --veracrypt or --disable-veracrypt is supported only for TCRYPT device type.");
 
+	if ((ARG_SET(OPT_VERACRYPT_PIM_ID) || ARG_SET(OPT_VERACRYPT_QUERY_PIM_ID)) && (!device_type || strcmp(device_type, "tcrypt")))
+		return _("Option --veracrypt-pim or --veracrypt-query-pim is supported only for TCRYPT device type.");
+
 	if (ARG_SET(OPT_VERACRYPT_PIM_ID) && ARG_SET(OPT_DISABLE_VERACRYPT_ID))
 		return _("Option --veracrypt-pim is supported only for VeraCrypt compatible devices.");
 
