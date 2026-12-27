@@ -82,10 +82,22 @@ int cryptsetup_token_open_pin(struct crypt_device *cd, int token, const char *pi
 	json_object_object_get_ex(jobj_token, "ssh_path",   &jobj_path);
 	json_object_object_get_ex(jobj_token, "ssh_keypath",&jobj_keypath);
 
+	/*
+	 * All values come from (unauthenticated) LUKS2 token metadata.
+	 * Do not touch the key file if the server is not in known hosts.
+	 */
+	ssh = sshplugin_session_init(cd, json_object_get_string(jobj_server),
+				   json_object_get_string(jobj_user));
+	if (!ssh) {
+		json_object_put(jobj_token);
+		return -EINVAL;
+	}
+
 	/* PIN is a sized buffer, libssh requires a zero-terminated string */
 	if (pin) {
 		pin_str = crypt_safe_alloc(pin_size + 1);
 		if (!pin_str) {
+			ssh_free(ssh);
 			json_object_put(jobj_token);
 			return -ENOMEM;
 		}
@@ -96,6 +108,7 @@ int cryptsetup_token_open_pin(struct crypt_device *cd, int token, const char *pi
 	r = ssh_pki_import_privkey_file(json_object_get_string(jobj_keypath), pin_str, NULL, NULL, &pkey);
 	crypt_safe_free(pin_str);
 	if (r != SSH_OK) {
+		ssh_free(ssh);
 		json_object_put(jobj_token);
 		if (r == SSH_EOF) {
 			crypt_log(cd, CRYPT_LOG_ERROR, "Failed to open and import private key.\n");
@@ -105,9 +118,8 @@ int cryptsetup_token_open_pin(struct crypt_device *cd, int token, const char *pi
 		return -EAGAIN;
 	}
 
-	ssh = sshplugin_session_init(cd, json_object_get_string(jobj_server),
-				   json_object_get_string(jobj_user));
-	if (!ssh) {
+	if (sshplugin_session_connect(cd, ssh) < 0) {
+		ssh_free(ssh);
 		json_object_put(jobj_token);
 		ssh_key_free(pkey);
 		return -EINVAL;

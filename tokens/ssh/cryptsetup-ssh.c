@@ -304,6 +304,13 @@ static int get_keyslot_for_passphrase(struct arguments *arguments, const char *p
 		return -EINVAL;
 	}
 
+	if (sshplugin_session_connect(cd, ssh) < 0) {
+		ssh_free(ssh);
+		ssh_key_free(pkey);
+		crypt_free(cd);
+		return -EINVAL;
+	}
+
 	r = sshplugin_public_key_auth(cd, ssh, pkey);
 	ssh_key_free(pkey);
 

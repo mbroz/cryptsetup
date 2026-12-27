@@ -13,6 +13,8 @@
 #include <libssh/libssh.h>
 #include <libssh/sftp.h>
 #include <fcntl.h>
+#include <unistd.h>
+#include <sys/socket.h>
 #include <libcryptsetup.h>
 #include "ssh-utils.h"
 #include "../lib/nls.h"
@@ -109,15 +111,10 @@ static int sshplugin_user_valid(const char *user)
 				 "0123456789._-@")] == '\0';
 }
 
-ssh_session sshplugin_session_init(struct crypt_device *cd, const char *host, const char *user)
+static ssh_session sshplugin_session_new(struct crypt_device *cd, const char *host, const char *user)
 {
 	int r, port = 22;
 	ssh_session ssh;
-
-	if (!sshplugin_user_valid(user)) {
-		crypt_log(cd, CRYPT_LOG_ERROR, _("Invalid SSH user name.\n"));
-		return NULL;
-	}
 
 	ssh = ssh_new();
 	if (!ssh)
@@ -134,8 +131,89 @@ ssh_session sshplugin_session_init(struct crypt_device *cd, const char *host, co
 		r = ssh_options_set(ssh, SSH_OPTIONS_PORT, &port);
 	if (r != SSH_OK) {
 		crypt_log(cd, CRYPT_LOG_ERROR, _("Cannot set SSH session options: "));
-		goto out;
+		crypt_log(cd, CRYPT_LOG_ERROR, ssh_get_error(ssh));
+		crypt_log(cd, CRYPT_LOG_ERROR, "\n");
+		ssh_free(ssh);
+		return NULL;
 	}
+
+	return ssh;
+}
+
+#if HAVE_DECL_SSH_SESSION_IS_KNOWN_SERVER
+/*
+ * Check that the server has a known hosts entry without contacting it.
+ *
+ * The ssh client configuration can change the host name and known hosts
+ * files. libssh applies it and expands the file names only inside
+ * ssh_connect(). Run ssh_connect() over a local socket with closed peer
+ * in a separate session, it processes all options and then fails with
+ * no network activity. The known hosts lookup then uses the same host
+ * name and files as the later check of the connected server.
+ *
+ * This check intentionally ignores StrictHostKeyChecking option.
+ */
+static int sshplugin_server_known(struct crypt_device *cd, const char *host, const char *user)
+{
+	int r, fds[2];
+	socket_t fd;
+	ssh_session ssh;
+
+	ssh = sshplugin_session_new(cd, host, user);
+	if (!ssh)
+		return -EINVAL;
+
+	if (socketpair(AF_UNIX, SOCK_STREAM, 0, fds) < 0) {
+		ssh_free(ssh);
+		return -EINVAL;
+	}
+	close(fds[1]);
+
+	/* libssh closes the descriptor with the session */
+	fd = fds[0];
+	if (ssh_options_set(ssh, SSH_OPTIONS_FD, &fd) != SSH_OK) {
+		close(fds[0]);
+		ssh_free(ssh);
+		return -EINVAL;
+	}
+
+	if (ssh_connect(ssh) == SSH_OK)
+		r = -EINVAL;
+	else if (ssh_session_has_known_hosts_entry(ssh) != SSH_KNOWN_HOSTS_OK) {
+		crypt_log(cd, CRYPT_LOG_ERROR, _("Server not known: "));
+		crypt_log(cd, CRYPT_LOG_ERROR, "\n");
+		r = -ENOENT;
+	} else
+		r = 0;
+
+	ssh_disconnect(ssh);
+	ssh_free(ssh);
+
+	return r;
+}
+#endif
+
+ssh_session sshplugin_session_init(struct crypt_device *cd, const char *host, const char *user)
+{
+	if (!sshplugin_user_valid(user)) {
+		crypt_log(cd, CRYPT_LOG_ERROR, _("Invalid SSH user name.\n"));
+		return NULL;
+	}
+
+#if HAVE_DECL_SSH_SESSION_IS_KNOWN_SERVER
+	/*
+	 * The host can come from (unauthenticated) LUKS2 token metadata.
+	 * Never contact a server that is not in known hosts.
+	 */
+	if (sshplugin_server_known(cd, host, user) < 0)
+		return NULL;
+#endif
+	return sshplugin_session_new(cd, host, user);
+}
+
+int sshplugin_session_connect(struct crypt_device *cd, ssh_session ssh)
+{
+	int r;
 
 	crypt_log(cd, CRYPT_LOG_NORMAL, "SSH token initiating ssh session.\n");
 
@@ -165,11 +243,9 @@ out:
 		crypt_log(cd, CRYPT_LOG_ERROR, ssh_get_error(ssh));
 		crypt_log(cd, CRYPT_LOG_ERROR, "\n");
 		ssh_disconnect(ssh);
-		ssh_free(ssh);
-		ssh = NULL;
 	}
 
-	return ssh;
+	return r == SSH_OK ? 0 : -EINVAL;
 }
 
 int sshplugin_public_key_auth(struct crypt_device *cd, ssh_session ssh, const ssh_key pkey)

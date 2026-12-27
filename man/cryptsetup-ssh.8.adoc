@@ -67,6 +67,10 @@ Print program version
 
 The information provided when adding the token (SSH server address, user and paths) will be stored in the LUKS2 header in plaintext.
 
+The SSH server must already be listed in the known_hosts file of the user running cryptsetup (see *ssh*(1)).
+A server that is not listed there is never contacted, even if the StrictHostKeyChecking option is disabled in the SSH client configuration.
+If the token is used to unlock the device, the SSH key file is not read for such a server.
+
 == AUTHORS
 
 The cryptsetup-ssh tool is written by Vojtech Trefny.
