@@ -1753,7 +1753,7 @@ static int reencrypt_recover_segment(struct crypt_device *cd,
 	case  REENC_PROTECTION_DATASHIFT:
 		log_dbg(cd, "Data shift based recovery.");
 
-		if (rseg == 0) {
+		if (rseg == 0 && rh->jobj_segment_moved) {
 			r = crypt_storage_wrapper_init(cd, &cw1, crypt_data_device(cd),
 					json_segment_get_offset(rh->jobj_segment_moved, 0), 0,
 					reencrypt_get_sector_size_old(hdr),

@@ -457,6 +457,26 @@ reencrypt_recover() { # $1 sector size, $2 resilience, $3 digest, [$4 header]
 	echo "[OK]"
 }
 
+reencrypt_recover_datashift() { # $1 sector size, $2 reduce size, $3 digest
+	echo -n "resilience mode: datashift ..."
+
+	error_writes $OVRDEV $OLD_DEV $ERROFFSET $ERRLENGTH
+	echo $PWD1 | $CRYPTSETUP reencrypt $DEV --reduce-device-size $2 --sector-size $1 --force-offline-reencrypt -q $FAST_PBKDF_ARGON >/dev/null 2>&1 && fail
+	fix_ios $OVRDEV $OLD_DEV
+
+	echo $PWD1 | $CRYPTSETUP -q repair $DEV || fail
+
+	check_hash $PWD1 $3
+
+	$CRYPTSETUP luksDump $DEV | grep -q "online-reencrypt"
+	if [ $? -eq 0 ]; then
+		echo $PWD1 | $CRYPTSETUP reencrypt $DEV --resume-only --sector-size $1 -q $FAST_PBKDF_ARGON || fail
+		check_hash $PWD1 $3
+	fi
+
+	echo "[OK]"
+}
+
 reencrypt_recover_online() { # $1 sector size, $2 resilience, $3 digest, [$4 header]
 	echo -n "resilience mode: $2 ..."
 	local _hdr=""
@@ -3141,6 +3161,39 @@ dmsetup remove --retry $DEV_OVERLAY || fail
 check_device_removed $DEV_HOTZONE_FORWARD
 echo $PWD1 | $CRYPTSETUP reencrypt $DEV --resume-only -q || fail
 $CRYPTSETUP luksDump $DEV | grep -q "online-reencrypt" && fail
+
+echo "[41] Reencryption with datashift recovery"
+prepare_linear_dev 64
+OFFSET=8192
+
+echo "sector size 512->512"
+
+# data are shifted backwards by 4MiBs, the last hotzone (no moved segment)
+# is written to the first 4MiBs after the new data offset (8MiBs)
+get_error_offsets 64 $((2*$OFFSET)) 512 $((3*$OFFSET))
+echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 --sector-size 512 --offset $OFFSET $FAST_PBKDF_ARGON $DEV || fail
+wipe $PWD1
+
+echo "ERR writes to sectors [$ERROFFSET,$(($ERROFFSET+$ERRLENGTH-1))] (last hotzone)"
+reencrypt_recover_datashift 512 4M $HASH5
+
+get_error_offsets 64 $((3*$OFFSET))
+echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 --sector-size 512 --offset $OFFSET $FAST_PBKDF_ARGON $DEV || fail
+wipe $PWD1
+
+echo "ERR writes to sectors [$ERROFFSET,$(($ERROFFSET+$ERRLENGTH-1))]"
+reencrypt_recover_datashift 512 4M $HASH5
+
+if [ -n "$DM_SECTOR_SIZE" ]; then
+	echo "sector size 512->4096"
+
+	get_error_offsets 64 $((2*$OFFSET)) 4096 $((3*$OFFSET))
+	echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 --sector-size 512 --offset $OFFSET $FAST_PBKDF_ARGON $DEV || fail
+	wipe $PWD1
+
+	echo "ERR writes to sectors [$ERROFFSET,$(($ERROFFSET+$ERRLENGTH-1))] (last hotzone)"
+	reencrypt_recover_datashift 4096 4M $HASH5
+fi
 
 remove_mapping
 cleanup_keyring
