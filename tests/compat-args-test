@@ -508,6 +508,8 @@ exp_pass luksFormat DEV -i 1000
 exp_pass luksFormat DEV --iter-time 4294967295
 exp_fail luksFormat DEV --iter-time 4294967296
 exp_fail luksFormat DEV --iter-time -1
+exp_fail luksFormat DEV --iter-time -18446744073709551615
+exp_fail luksFormat DEV --iter-time +1
 exp_fail luksFormat DEV --iter-time 1s
 exp_fail luksFormat DEV --iter-time x
 exp_pass luksFormat DEV --pbkdf-memory 32
@@ -551,9 +553,9 @@ exp_fail luksFormat DEV --keyfile-offset 18446744073709551616 --key-file F
 exp_pass luksAddKey DEV --new-keyfile-offset 8 NF
 exp_fail luksAddKey DEV --new-keyfile-offset x NF
 exp_fail luksAddKey DEV --new-keyfile-offset 18446744073709551616 NF
-# bug (negative value wraps)
-# exp_fail luksFormat DEV --keyfile-offset -1 --key-file F
-# exp_fail luksAddKey DEV --new-keyfile-offset -1 NF
+exp_fail luksFormat DEV --keyfile-offset -1 --key-file F
+exp_fail luksFormat DEV --keyfile-offset +1 --key-file F
+exp_fail luksAddKey DEV --new-keyfile-offset -1 NF
 exp_pass luksFormat DEV --align-payload 4294967295
 exp_fail luksFormat DEV --align-payload 4294967296
 exp_fail luksFormat DEV --align-payload x
@@ -604,10 +606,11 @@ exp_pass open DEV NAME --type plain -b 100
 exp_fail open DEV NAME --type plain --size x
 exp_fail open DEV NAME --type plain --size 1k
 exp_fail open DEV NAME --type plain --size 18446744073709551616
-# bug (negative value wraps)
-# exp_fail open DEV NAME --type plain --offset -1
-# exp_fail open DEV NAME --type plain --skip -1
-# exp_fail open DEV NAME --type plain --size -1
+exp_fail open DEV NAME --type plain --offset -1
+exp_fail open DEV NAME --type plain --offset -18446744073709551615
+exp_fail open DEV NAME --type plain --offset +1
+exp_fail open DEV NAME --type plain --skip -1
+exp_fail open DEV NAME --type plain --size -1
 exp_fail open DEV NAME --type plain --sector-size 0
 exp_fail open DEV NAME --type plain --sector-size 256
 exp_fail open DEV NAME --type plain --sector-size 4095
