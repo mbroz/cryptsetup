@@ -288,8 +288,7 @@ exp_pass open DEV NAME --refresh
 exp_pass refresh DEV NAME
 exp_fail refresh DEV NAME --test-passphrase
 
-# bug
-# exp_fail luksFormat DEV --reduce-device-size 64m
+exp_fail luksFormat DEV --reduce-device-size 64m
 exp_fail reencrypt DEV --reduce-device-size 2G # max 1g
 exp_fail reencrypt DEV --reduce-device-size $((64*1024*1024+1))
 exp_fail reencrypt DEV --reduce-device-size -64m
@@ -724,8 +723,8 @@ exp_fail reencrypt DEV --reduce-device-size x
 exp_fail reencrypt DEV --reduce-device-size 1x
 exp_pass reencrypt DEV --reduce-device-size 64m --device-size 32m
 exp_pass reencrypt DEV --encrypt --reduce-device-size 64m
-# bug
-# exp_fail resize NAME --reduce-device-size 64m
+exp_fail resize NAME --reduce-device-size 64m
+exp_fail open DEV NAME --reduce-device-size 64m
 
 echo "[6] Options allowed only with specific actions"
 exp_pass close NAME --cancel-deferred
