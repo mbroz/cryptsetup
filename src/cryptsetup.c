@@ -3990,6 +3990,12 @@ static const char *verify_reencrypt(void)
 	if (ARG_SET(OPT_USE_RANDOM_ID) && ARG_SET(OPT_USE_URANDOM_ID))
 		return _("Only one of --use-[u]random options is allowed.");
 
+	if (ARG_SET(OPT_ENCRYPT_ID) && ARG_SET(OPT_DECRYPT_ID))
+		return _("Options --encrypt and --decrypt cannot be combined.");
+
+	if (ARG_SET(OPT_INIT_ONLY_ID) && ARG_SET(OPT_RESUME_ONLY_ID))
+		return _("Options --init-only and --resume-only cannot be combined.");
+
 	if (ARG_UINT32(OPT_SECTOR_SIZE_ID) > MAX_SECTOR_SIZE)
 		return _("Unsupported encryption sector size.");
 

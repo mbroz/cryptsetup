@@ -1219,9 +1219,11 @@ exp_pass reencrypt DEV --offset 8192
 exp_pass reencrypt DEV -S 1
 exp_pass reencrypt DEV --type luks1
 exp_pass reencrypt DEV --type luks2
-# bugs
-# exp_fail reencrypt DEV --encrypt --decrypt
-# exp_fail reencrypt DEV --init-only --resume-only
+exp_fail reencrypt DEV --encrypt --decrypt
+exp_fail reencrypt DEV --new --decrypt
+exp_fail reencrypt DEV --init-only --resume-only
+exp_pass reencrypt DEV --encrypt --init-only
+exp_pass reencrypt DEV --decrypt --resume-only
 exp_fail reencrypt DEV --test-passphrase
 exp_fail reencrypt DEV --allow-discards
 exp_fail reencrypt DEV --persistent
