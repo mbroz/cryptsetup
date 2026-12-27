@@ -752,5 +752,19 @@ $CRYPTSETUP reencrypt $IMG $CS_PARAMS --force-offline-reencrypt --resilience non
 $CRYPTSETUP luksDump $IMG | grep -q "online-reencrypt" && fail
 img_check_ok
 
+echo "[12] Moved segment without datashift resilience"
+# forward direction and resilience none in encryption with moved segment (valid digest)
+remove_mapping
+dd if=/dev/urandom of=$KEY1 count=1 bs=32 >/dev/null 2>&1
+truncate -s 32M $IMG || fail
+$CRYPTSETUP reencrypt $FAST_PBKDF2 $CS_PARAMS --encrypt --init-only --force-offline-reencrypt --reduce-device-size 8M $IMG || fail
+img_json_save
+img_update_json '
+	del(.digests."1") |
+	.keyslots."1".direction = "forward" |
+	.keyslots."1".area.type = "none"'
+$CRYPTSETUP repair $IMG $CS_PARAMS || fail
+$CRYPTSETUP reencrypt $IMG $CS_PARAMS --force-offline-reencrypt 2>/dev/null && fail
+
 remove_mapping
 exit 0
