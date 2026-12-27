@@ -147,10 +147,9 @@ exp_pass luksFormat --subsystem S DEV --type luks2
 exp_pass config --label L --subsystem S DEV
 exp_pass config --label L DEV
 exp_pass config --subsystem S DEV
-# bug
-#exp_fail luksFormat --label L --subsystem S DEV --type luks1
-#exp_fail luksFormat --label L DEV --type luks1
-#exp_fail luksFormat --subsystem S DEV --type luks1
+exp_fail luksFormat --label L --subsystem S DEV --type luks1
+exp_fail luksFormat --label L DEV --type luks1
+exp_fail luksFormat --subsystem S DEV --type luks1
 exp_fail open DEV NAME --label L --subsystem S
 exp_fail open DEV NAME --label L
 exp_fail open DEV NAME --subsystem S
@@ -307,8 +306,7 @@ exp_fail luksFormat DEV NAME --keyslot-cipher ks
 exp_fail luksFormat DEV NAME --keyslot-key-size 32
 exp_pass luksFormat DEV NAME --keyslot-cipher ks --keyslot-key-size 32 --type luks2
 exp_fail open DEV NAME --keyslot-cipher ks --keyslot-key-size 32
-# bug
-# exp_fail luksFormat --type luks1 DEV NAME --keyslot-cipher ks --keyslot-key-size 32
+exp_fail luksFormat --type luks1 DEV NAME --keyslot-cipher ks --keyslot-key-size 32
 
 exp_pass open DEV NAME --test-passphrase --tries 1
 exp_fail open DEV NAME --test-passphrase --tries 0

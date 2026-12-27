@@ -1550,6 +1550,12 @@ static const char *verify_format_luks1(void)
 	if (ARG_SET(OPT_INTEGRITY_INLINE_ID))
 		return _("Inline hw tags are supported only for LUKS2 format.");
 
+	if (ARG_SET(OPT_LABEL_ID) || ARG_SET(OPT_SUBSYSTEM_ID))
+		return _("Label and subsystem options can be used only for LUKS2 format.");
+
+	if (ARG_SET(OPT_KEYSLOT_CIPHER_ID) || ARG_SET(OPT_KEYSLOT_KEY_SIZE_ID))
+		return _("Keyslot encryption parameters can be set only for LUKS2 device.");
+
 	return NULL;
 }
 
