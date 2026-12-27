@@ -675,9 +675,9 @@ exp_fail open DEV NAME --type plain --device-size 0x200
 exp_fail open DEV NAME --type plain --device-size 16777216T
 exp_fail open DEV NAME --type plain --device-size 36028797018963968s
 exp_fail open DEV NAME --type plain --device-size 18446744073709551616
-# bug
-# exp_fail open DEV NAME --type plain --device-size 1sB
-# exp_fail open DEV NAME --type plain --device-size 1siB
+exp_fail open DEV NAME --type plain --device-size 1sB
+exp_fail open DEV NAME --type plain --device-size 1siB
+exp_fail open DEV NAME --type plain --device-size 1SB
 exp_pass resize NAME --device-size 1m
 exp_fail resize NAME --device-size 0
 exp_fail resize NAME --device-size 511
