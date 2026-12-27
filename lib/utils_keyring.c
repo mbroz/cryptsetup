@@ -167,6 +167,7 @@ static key_serial_t find_key_by_type_and_desc(const char *type, const char *desc
 	char buf[1024];
 	char *newline;
 	size_t buffer_len = 0;
+	bool skip_line = false;
 
 	ssize_t n;
 
@@ -192,10 +193,12 @@ static key_serial_t find_key_by_type_and_desc(const char *type, const char *desc
 		while (newline != NULL && buffer_len != 0) {
 			*newline = '\0';
 
-			if ((id = keyring_process_proc_keys_line(buf, type, desc))) {
+			/* Never parse the rest of a line that did not fit in the buffer. */
+			if (!skip_line && (id = keyring_process_proc_keys_line(buf, type, desc))) {
 				close(f);
 				return id;
 			}
+			skip_line = false;
 
 			buffer_len -= newline - buf + 1;
 			if (buffer_len >= sizeof(buf)) {
@@ -205,6 +208,16 @@ static key_serial_t find_key_by_type_and_desc(const char *type, const char *desc
 			memmove(buf, newline + 1, buffer_len);
 			buf[buffer_len] = '\0';
 			newline = strchr(buf, '\n');
+		}
+
+		/*
+		 * The line is longer than the buffer (a key with a long description).
+		 * Skip it up to its end, the next read would have zero length
+		 * and would be taken as the end of file.
+		 */
+		if (buffer_len == sizeof(buf) - 1) {
+			buffer_len = 0;
+			skip_line = true;
 		}
 	}
 
