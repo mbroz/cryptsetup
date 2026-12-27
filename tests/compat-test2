@@ -1764,7 +1764,16 @@ if [ -n "$HAVE_KEYRING" ]; then
 	$CRYPTSETUP close $DEV_NAME || fail
 
 	# test linkning multiple VKs during reencryption
+	rm -f $VK_FILE
+	echo $PWD1 | $CRYPTSETUP luksDump -q $LOOPDEV --dump-volume-key --volume-key-file $VK_FILE >/dev/null || fail
 	echo $PWD1 | $CRYPTSETUP -q reencrypt $LOOPDEV --init-only
+
+	# the first key name is for the new VK, the second key name is for the old VK
+	echo $PWD1 | $CRYPTSETUP open --test-passphrase $LOOPDEV --link-vk-to-keyring "@s::%user:$KEY_NAME" --link-vk-to-keyring "@s::%user:$KEY_NAME2" || fail
+	keyctl pipe "%user:$KEY_NAME2" | cmp -s - $VK_FILE || fail "Old VK is not linked under the second key name."
+	keyctl pipe "%user:$KEY_NAME" | cmp -s - $VK_FILE && fail "Old VK is linked under the first key name."
+	keyctl unlink "%user:$KEY_NAME" @s || fail
+	keyctl unlink "%user:$KEY_NAME2" @s || fail
 
 	test_reencrypt_vk_link $KEY_NAME $KEY_NAME2 "@u"
 	test_reencrypt_vk_link $KEY_NAME $KEY_NAME2 "@u" "user"

@@ -4712,6 +4712,7 @@ static int crypt_volume_key_load_in_custom_keyring(struct crypt_device *cd,
 						   key_serial_t *kid2_out)
 {
 	key_serial_t kid1, kid2 = 0;
+	struct volume_key *vk_old = NULL;
 
 	assert(cd);
 	assert(cd->link_vk_to_keyring);
@@ -4727,13 +4728,24 @@ static int crypt_volume_key_load_in_custom_keyring(struct crypt_device *cd,
 	if (crypt_volume_key_next(vk) && !cd->user_key_name2)
 		return -EINVAL;
 
+	/*
+	 * Two volume keys are present only for LUKS2 device in reencryption.
+	 * Select keys by digest, the first key name is for the new volume key
+	 * and the second key name is for the old volume key.
+	 */
+	if (crypt_volume_key_next(vk)) {
+		vk_old = crypt_volume_key_by_id(vk, LUKS2_reencrypt_digest_old(&cd->u.luks2.hdr));
+		vk = crypt_volume_key_by_id(vk, LUKS2_reencrypt_digest_new(&cd->u.luks2.hdr));
+		if (!vk || !vk_old)
+			return -EINVAL;
+	}
+
 	kid1 = crypt_single_volume_key_load_in_custom_keyring(cd, vk, cd->user_key_name1);
 	if (kid1 <= 0)
 		return -EINVAL;
 
-	vk = crypt_volume_key_next(vk);
-	if (vk) {
-		kid2 = crypt_single_volume_key_load_in_custom_keyring(cd, vk, cd->user_key_name2);
+	if (vk_old) {
+		kid2 = crypt_single_volume_key_load_in_custom_keyring(cd, vk_old, cd->user_key_name2);
 		if (kid2 <= 0) {
 			crypt_unlink_key_from_custom_keyring(cd, kid1);
 			return -EINVAL;
