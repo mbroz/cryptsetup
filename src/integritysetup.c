@@ -246,7 +246,6 @@ static int action_resize(void)
 		.batch_mode = ARG_SET(OPT_BATCH_MODE_ID),
 		.json_output = ARG_SET(OPT_PROGRESS_JSON_ID),
 		.interrupt_message = _("\nWipe interrupted."),
-		.device = tools_get_device_name(crypt_get_device_name(cd), &backing_file)
 	};
 
 	if (ARG_SET(OPT_DEVICE_SIZE_ID))
@@ -257,6 +256,8 @@ static int action_resize(void)
 	r = crypt_init_by_name_and_header(&cd, action_argv[0], NULL);
 	if (r)
 		goto out;
+
+	prog_parms.device = tools_get_device_name(crypt_get_device_name(cd), &backing_file);
 
 	r = crypt_get_active_device(cd, action_argv[0], &cad);
 	if (r)
