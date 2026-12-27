@@ -1961,6 +1961,11 @@ static int reencrypt_luks2_init(struct crypt_device *cd, const char *data_device
 	if (!luks2_reencrypt_eligible(cd))
 		return -EINVAL;
 
+	if (ARG_SET(OPT_USE_RANDOM_ID))
+		crypt_set_rng_type(cd, CRYPT_RNG_RANDOM);
+	else if (ARG_SET(OPT_USE_URANDOM_ID))
+		crypt_set_rng_type(cd, CRYPT_RNG_URANDOM);
+
 	_set_reencryption_flags(&params.flags);
 
 	/* cipher */

@@ -178,6 +178,9 @@ exp_fail luksAddKey DEV --use-urandom --use-random
 exp_fail luksFormat DEV --use-urandom --use-random
 exp_pass luksFormat DEV --use-random
 exp_pass luksFormat DEV --use-urandom
+exp_fail reencrypt DEV --use-urandom --use-random
+exp_pass reencrypt DEV --use-random
+exp_pass reencrypt DEV --use-urandom
 
 exp_fail open DEV NAME --uuid $TEST_UUID
 exp_pass luksFormat DEV --uuid $TEST_UUID
