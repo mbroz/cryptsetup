@@ -2909,6 +2909,7 @@ static int reencrypt_decrypt_with_datashift_init(struct crypt_device *cd,
 		.uuid = crypt_get_uuid(cd),
 		.flags = CRYPT_ACTIVATE_SHARED /* turn off exclusive open checks */
 	};
+	const struct volume_key *vk;
 	json_object *jobj_segments_old;
 
 	assert(hdr);
@@ -3036,10 +3037,20 @@ static int reencrypt_decrypt_with_datashift_init(struct crypt_device *cd,
 		if (r)
 			goto out;
 
+		/*
+		 * Retain flags from the existing dm device. The keyring flag
+		 * can be inherited only if the volume key was uploaded
+		 * in keyring by reencrypt_verify_and_upload_keys above.
+		 */
+		dmd_source.flags |= dmd_target.flags;
+		vk = crypt_volume_key_by_id(*vks, LUKS2_reencrypt_digest_old(hdr));
+		if (!vk || !crypt_volume_key_description(vk))
+			dmd_source.flags &= ~CRYPT_ACTIVATE_KEYRING_KEY;
+
 		dmd_source.size = dmd_target.size;
 		r = LUKS2_assembly_multisegment_dmd(cd, hdr, *vks, LUKS2_get_segments_jobj(hdr), &dmd_source);
 		if (!r) {
-			r = dm_reload_device(cd, name, &dmd_source, dmd_target.flags, 0);
+			r = dm_reload_device(cd, name, &dmd_source, 0, 0);
 			if (r)
 				log_err(cd, _("Failed to reload device %s."), name);
 			else
