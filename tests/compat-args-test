@@ -1087,8 +1087,10 @@ exp_pass open DEV NAME --volume-key-file F --volume-key-file F2 --key-size 256 -
 exp_fail open DEV NAME --volume-key-file F --volume-key-file F2
 exp_fail open DEV NAME --volume-key-file F --volume-key-file F2 --key-size 256
 exp_fail open DEV NAME --volume-key-file F --volume-key-file F2 --volume-key-file F3
-# bug (alias is not counted)
-# exp_fail open DEV NAME --master-key-file F --master-key-file F2 --master-key-file F3
+exp_pass open DEV NAME --master-key-file F --master-key-file F2 --key-size 256 --key-size 512
+exp_fail open DEV NAME --master-key-file F --master-key-file F2
+exp_fail open DEV NAME --master-key-file F --master-key-file F2 --master-key-file F3
+exp_fail open DEV NAME --master-key-file F --volume-key-file F2 --master-key-file F3
 exp_pass luksFormat DEV --volume-key-file F
 exp_pass luksFormat DEV --master-key-file F
 exp_pass luksAddKey DEV --volume-key-file F

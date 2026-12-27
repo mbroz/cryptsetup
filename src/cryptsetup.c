@@ -4249,10 +4249,16 @@ static void basic_options_cb(poptContext popt_context,
 		 void *data __attribute__((unused)))
 {
 	char buf[128];
-	tools_parse_arg_value(popt_context, tool_core_args[key->val].type, tool_core_args + key->val, arg, key->val, needs_size_conversion);
+	int id = key->val;
+
+	tools_parse_arg_value(popt_context, tool_core_args[id].type, tool_core_args + id, arg, id, needs_size_conversion);
+
+	/* an alias must get the same additional handling as the original option */
+	if (tool_core_args[id].type == CRYPT_ARG_ALIAS)
+		id = tool_core_args[id].u.o.id;
 
 	/* special cases additional handling */
-	switch (key->val) {
+	switch (id) {
 	case OPT_DEBUG_JSON_ID:
 		/* fall through */
 	case OPT_DEBUG_ID:
