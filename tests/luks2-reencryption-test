@@ -1419,6 +1419,16 @@ if [ -n "$DM_SECTOR_SIZE" ]; then
 	echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q -s 128 -c aes-cbc-essiv:sha256 --resilience checksum --sector-size 512 $FAST_PBKDF_ARGON || fail
 	check_hash $PWD1 $HASH2
 fi
+# reencryption with data shift
+prepare dev_size_mb=32
+echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 -s 128 -c aes-cbc-essiv:sha256 --offset 8192 $FAST_PBKDF_ARGON $DEV || fail
+wipe $PWD1
+# area between the old and the new data offset must not keep data encrypted by the old volume key
+HASH_OLD=$(dd if=$DEV bs=512 skip=8192 count=$((12*1024*2)) 2>/dev/null | sha1sum | cut -d' ' -f1)
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q --reduce-device-size 12M $FAST_PBKDF_ARGON || fail
+check_hash $PWD1 $HASH10
+HASH_NEW=$(dd if=$DEV bs=512 skip=8192 count=$((12*1024*2)) 2>/dev/null | sha1sum | cut -d' ' -f1)
+[ "$HASH_OLD" != "$HASH_NEW" ] || fail "Old data were not wiped."
 echo "[OK]"
 
 echo "[2] Encryption with data shift"
@@ -3192,6 +3202,23 @@ wipe $PWD1
 
 echo "ERR writes to sectors [$ERROFFSET,$(($ERROFFSET+$ERRLENGTH-1))] (last hotzone)"
 reencrypt_recover_datashift 512 4M $HASH5
+
+# The last hotzone is recovered from the area between the old and the new data offset.
+# If the recovery fails in LUKS2 header write, this area must not be wiped yet.
+get_error_offsets 64 $((2*$OFFSET)) 512 $((3*$OFFSET))
+echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 --sector-size 512 --offset $OFFSET $FAST_PBKDF_ARGON $DEV || fail
+wipe $PWD1
+
+echo "ERR writes to sectors [$ERROFFSET,$(($ERROFFSET+$ERRLENGTH-1))] (last hotzone, interrupted recovery)"
+error_writes $OVRDEV $OLD_DEV $ERROFFSET $ERRLENGTH
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV --reduce-device-size 4M --sector-size 512 --force-offline-reencrypt -q $FAST_PBKDF_ARGON >/dev/null 2>&1 && fail
+fix_ios $OVRDEV $OLD_DEV
+error_writes $OVRDEV $OLD_DEV 0 64
+echo $PWD1 | $CRYPTSETUP -q repair $DEV >/dev/null 2>&1 && fail
+fix_ios $OVRDEV $OLD_DEV
+echo $PWD1 | $CRYPTSETUP -q repair $DEV || fail
+check_hash $PWD1 $HASH5
+echo "[OK]"
 
 get_error_offsets 64 $((3*$OFFSET))
 echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 --sector-size 512 --offset $OFFSET $FAST_PBKDF_ARGON $DEV || fail

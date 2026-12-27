@@ -4476,6 +4476,26 @@ static int reencrypt_wipe_unused_device_area(struct crypt_device *cd,
 			ret = r;
 	}
 
+	/*
+	 * After reencryption with data shift in backward direction, the area between
+	 * the old and the new data offset still contains data encrypted by the old key.
+	 */
+	if (rh->mode == CRYPT_REENCRYPT_REENCRYPT && rh->rp.type == REENC_PROTECTION_DATASHIFT &&
+	    rh->direction == CRYPT_REENCRYPT_BACKWARD) {
+		offset = reencrypt_get_data_offset_old(hdr);
+		if (offset >= reencrypt_get_data_offset_new(hdr) ||
+		    (!crypt_header_is_detached(cd) && offset < LUKS2_hdr_and_areas_size(hdr)))
+			return ret ?: -EINVAL;
+
+		length = reencrypt_get_data_offset_new(hdr) - offset;
+		log_dbg(cd, "Wiping %" PRIu64 " bytes of old data at offset %" PRIu64,
+			length, offset);
+		r = crypt_wipe_device(cd, crypt_data_device(cd), CRYPT_WIPE_RANDOM,
+				offset, length, 1024 * 1024, NULL, NULL);
+		if (r < 0 && !ret)
+			ret = r;
+	}
+
 	return ret;
 }
 
