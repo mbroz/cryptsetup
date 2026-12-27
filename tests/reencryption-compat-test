@@ -325,6 +325,8 @@ echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks1 -c aes-cbc-essiv:sha256 -s 1
 wipe $PWD1
 echo $PWD1 | $REENC $LOOPDEV1 -q -s 256 --reduce-device-size 1024S $FAST_PBKDF || fail
 check_hash $PWD1 $HASH2
+# Data encrypted by the old key must not remain between new keyslots and new data offset
+[ $(dd if=$LOOPDEV1 bs=512 skip=2056 count=1016 2>/dev/null | tr -d '\0' | wc -c) -eq 0 ] || fail "Old data left on device"
 echo $PWD1 | $REENC $LOOPDEV1 -q $FAST_PBKDF || fail
 check_hash $PWD1 $HASH2
 $CRYPTSETUP --type luks1 luksDump $LOOPDEV1 > /dev/null || fail
@@ -384,6 +386,13 @@ prepare 8192
 OFFSET=4096
 echo fake | $REENC $LOOPDEV1 -d $KEY1 --new --type luks1 --reduce-device-size "$OFFSET"S -q $FAST_PBKDF || fail
 $CRYPTSETUP open --test-passphrase $LOOPDEV1 -d $KEY1 || fail
+# Plaintext must not remain between keyslots and data offset
+tr '\0' 'x' </dev/zero | dd of=$LOOPDEV1 bs=1M >/dev/null 2>&1
+SIZE=$(blockdev --getsz $LOOPDEV1)
+HASH_X=$(head -c $((($SIZE - $OFFSET) * 512)) $LOOPDEV1 | sha256sum | cut -d' ' -f 1)
+echo $PWD1 | $REENC $LOOPDEV1 -s 256 --new --type luks1 --reduce-device-size "$OFFSET"S -q $FAST_PBKDF || fail
+check_hash $PWD1 $HASH_X
+dd if=$LOOPDEV1 bs=512 skip=2056 count=$(($OFFSET - 2056)) 2>/dev/null | grep -q x && fail "Plaintext left on device"
 wipe_dev $LOOPDEV1
 fi
 

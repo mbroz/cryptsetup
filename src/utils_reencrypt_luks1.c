@@ -927,6 +927,30 @@ static int detect_interrupt(uint64_t size __attribute__((unused)),
 	return r;
 }
 
+/*
+ * Data were moved to a higher offset (--reduce-device-size).
+ * The beginning of the old data area is no longer used,
+ * but it still contains the old data (plaintext in encryption).
+ */
+static int wipe_old_data_start(struct reenc_ctx *rc, size_t block_size)
+{
+	struct crypt_device *cd = NULL;
+	int r;
+
+	if ((r = crypt_init_data_device(&cd, rc->header_file_org, rc->device)) ||
+	    (r = crypt_load(cd, CRYPT_LUKS1, NULL)))
+		goto out;
+
+	log_dbg("Zeroing beginning of old data area.");
+	r = crypt_wipe(cd, NULL, CRYPT_WIPE_ZERO,
+		       crypt_get_data_offset(cd) * SECTOR_SIZE,
+		       rc->device_size_org_real - rc->device_size_new_real,
+		       block_size, 0, detect_interrupt, NULL);
+out:
+	crypt_free(cd);
+	return quit ? -EAGAIN : r;
+}
+
 static int copy_data(struct reenc_ctx *rc)
 {
 	struct crypt_device *wipe_cd;
@@ -999,6 +1023,18 @@ static int copy_data(struct reenc_ctx *rc)
 				   detect_interrupt, NULL);
 			crypt_free(wipe_cd);
 		}
+	}
+
+	/* Zero (wipe) beginning of the old data area if data were moved
+	 * to a higher offset. (To not leave the old data here.) */
+	if (!r && rc->reencrypt_direction == BACKWARD &&
+	    rc->device_size_org_real > rc->device_size_new_real) {
+		/* Log must contain the final offset before the old data
+		 * are destroyed, resume must not repeat the data copy. */
+		if (write_log(rc) < 0 || fsync(rc->log_fd) < 0)
+			r = -EIO;
+		else
+			r = wipe_old_data_start(rc, block_size);
 	}
 
 	set_int_block(1);
