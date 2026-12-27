@@ -583,8 +583,11 @@ exp_pass luksAddKey DEV --new-key-slot 1
 exp_fail luksAddKey DEV --new-key-slot x
 exp_fail luksAddKey DEV --new-key-slot 2147483648
 exp_fail luksAddKey DEV --new-key-slot -2147483649
-# bug
-# exp_fail luksAddKey DEV --new-key-slot -2
+# -1 means any keyslot
+exp_pass luksAddKey DEV --new-key-slot -1
+exp_pass luksAddKey DEV --key-slot 1 --new-key-slot -1
+exp_fail luksAddKey DEV --new-key-slot -2
+exp_fail luksChangeHwKey DEV --new-key-slot -2
 exp_pass open DEV NAME --token-id 0
 exp_pass open DEV NAME --token-id 2147483647
 exp_fail open DEV NAME --token-id 2147483648

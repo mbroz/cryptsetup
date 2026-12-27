@@ -4323,6 +4323,11 @@ static void basic_options_cb(poptContext popt_context,
 	case OPT_KEY_SLOT_ID:
 		check_key_slot_value(popt_context);
 		break;
+	case OPT_NEW_KEY_SLOT_ID:
+		if (ARG_INT32(OPT_NEW_KEY_SLOT_ID) < CRYPT_ANY_SLOT)
+			usage(popt_context, EXIT_FAILURE, _("Key slot is invalid."),
+			      poptGetInvocationName(popt_context));
+		break;
 	case OPT_KEYSLOT_KEY_SIZE_ID:
 		if (ARG_UINT32(OPT_KEYSLOT_KEY_SIZE_ID) == 0)
 			usage(popt_context, EXIT_FAILURE, poptStrerror(POPT_ERROR_BADNUMBER),
