@@ -69,7 +69,8 @@ static int set_keyslot_params(struct crypt_device *cd, int keyslot)
 
 	/* if requested any of those just reinitialize context pbkdf */
 	if (set_pbkdf || ARG_SET(OPT_HASH_ID) || ARG_SET(OPT_PBKDF_FORCE_ITERATIONS_ID) ||
-	    ARG_SET(OPT_ITER_TIME_ID))
+	    ARG_SET(OPT_ITER_TIME_ID) || ARG_SET(OPT_PBKDF_MEMORY_ID) ||
+	    ARG_SET(OPT_PBKDF_PARALLEL_ID))
 		return set_pbkdf_params(cd, CRYPT_LUKS2);
 
 	if (crypt_keyslot_get_pbkdf(cd, keyslot, &pbkdf))
@@ -84,6 +85,9 @@ static int set_keyslot_params(struct crypt_device *cd, int keyslot)
  * No new keyslot is created here, context PBKDF is used only for
  * the reencryption verification digest. Do not run PBKDF benchmark for it
  * (as in reencryption initialization, see set_keyslot_params).
+ *
+ * The digest always uses PBKDF2, so the memory and parallel cost options
+ * have no meaning here and are intentionally not in the list below.
  */
 static int set_digest_pbkdf_params(struct crypt_device *cd)
 {

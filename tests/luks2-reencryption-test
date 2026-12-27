@@ -2297,6 +2297,11 @@ echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q --keyslot-cipher aes-xts-plain64 --ke
 $CRYPTSETUP luksDump $DEV | grep -e "1: luks2" -A8 | grep -q "Cipher: *aes-xts-plain64" || fail
 $CRYPTSETUP luksDump $DEV | grep -e "1: luks2" -A8 | grep -q "Cipher key: *512 bits" || fail
 
+# PBKDF cost options must not be ignored
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q --pbkdf-memory 8 2>/dev/null && fail
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q --pbkdf-parallel 99 2>/dev/null && fail
+$CRYPTSETUP luksDump $DEV | grep -q "1: luks2" || fail
+
 echo "[23] Reencryption with specified new volume key"
 prepare dev_size_mb=32
 echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 -s 256 -c aes-cbc-essiv:sha256 --offset 8192 $FAST_PBKDF_ARGON $DEV || fail
