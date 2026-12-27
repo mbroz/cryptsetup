@@ -3926,6 +3926,9 @@ static const char *verify_open(void)
 	if (ARG_SET(OPT_OFFSET_ID) && strcmp_or_null(device_type, "plain") && strcmp(device_type, "loopaes"))
 		return _("Option --offset with open action is only supported for plain and loopaes devices.");
 
+	if ((ARG_SET(OPT_SIZE_ID) || ARG_SET(OPT_DEVICE_SIZE_ID)) && strcmp_or_null(device_type, "plain"))
+		return _("Options --size and --device-size are supported only for open of plain device.");
+
 	if (ARG_SET(OPT_TCRYPT_HIDDEN_ID) && ARG_SET(OPT_ALLOW_DISCARDS_ID))
 		return _("Option --tcrypt-hidden cannot be combined with --allow-discards.");
 

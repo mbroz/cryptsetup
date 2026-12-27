@@ -293,8 +293,13 @@ exp_pass reencrypt DEV --reduce-device-size 64m
 # bugs
 # exp_fail open DEV --decrypt --header H
 # exp_fail open DEV --encrypt
-# exp_fail open DEV NAME --device-size 32m
-# exp_fail open DEV NAME --size 100
+exp_fail open DEV NAME --device-size 32m
+exp_fail open DEV NAME --size 100
+exp_fail open DEV NAME --type luks2 --device-size 32m
+exp_fail open DEV NAME --type loopaes --size 100
+exp_fail open DEV NAME --type tcrypt --size 100
+exp_fail open DEV NAME --type bitlk --device-size 32m
+exp_pass open DEV NAME --refresh --device-size 32m
 exp_pass open DEV NAME --device-size 32m --type plain
 exp_fail open DEV NAME --device-size $((32*1024*1024+1)) --type plain
 exp_pass open DEV NAME --size 100 --type plain
