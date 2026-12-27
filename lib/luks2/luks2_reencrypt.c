@@ -230,7 +230,8 @@ static const char *reencrypt_resilience_hash(struct luks2_hdr *hdr)
 	json_object_object_get_ex(jobj_keyslot, "area", &jobj_area);
 	if (!json_object_object_get_ex(jobj_area, "type", &jobj_type))
 		return NULL;
-	if (strcmp(json_object_get_string(jobj_type), "checksum"))
+	if (strcmp(json_object_get_string(jobj_type), "checksum") &&
+	    strcmp(json_object_get_string(jobj_type), "datashift-checksum"))
 		return NULL;
 	if (!json_object_object_get_ex(jobj_area, "hash", &jobj_hash))
 		return NULL;
