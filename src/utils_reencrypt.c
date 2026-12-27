@@ -56,8 +56,16 @@ static int set_keyslot_params(struct crypt_device *cd, int keyslot)
 		key_size = DEFAULT_LUKS2_KEYSLOT_KEYBITS / 8;
 	}
 
-	if (crypt_keyslot_set_encryption(cd, cipher, key_size))
+	/* keyslot encryption set by options replaces the one of the old keyslot */
+	if (ARG_SET(OPT_KEYSLOT_CIPHER_ID)) {
+		cipher = ARG_STR(OPT_KEYSLOT_CIPHER_ID);
+		key_size = ARG_UINT32(OPT_KEYSLOT_KEY_SIZE_ID) / 8;
+	}
+
+	if (crypt_keyslot_set_encryption(cd, cipher, key_size)) {
+		log_err(_("Keyslot encryption parameters are not compatible with LUKS2 keyslot encryption."));
 		return -EINVAL;
+	}
 
 	/* if requested any of those just reinitialize context pbkdf */
 	if (set_pbkdf || ARG_SET(OPT_HASH_ID) || ARG_SET(OPT_PBKDF_FORCE_ITERATIONS_ID) ||

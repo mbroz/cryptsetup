@@ -2289,6 +2289,14 @@ done
 echo $PWD1 | $CRYPTSETUP reencrypt $DEV --init-only -q $FAST_PBKDF_ARGON || fail
 $CRYPTSETUP luksDump $DEV | grep -q "online-reencrypt" || fail
 
+# keyslot encryption options must be applied to new keyslots
+echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 --offset 32768 -S0 --keyslot-cipher aes-cbc-essiv:sha256 --keyslot-key-size 128 $FAST_PBKDF_ARGON $DEV || fail
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q --keyslot-cipher null --keyslot-key-size 256 2>/dev/null && fail
+$CRYPTSETUP luksDump $DEV | grep -e "0: luks2" -A8 | grep -q "Cipher: *aes-cbc-essiv:sha256" || fail
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q --keyslot-cipher aes-xts-plain64 --keyslot-key-size 512 || fail
+$CRYPTSETUP luksDump $DEV | grep -e "1: luks2" -A8 | grep -q "Cipher: *aes-xts-plain64" || fail
+$CRYPTSETUP luksDump $DEV | grep -e "1: luks2" -A8 | grep -q "Cipher key: *512 bits" || fail
+
 echo "[23] Reencryption with specified new volume key"
 prepare dev_size_mb=32
 echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 -s 256 -c aes-cbc-essiv:sha256 --offset 8192 $FAST_PBKDF_ARGON $DEV || fail
