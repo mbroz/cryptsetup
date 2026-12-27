@@ -214,8 +214,11 @@ exp_pass open DEV NAME --offset 16384 --type loopaes
 exp_fail open DEV NAME --tcrypt-hidden
 exp_fail open DEV NAME --tcrypt-system
 exp_fail open DEV NAME --tcrypt-backup
-# bug
-# exp_fail open DEV NAME --tcrypt-hidden --tcrypt-system --tcrypt-backup --type tcrypt
+exp_fail open DEV NAME --tcrypt-hidden --tcrypt-system --tcrypt-backup --type tcrypt
+exp_fail open DEV NAME --tcrypt-system --tcrypt-backup --type tcrypt
+exp_fail tcryptDump DEV --tcrypt-system --tcrypt-backup
+exp_pass open DEV NAME --tcrypt-hidden --tcrypt-system --type tcrypt
+exp_pass open DEV NAME --tcrypt-hidden --tcrypt-backup --type tcrypt
 exp_pass open DEV NAME --tcrypt-hidden --type tcrypt
 exp_pass open DEV NAME --tcrypt-backup --type tcrypt
 exp_pass open DEV NAME --tcrypt-system --type tcrypt

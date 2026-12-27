@@ -3890,6 +3890,9 @@ static const char *verify_tcryptdump(void)
 	if ((ARG_SET(OPT_TCRYPT_HIDDEN_ID) || ARG_SET(OPT_TCRYPT_SYSTEM_ID) || ARG_SET(OPT_TCRYPT_BACKUP_ID)) && (!device_type || strcmp(device_type, "tcrypt")))
 		return _("Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only for TCRYPT device.");
 
+	if (ARG_SET(OPT_TCRYPT_SYSTEM_ID) && ARG_SET(OPT_TCRYPT_BACKUP_ID))
+		return _("Options --tcrypt-system and --tcrypt-backup cannot be combined.");
+
 	if ((ARG_SET(OPT_VERACRYPT_ID) || ARG_SET(OPT_DISABLE_VERACRYPT_ID)) && (!device_type || strcmp(device_type, "tcrypt")))
 		return _("Option --veracrypt or --disable-veracrypt is supported only for TCRYPT device type.");
 
