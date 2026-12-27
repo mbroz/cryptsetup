@@ -242,5 +242,25 @@ else
 	echo [N/A]
 fi
 
+# LRW uses 128 bits of the key as the tweak key, the rest must be enough for the cipher
+echo -n "LRW key size:"
+echo $PASSWORD | $CRYPTSETUP luksFormat --type luks1 $FAST_PBKDF2 -c serpent-lrw-benbi -s 128 /dev/mapper/$DEV_NAME >/dev/null 2>&1
+if [ $? -eq 0 ] ; then
+	echo $PASSWORD | $CRYPTSETUP luksFormat --type luks2 $FAST_PBKDF2 -c serpent-lrw-benbi -s 128 --offset 8192 /dev/mapper/$DEV_NAME >/dev/null 2>&1 && fail
+	echo $PASSWORD | $CRYPTSETUP luksFormat --type luks2 $FAST_PBKDF2 -c serpent-lrw-benbi -s 192 --offset 8192 /dev/mapper/$DEV_NAME >/dev/null 2>&1 || fail
+	echo $PASSWORD | $CRYPTSETUP luksOpen /dev/mapper/$DEV_NAME "$DEV_NAME"_tstdev >/dev/null 2>&1 || fail
+	dmremove "$DEV_NAME"_tstdev
+	# reencryption to a short key must be refused
+	echo $PASSWORD | $CRYPTSETUP reencrypt -q --init-only $FAST_PBKDF2 -c serpent-lrw-benbi --new-key-size 128 /dev/mapper/$DEV_NAME >/dev/null 2>&1 && fail
+	# LUKS1 does not limit the key size, conversion to LUKS2 must be refused
+	echo $PASSWORD | $CRYPTSETUP luksFormat --type luks1 $FAST_PBKDF2 -c serpent-lrw-benbi -s 128 /dev/mapper/$DEV_NAME >/dev/null 2>&1 || fail
+	$CRYPTSETUP convert -q --type luks2 /dev/mapper/$DEV_NAME >/dev/null 2>&1 && fail
+	echo $PASSWORD | $CRYPTSETUP luksOpen /dev/mapper/$DEV_NAME "$DEV_NAME"_tstdev >/dev/null 2>&1 || fail
+	dmremove "$DEV_NAME"_tstdev
+	echo [OK]
+else
+	echo [N/A]
+fi
+
 cleanup
 exit 0

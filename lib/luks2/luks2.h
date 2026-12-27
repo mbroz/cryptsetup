@@ -384,6 +384,12 @@ int LUKS2_activate(struct crypt_device *cd,
 	struct volume_key *opal_key,
 	uint32_t flags);
 
+int LUKS2_check_mode_key_size(struct crypt_device *cd,
+	const char *cipher,
+	const char *cipher_mode,
+	size_t volume_key_size,
+	size_t integrity_key_size);
+
 int LUKS2_activate_multi(struct crypt_device *cd,
 	const char *name,
 	struct volume_key *vks,

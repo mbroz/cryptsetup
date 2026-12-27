@@ -558,6 +558,10 @@ int LUKS2_luks1_to_luks2(struct crypt_device *cd, struct luks_phdr *hdr1, struct
 		return -EINVAL;
 	}
 
+	r = LUKS2_check_mode_key_size(cd, hdr1->cipherName, hdr1->cipherMode, hdr1->keyBytes, 0);
+	if (r < 0)
+		return r;
+
 	r = snprintf(cipher_spec, sizeof(cipher_spec), "%s-%s", hdr1->cipherName, hdr1->cipherMode);
 	if (r < 0 || (size_t)r >= sizeof(cipher_spec))
 		return -EINVAL;

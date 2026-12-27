@@ -398,6 +398,44 @@ bool crypt_is_cipher_multikey(const char *cipher_spec)
 }
 
 /*
+ * Return size (in bytes) of the key part that dm-crypt does not use
+ * as the cipher key. LRW mode uses the last 16 bytes as the tweak key.
+ * TCW IV uses the IV seed (of the IV size) and 16 bytes for whitening.
+ * If iv_size is 0 (unknown), the largest TCW IV seed (16 bytes) is used.
+ * The specification is split to alphanumeric words as in
+ * crypt_is_cipher_mode_unsupported(), names are case-sensitive in kernel.
+ */
+size_t crypt_cipher_mode_key_size(const char *cipher_spec, size_t iv_size)
+{
+	const char *word;
+	size_t len, key_size = 0;
+
+	/* Null cipher is always cipher_null-ecb */
+	if (!cipher_spec || crypt_is_cipher_null(cipher_spec))
+		return 0;
+
+	for (word = cipher_spec; *word; word += len) {
+		/* Skip separators */
+		while (*word && !isalnum((unsigned char)*word))
+			word++;
+
+		len = 0;
+		while (isalnum((unsigned char)word[len]))
+			len++;
+
+		if (len != 3)
+			continue;
+
+		if (!strncmp(word, "lrw", len))
+			key_size += 16;
+		else if (!strncmp(word, "tcw", len))
+			key_size += (iv_size ?: 16) + 16;
+	}
+
+	return key_size;
+}
+
+/*
  * Cipher modes that are not supported (not safe for disk encryption).
  */
 static const char *unsupported_cipher_modes[] = {
