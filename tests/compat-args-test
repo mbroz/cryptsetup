@@ -131,15 +131,13 @@ exp_fail luksAddKey DEV --key-size 31 # --unbound
 exp_fail close NAME --key-size 32
 exp_fail luksUUID DEV --key-size 32
 
-# bug
-# exp_fail luksFormat DEV --type luks1 --integrity hmac-sha256
+exp_fail luksFormat DEV --type luks1 --integrity hmac-sha256
 exp_pass luksFormat DEV --type luks2 --integrity hmac-sha256
 exp_fail open DEV NAME --integrity hmac-sha256
 
 exp_pass luksFormat DEV --type luks2 --integrity hmac-sha256 --integrity-no-wipe
 exp_fail luksFormat DEV --type luks2 --integrity-no-wipe
-# bug
-# exp_fail luksFormat DEV --type luks1 --integrity hmac-sha256 --integrity-no-wipe
+exp_fail luksFormat DEV --type luks1 --integrity hmac-sha256 --integrity-no-wipe
 exp_fail open DEV NAME --integrity-no-wipe
 exp_fail open DEV NAME --integrity-no-wipe --integrity hmac-sha256
 
@@ -970,7 +968,19 @@ exp_fail luksFormat DEV --new-key-slot 1
 exp_fail luksFormat DEV --new-keyfile NF
 exp_fail luksFormat DEV --sector-size 4096 --iv-large-sectors
 
-echo "[7] Open options"
+echo "[7] LUKS1 format options"
+exp_pass luksFormat DEV --type luks1
+exp_pass luksFormat DEV --type luks1 --sector-size 512
+exp_pass luksFormat DEV --type luks1 -c aes-xts-plain64 -s 512 -h sha256 --align-payload 8192
+exp_fail luksFormat DEV --type luks1 --sector-size 4096
+exp_fail luksFormat DEV --type luks1 -I hmac-sha256
+exp_fail luksFormat DEV --type luks1 --integrity hmac-sha256 --integrity-inline
+exp_fail luksFormat DEV --type luks1 --luks2-metadata-size 16k
+exp_fail luksFormat DEV --type luks1 --luks2-keyslots-size 16m
+exp_fail luksFormat DEV --type luks1 --hw-opal
+exp_fail luksFormat DEV --type luks1 --hw-opal-only
+
+echo "[8] Open options"
 exp_pass open DEV NAME -M plain -c aes-xts-plain64 -s 256 -h sha256
 exp_pass open DEV NAME --type plain --readonly
 exp_pass open DEV NAME -r
@@ -1056,7 +1066,7 @@ exp_fail tcryptDump DEV --test-passphrase
 exp_fail tcryptDump DEV --skip 8
 exp_fail tcryptDump DEV --shared
 
-echo "[8] Key files and volume keys"
+echo "[9] Key files and volume keys"
 exp_pass open DEV NAME --key-file F
 exp_pass open DEV NAME --key-file -
 exp_pass open DEV NAME --key-file F --keyfile-size 8 --keyfile-offset 8
@@ -1150,7 +1160,7 @@ exp_fail close NAME --key-description D
 exp_fail luksChangeKey DEV --new-key-description ND
 exp_fail open DEV NAME --new-key-description ND
 
-echo "[9] Token action"
+echo "[10] Token action"
 exp_fail token blah DEV
 exp_fail token ADD DEV --key-description D
 exp_fail token list DEV
@@ -1184,7 +1194,7 @@ exp_fail token unassign DEV --token-id 1 -S 1 --unbound
 exp_fail token add DEV --key-description D --test-passphrase
 exp_fail token add DEV --key-description D --key-size 256
 
-echo "[10] Reencrypt options"
+echo "[11] Reencrypt options"
 exp_pass reencrypt --active-name NAME
 exp_pass reencrypt DEV --active-name NAME
 exp_pass reencrypt DEV --active-name NAME --type luks2

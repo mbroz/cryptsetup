@@ -1532,6 +1532,27 @@ static int opal_check_pin_size(size_t pin_size, bool psid)
 	return -EINVAL;
 }
 
+/* Options not supported for LUKS1 format */
+static const char *verify_format_luks1(void)
+{
+	if (ARG_UINT32(OPT_SECTOR_SIZE_ID) > SECTOR_SIZE)
+		return _("Unsupported encryption sector size.");
+
+	if (ARG_SET(OPT_INTEGRITY_ID))
+		return _("Integrity option can be used only for LUKS2 format.");
+
+	if (ARG_SET(OPT_LUKS2_KEYSLOTS_SIZE_ID) || ARG_SET(OPT_LUKS2_METADATA_SIZE_ID))
+		return _("Unsupported LUKS2 metadata size options.");
+
+	if (ARG_SET(OPT_HW_OPAL_ID) || ARG_SET(OPT_HW_OPAL_ONLY_ID))
+		return _("OPAL is supported only for LUKS2 format.");
+
+	if (ARG_SET(OPT_INTEGRITY_INLINE_ID))
+		return _("Inline hw tags are supported only for LUKS2 format.");
+
+	return NULL;
+}
+
 int luksFormat(struct crypt_device **r_cd, struct crypt_keyslot_context **r_kc)
 {
 	bool wipe_signatures = false;
@@ -1573,31 +1594,6 @@ int luksFormat(struct crypt_device **r_cd, struct crypt_keyslot_context **r_kc)
 		params = &params2;
 	} else if (isLUKS1(type)) {
 		params = &params1;
-
-		if (ARG_UINT32(OPT_SECTOR_SIZE_ID) > SECTOR_SIZE) {
-			log_err(_("Unsupported encryption sector size."));
-			return -EINVAL;
-		}
-
-		if (ARG_SET(OPT_INTEGRITY_ID)) {
-			log_err(_("Integrity option can be used only for LUKS2 format."));
-			return -EINVAL;
-		}
-
-		if (ARG_SET(OPT_LUKS2_KEYSLOTS_SIZE_ID) || ARG_SET(OPT_LUKS2_METADATA_SIZE_ID)) {
-			log_err(_("Unsupported LUKS2 metadata size options."));
-			return -EINVAL;
-		}
-
-		if (ARG_SET(OPT_HW_OPAL_ID) || ARG_SET(OPT_HW_OPAL_ONLY_ID)) {
-			log_err(_("OPAL is supported only for LUKS2 format."));
-			return -EINVAL;
-		}
-
-		if (ARG_SET(OPT_INTEGRITY_INLINE_ID)) {
-			log_err(_("Inline hw tags are supported only for LUKS2 format."));
-			return -EINVAL;
-		}
 	} else
 		return -EINVAL;
 
@@ -4015,6 +4011,8 @@ static const char *verify_config(void)
 
 static const char *verify_format(void)
 {
+	const char *type;
+
 	if (ARG_SET(OPT_ALIGN_PAYLOAD_ID) && ARG_SET(OPT_OFFSET_ID))
 		return _("Options --align-payload and --offset cannot be combined.");
 
@@ -4029,6 +4027,13 @@ static const char *verify_format(void)
 
 	if (ARG_UINT32(OPT_SECTOR_SIZE_ID) > MAX_SECTOR_SIZE)
 		return _("Unsupported encryption sector size.");
+
+	type = luksType(device_type);
+	if (!type)
+		type = crypt_get_default_type();
+
+	if (isLUKS1(type))
+		return verify_format_luks1();
 
 	return NULL;
 }
