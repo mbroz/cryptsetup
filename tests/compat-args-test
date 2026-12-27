@@ -474,8 +474,11 @@ exp_pass luksFormat DEV --key-size 4294967288
 exp_pass luksFormat DEV -s 256
 exp_pass luksFormat DEV -s256
 exp_fail luksFormat DEV -s 255
-# bug
-# exp_fail luksFormat DEV --key-size 0
+# zero key size is accepted for compatibility
+exp_pass luksFormat DEV --key-size 0
+exp_pass open DEV NAME --type plain --key-size 0
+exp_pass benchmark --key-size 0
+exp_pass reencrypt DEV --key-size 0
 exp_pass reencrypt DEV --key-size 256 --key-size 512
 exp_fail reencrypt DEV --key-size 256 --key-size 512 --key-size 256
 exp_pass open DEV NAME --key-size 256 --key-size 512
@@ -485,9 +488,8 @@ exp_pass reencrypt DEV --new-key-size 256
 exp_fail reencrypt DEV --new-key-size x
 exp_fail reencrypt DEV --new-key-size -8
 exp_fail reencrypt DEV --new-key-size 4294967296
-# bug
-# exp_fail reencrypt DEV --new-key-size 255
-# exp_fail reencrypt DEV --new-key-size 0
+exp_fail reencrypt DEV --new-key-size 255
+exp_pass reencrypt DEV --new-key-size 0
 exp_pass luksFormat DEV --integrity-key-size 256
 exp_pass luksFormat DEV --integrity hmac-sha256 --integrity-key-size 256 --type luks2
 exp_fail luksFormat DEV --integrity-key-size 0

@@ -4323,6 +4323,12 @@ static void basic_options_cb(poptContext popt_context,
 			      _("Key size must be a multiple of 8 bits"),
 			      poptGetInvocationName(popt_context));
 		break;
+	case OPT_NEW_KEY_SIZE_ID:
+		if (ARG_UINT32(OPT_NEW_KEY_SIZE_ID) % 8)
+			usage(popt_context, EXIT_FAILURE,
+			      _("Key size must be a multiple of 8 bits"),
+			      poptGetInvocationName(popt_context));
+		break;
 	case OPT_VOLUME_KEY_FILE_ID:
 		if (vk_files_count < 2)
 			vk_files[vk_files_count++] = strdup(ARG_STR(OPT_VOLUME_KEY_FILE_ID));
