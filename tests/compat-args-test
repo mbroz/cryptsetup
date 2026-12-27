@@ -224,8 +224,10 @@ exp_pass tcryptDump DEV NAME --tcrypt-backup --type tcrypt
 exp_pass tcryptDump DEV NAME --tcrypt-system --type tcrypt
 exp_fail tcryptDump DEV NAME --allow-discards --tcrypt-hidden --type tcrypt
 
-# bug
-# exp_fail close NAME --type tcrypt --veracrypt
+exp_fail close NAME --type tcrypt --veracrypt
+exp_fail tcryptClose NAME --veracrypt
+exp_fail luksFormat DEV --veracrypt
+exp_pass tcryptDump DEV --veracrypt
 exp_fail open DEV NAME --veracrypt
 exp_pass open DEV NAME --type tcrypt --veracrypt
 exp_pass open DEV NAME --type tcrypt --veracrypt --veracrypt-pim 1
