@@ -942,6 +942,8 @@ Reencryption resilience _mode_ can be one of _checksum_, _journal_ or _none_.
 +
 _checksum_: default mode, where individual checksums of ciphertext hotzone sectors are stored, so the recovery process can detect which sectors were already reencrypted.
 It requires that the device sector write is atomic.
+The data device size must be a multiple of the checksum block size (the largest of the device block size and encryption sector sizes).
+For an image file, the device block size is the block size of the underlying filesystem.
 +
 _journal_: The hotzone is journaled in the binary area (so the data are written twice).
 +

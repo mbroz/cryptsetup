@@ -1192,7 +1192,7 @@ static int reencrypt_context_init(struct crypt_device *cd,
 {
 	int r;
 	size_t alignment;
-	uint64_t dummy, area_length;
+	uint64_t dummy, area_length, remaining;
 
 	rh->reenc_keyslot = LUKS2_find_keyslot(hdr, "reencrypt");
 	if (rh->reenc_keyslot < 0)
@@ -1248,6 +1248,24 @@ static int reencrypt_context_init(struct crypt_device *cd,
 		return -EINVAL;
 	if (rh->length > device_size - rh->offset)
 		rh->length = device_size - rh->offset;
+
+	/*
+	 * Checksum resilience protects whole checksum blocks only.
+	 * All hotzones are multiple of the block size only if the area
+	 * left for reencryption is. Crash recovery takes the hotzone
+	 * from the segment in reencryption instead.
+	 */
+	if (rh->rp.type == REENC_PROTECTION_CHECKSUM &&
+	    json_segments_segment_in_reencrypt(LUKS2_get_segments_jobj(hdr)) < 0) {
+		if (rh->direction == CRYPT_REENCRYPT_BACKWARD)
+			remaining = rh->offset + rh->length;
+		else
+			remaining = device_size - rh->offset;
+		if (remaining % alignment) {
+			log_err(cd, _("Checksum resilience requires device size to be multiple of %zu bytes, use journal resilience instead."), alignment);
+			return -EINVAL;
+		}
+	}
 
 	_load_backup_segments(hdr, rh);
 
@@ -1647,6 +1665,13 @@ static int reencrypt_recover_segment(struct crypt_device *cd,
 				reencrypt_segment_cipher_old(hdr), vk_old, 0);
 		if (r) {
 			log_err(cd, _("Failed to initialize old segment storage wrapper."));
+			goto out;
+		}
+
+		/* Checksums cover whole blocks only, shorter hotzone cannot be recovered. */
+		if (rh->length % rp->p.csum.block_size) {
+			log_err(cd, _("Hotzone size must be multiple of calculated zone alignment (%zu bytes)."), rp->p.csum.block_size);
+			r = -EINVAL;
 			goto out;
 		}
 
@@ -3111,6 +3136,7 @@ static int reencrypt_init(struct crypt_device *cd,
 {
 	bool move_first_segment;
 	char _cipher[128];
+	size_t alignment;
 	uint32_t check_sector_size, new_sector_size, old_sector_size;
 	int digest_new, r, reencrypt_keyslot, devfd = -1;
 	uint64_t data_offset_bytes, data_size_bytes, data_shift_bytes, device_size_bytes;
@@ -3223,6 +3249,17 @@ static int reencrypt_init(struct crypt_device *cd,
 	if (MISALIGNED(data_size_bytes, check_sector_size)) {
 		log_err(cd, _("Data device is not aligned to encryption sector size (%" PRIu32 " bytes)."), check_sector_size);
 		return -EINVAL;
+	}
+
+	/* Checksum resilience protects whole checksum blocks only. */
+	if (!strcmp(params->resilience, "checksum")) {
+		alignment = device_block_size(cd, crypt_data_device(cd));
+		if (alignment < check_sector_size)
+			alignment = check_sector_size;
+		if (data_size_bytes % alignment) {
+			log_err(cd, _("Checksum resilience requires device size to be multiple of %zu bytes, use journal resilience instead."), alignment);
+			return -EINVAL;
+		}
 	}
 
 	reencrypt_keyslot = LUKS2_keyslot_find_empty(cd, hdr, 0);

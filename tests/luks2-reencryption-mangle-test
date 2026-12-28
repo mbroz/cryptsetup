@@ -766,5 +766,64 @@ img_update_json '
 $CRYPTSETUP repair $IMG $CS_PARAMS || fail
 $CRYPTSETUP reencrypt $IMG $CS_PARAMS --force-offline-reencrypt 2>/dev/null && fail
 
+echo "[13] Checksum resilience with area not aligned to checksum block size"
+img_prepare_raw "--sector-size 512"
+$CRYPTSETUP reencrypt $IMG $CS_PARAMS --init-only --resilience checksum --force-offline-reencrypt || fail
+img_json_save
+# checksum block size depends on data device (filesystem) block size
+CSUM_BLOCK=$(jq -r '.keyslots."2".area.sector_size' $IMG_JSON)
+
+# simulate progress of half of checksum block
+img_update_json '
+	.segments = {
+		"0" : (.segments."0" +
+			{"size" : (.keyslots."2".area.sector_size / 2)|tostring}),
+		"1" : (.segments."0" +
+			{"offset" : ((.segments."0".offset|tonumber) +
+			(.keyslots."2".area.sector_size / 2))|tostring}),
+		"2" : .segments."1",
+		"3" : .segments."2"
+	} |
+	.digests."0".segments = ["1","2"] |
+	.digests."1".segments = ["0","3"]'
+$CRYPTSETUP reencrypt $IMG $CS_PARAMS --force-offline-reencrypt 2>/dev/null && fail
+
+# data device size not aligned to checksum block size
+if [ $CSUM_BLOCK -gt 512 ]; then
+	img_prepare_raw "--sector-size 512"
+	truncate -s $((32 * 1024 * 1024 + 512)) $IMG || fail
+	$CRYPTSETUP reencrypt $IMG $CS_PARAMS --init-only --resilience checksum --force-offline-reencrypt 2>/dev/null && fail
+	$CRYPTSETUP luksDump $IMG | grep -q "online-reencrypt" && fail
+	$CRYPTSETUP reencrypt $IMG $CS_PARAMS --init-only --resilience journal --force-offline-reencrypt || fail
+	$CRYPTSETUP reencrypt $IMG $CS_PARAMS --resilience checksum --force-offline-reencrypt 2>/dev/null && fail
+	$CRYPTSETUP reencrypt $IMG $CS_PARAMS --resilience journal --force-offline-reencrypt || fail
+	$CRYPTSETUP luksDump $IMG | grep -q "online-reencrypt" && fail
+	$CRYPTSETUP open --test-passphrase $IMG $CS_PARAMS || fail
+fi
+
+# interrupted hotzone shorter than checksum block (created by older versions) cannot be recovered
+if [ $CSUM_BLOCK -gt 512 ]; then
+	rm -f $IMG_HDR
+	$CRYPTSETUP luksFormat $FAST_PBKDF2 $CS_PARAMS --luks2-metadata-size $JSON_MSIZE --sector-size 512 --header $IMG_HDR $IMG || fail
+	$CRYPTSETUP reencrypt $CS_PARAMS --decrypt --init-only --force-offline-reencrypt --resilience checksum --header $IMG_HDR $IMG || fail
+	img_json_save $IMG_HDR
+	img_update_json '
+		.segments = {
+			"0" : (.segments."2" +
+				{"size" : "512"} +
+				{"flags" : ["in-reencryption"]}),
+			"1" : (.segments."2" +
+				{"offset" : "512"} |
+				del(.flags)),
+			"2" : .segments."1",
+			"3" : .segments."2"
+		} |
+		.digests."0".segments = ["2"]' $IMG_HDR
+	img_hash_save
+	$CRYPTSETUP repair $CS_PARAMS --header $IMG_HDR $IMG 2>/dev/null && fail
+	img_hash_unchanged
+	$CRYPTSETUP luksDump $IMG_HDR | grep -q "online-reencrypt" || fail
+fi
+
 remove_mapping
 exit 0
