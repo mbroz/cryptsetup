@@ -4782,7 +4782,11 @@ static int reencrypt_recovery(struct crypt_device *cd,
 	if (r < 0)
 		goto out;
 
-	if ((r = reencrypt_assign_segments(cd, hdr, rh, 0, 0)))
+	/*
+	 * Metadata commit point. The recovered hotzone must be marked as done on disk
+	 * before the teardown wipes areas that are the source for the recovery.
+	 */
+	if ((r = reencrypt_assign_segments(cd, hdr, rh, 0, 1)))
 		goto out;
 
 	r = reencrypt_context_update(cd, rh);

@@ -1944,6 +1944,22 @@ encrypt_recover 512 4M $HASH8 $((60*1024*2)) $HASH4
 echo "ERR reads to sectors [$ERROFFSET,$(($ERROFFSET+$ERRLENGTH-1))]"
 encrypt_recover_read_error 512 4M $HASH8 $((60*1024*2)) $HASH4
 
+# The last hotzone is recovered from the moved segment. If the recovery fails
+# in LUKS2 header write, the moved segment must not be wiped yet.
+get_error_offsets 64 $OFFSET 512 $((2*$OFFSET))
+echo "ERR writes to sectors [$ERROFFSET,$(($ERROFFSET+$ERRLENGTH-1))] (last hotzone, interrupted recovery)"
+wipe_dev $DEV
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV --encrypt --reduce-device-size 4M --sector-size 512 -q $FAST_PBKDF_ARGON --init-only >/dev/null 2>&1 || fail
+error_writes $OVRDEV $OLD_DEV $ERROFFSET $ERRLENGTH
+echo $PWD1 | $CRYPTSETUP reencrypt $DEV -q >/dev/null 2>&1 && fail
+fix_ios $OVRDEV $OLD_DEV
+error_writes $OVRDEV $OLD_DEV 0 64
+echo $PWD1 | $CRYPTSETUP -q repair $DEV >/dev/null 2>&1 && fail
+fix_ios $OVRDEV $OLD_DEV
+echo $PWD1 | $CRYPTSETUP -q repair $DEV || fail
+check_hash_head $PWD1 $((60*1024*2)) $HASH8
+echo "[OK]"
+
 if [ -n "$DM_SECTOR_SIZE" ]; then
 	echo "sector size 4096"
 
