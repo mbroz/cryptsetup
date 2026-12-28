@@ -1250,6 +1250,12 @@ static int reencrypt_context_init(struct crypt_device *cd,
 
 	_load_backup_segments(hdr, rh);
 
+	/* moved segment can be processed only with datashift resilience modes */
+	if (rh->jobj_segment_moved && rh->rp.type != REENC_PROTECTION_DATASHIFT) {
+		log_dbg(cd, "Moved segment requires datashift resilience mode.");
+		return -EINVAL;
+	}
+
 	r = LUKS2_keyslot_reencrypt_load(cd, hdr, rh->reenc_keyslot, &rh->rp_moved_segment, false);
 	if (r < 0)
 		return r;
