@@ -1797,6 +1797,12 @@ static int reencrypt_recover_segment(struct crypt_device *cd,
 		r = -EINVAL;
 	}
 
+	/* recovered data must be on disk before metadata marks the hotzone as done */
+	if (!r && crypt_storage_wrapper_datasync(cw2)) {
+		log_err(cd, _("Failed to sync data."));
+		r = -EIO;
+	}
+
 	if (!r)
 		rh->read = rh->length;
 out:
