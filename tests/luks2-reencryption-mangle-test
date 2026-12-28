@@ -766,5 +766,22 @@ img_update_json '
 $CRYPTSETUP repair $IMG $CS_PARAMS || fail
 $CRYPTSETUP reencrypt $IMG $CS_PARAMS --force-offline-reencrypt 2>/dev/null && fail
 
+echo "[13] Reencryption interrupted before final teardown"
+# the last hotzone is already committed (data segment in the final form),
+# resume must not process data again
+img_prepare_raw "--offset 32768"
+$CRYPTSETUP reencrypt $IMG $CS_PARAMS $FAST_PBKDF2 --init-only --force-offline-reencrypt || fail
+img_json_save
+img_update_json '
+	.segments."0" = (.segments."2" | del(.flags)) |
+	.digests."0".segments = ["1"] |
+	.digests."1".segments = ["0","2"]'
+DATA_HASH=$(dd if=$IMG bs=1M skip=16 2>/dev/null | sha256sum | cut -d' ' -f 1)
+$CRYPTSETUP reencrypt $IMG $CS_PARAMS --resume-only --force-offline-reencrypt || fail
+$CRYPTSETUP luksDump $IMG | grep -q "online-reencrypt" && fail
+DATA_HASH2=$(dd if=$IMG bs=1M skip=16 2>/dev/null | sha256sum | cut -d' ' -f 1)
+[ "$DATA_HASH" = "$DATA_HASH2" ] || fail "Data processed again."
+$CRYPTSETUP open --test-passphrase $IMG $CS_PARAMS || fail
+
 remove_mapping
 exit 0

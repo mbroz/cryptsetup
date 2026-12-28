@@ -1183,6 +1183,43 @@ static uint64_t reencrypt_length(struct crypt_device *cd,
 	return length;
 }
 
+static bool reencrypt_segment_is_backup(struct luks2_hdr *hdr, json_object *jobj_segment,
+		const char *flag)
+{
+	int backup = LUKS2_get_segment_id_by_flag(hdr, flag);
+	json_object *jobj_backup = LUKS2_get_segment_jobj(hdr, backup);
+
+	if (backup < 0 || !jobj_backup)
+		return false;
+
+	return json_segment_cmp(jobj_segment, jobj_backup) &&
+	       json_segment_get_offset(jobj_segment, 0) ==
+	       json_segment_get_offset(jobj_backup, 0) &&
+	       LUKS2_digest_by_segment(hdr, 0) == LUKS2_digest_by_segment(hdr, backup);
+}
+
+/*
+ * If reencryption was interrupted after the last hotzone was committed and before
+ * the final teardown, metadata contain the only data segment in its final form.
+ * The same segment count is used before the first hotzone is processed, but then
+ * the segment matches the previous form.
+ */
+static bool reencrypt_data_finished(struct luks2_hdr *hdr)
+{
+	json_object *jobj_segment, *jobj_segments = LUKS2_get_segments_jobj(hdr);
+
+	if (json_segments_count(jobj_segments) != 1 ||
+	    json_segments_segment_in_reencrypt(jobj_segments) >= 0)
+		return false;
+
+	jobj_segment = json_segments_get_segment(jobj_segments, 0);
+	if (!jobj_segment)
+		return false;
+
+	return reencrypt_segment_is_backup(hdr, jobj_segment, "backup-final") &&
+	       !reencrypt_segment_is_backup(hdr, jobj_segment, "backup-previous");
+}
+
 static int reencrypt_context_init(struct crypt_device *cd,
 	struct luks2_hdr *hdr,
 	struct luks2_reencrypt *rh,
@@ -1273,6 +1310,12 @@ static int reencrypt_context_init(struct crypt_device *cd,
 			rh->progress = rh->offset - json_segment_get_size(rh->jobj_segment_moved, 0);
 	} else
 		rh->progress = rh->offset;
+
+	/* Processing the device again would destroy data, only teardown is missing. */
+	if (reencrypt_data_finished(hdr)) {
+		log_dbg(cd, "All data are already processed.");
+		rh->progress = device_size;
+	}
 
 	log_dbg(cd, "reencrypt-direction: %s", rh->direction == CRYPT_REENCRYPT_FORWARD ? "forward" : "backward");
 	log_dbg(cd, "backup-previous digest id: %d", rh->digest_old);
