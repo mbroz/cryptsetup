@@ -230,7 +230,8 @@ static const char *reencrypt_resilience_hash(struct luks2_hdr *hdr)
 	json_object_object_get_ex(jobj_keyslot, "area", &jobj_area);
 	if (!json_object_object_get_ex(jobj_area, "type", &jobj_type))
 		return NULL;
-	if (strcmp(json_object_get_string(jobj_type), "checksum"))
+	if (strcmp(json_object_get_string(jobj_type), "checksum") &&
+	    strcmp(json_object_get_string(jobj_type), "datashift-checksum"))
 		return NULL;
 	if (!json_object_object_get_ex(jobj_area, "hash", &jobj_hash))
 		return NULL;
@@ -3972,6 +3973,8 @@ static int reencrypt_init_by_keyslot_context(struct crypt_device *cd,
 	crypt_reencrypt_info ri;
 	size_t key_length;
 	struct volume_key *vks = NULL;
+	struct crypt_params_reencrypt params_copy;
+	char *resilience = NULL, *hash = NULL;
 	uint32_t flags = params ? params->flags : 0;
 	struct luks2_hdr *hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
 
@@ -4048,9 +4051,39 @@ static int reencrypt_init_by_keyslot_context(struct crypt_device *cd,
 	if (r < 0 || (flags & CRYPT_REENCRYPT_INITIALIZE_ONLY))
 		goto out;
 
+	/*
+	 * The resilience and hash strings can point to the LUKS2 metadata
+	 * (if returned by crypt_reencrypt_status). The metadata are released
+	 * on context reload below, so use private copies of these strings.
+	 */
+	if (params && params->resilience) {
+		resilience = strdup(params->resilience);
+		if (!resilience) {
+			r = -ENOMEM;
+			goto out;
+		}
+
+		/* The hash is used only with checksum resilience modes. */
+		if (params->hash && (!strcmp(resilience, "checksum") ||
+		    !strcmp(resilience, "datashift-checksum"))) {
+			hash = strdup(params->hash);
+			if (!hash) {
+				r = -ENOMEM;
+				goto out;
+			}
+		}
+
+		params_copy = *params;
+		params_copy.resilience = resilience;
+		params_copy.hash = hash;
+		params = &params_copy;
+	}
+
 	r = reencrypt_load_by_keyslot_context(cd, name, kc_old, kc_new, keyslot_old,
 					      keyslot_new, &vks, params);
 out:
+	free(resilience);
+	free(hash);
 	if (r < 0)
 		crypt_drop_uploaded_keyring_key(cd, vks);
 	crypt_free_volume_key(vks);
