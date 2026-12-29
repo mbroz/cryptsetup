@@ -3183,7 +3183,7 @@ echo $PWD1 | $CRYPTSETUP reencrypt --header $IMG_HDR $DEVBIG --resume-only --for
 CHECK_HASH2=$(sha256sum $DEVBIG | cut -d' ' -f 1)
 [ "$CHECK_HASH1" != "$CHECK_HASH2" ] && fail "Image changed!"
 
-echo "[40] Online reencryption with existing foreign overlay device"
+echo "[41] Online reencryption with existing foreign overlay device"
 preparebig 64
 echo $PWD1 | $CRYPTSETUP -q luksFormat --type luks2 $FAST_PBKDF_ARGON $DEV || fail
 echo $PWD1 | $CRYPTSETUP open $DEV $DEV_NAME || fail
@@ -3201,7 +3201,7 @@ check_device_removed $DEV_HOTZONE_FORWARD
 echo $PWD1 | $CRYPTSETUP reencrypt $DEV --resume-only -q || fail
 $CRYPTSETUP luksDump $DEV | grep -q "online-reencrypt" && fail
 
-echo "[41] Reencryption with datashift recovery"
+echo "[42] Reencryption with datashift recovery"
 prepare_linear_dev 64
 OFFSET=8192
 

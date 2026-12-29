@@ -76,7 +76,12 @@ exp_fail()
 
 exp_pass()
 {
-	$CRYPTSETUP --test-args $@ >/dev/null || fail
+	local out
+
+	out=$($CRYPTSETUP --test-args $@ 2>&1) || {
+		echo "$out"
+		fail
+	}
 }
 
 export LANG=C
@@ -126,52 +131,48 @@ exp_fail luksAddKey DEV --key-size 31 # --unbound
 exp_fail close NAME --key-size 32
 exp_fail luksUUID DEV --key-size 32
 
-# bug
-# exp_fail luksFormat DEV --type luks1 --integrity hmac-sha256
+exp_fail luksFormat DEV --type luks1 --integrity hmac-sha256
 exp_pass luksFormat DEV --type luks2 --integrity hmac-sha256
 exp_fail open DEV NAME --integrity hmac-sha256
 
 exp_pass luksFormat DEV --type luks2 --integrity hmac-sha256 --integrity-no-wipe
 exp_fail luksFormat DEV --type luks2 --integrity-no-wipe
-# bug
-# exp_fail luksFormat DEV --type luks1 --integrity hmac-sha256 --integrity-no-wipe
+exp_fail luksFormat DEV --type luks1 --integrity hmac-sha256 --integrity-no-wipe
 exp_fail open DEV NAME --integrity-no-wipe
 exp_fail open DEV NAME --integrity-no-wipe --integrity hmac-sha256
 
-exp_pass luksFormat --label L --subsystem S DEV # --type luks2
-exp_pass luksFormat --label L DEV # --type luks2
-exp_pass luksFormat --subsystem S DEV # --type luks2
+exp_pass luksFormat --label L --subsystem S DEV --type luks2
+exp_pass luksFormat --label L DEV --type luks2
+exp_pass luksFormat --subsystem S DEV --type luks2
 exp_pass config --label L --subsystem S DEV
 exp_pass config --label L DEV
 exp_pass config --subsystem S DEV
-# bug
-#exp_fail luksFormat --label L --subsystem S DEV --type luks1
-#exp_fail luksFormat --label L DEV --type luks1
-#exp_fail luksFormat --subsystem S DEV --type luks1
+exp_fail luksFormat --label L --subsystem S DEV --type luks1
+exp_fail luksFormat --label L DEV --type luks1
+exp_fail luksFormat --subsystem S DEV --type luks1
 exp_fail open DEV NAME --label L --subsystem S
 exp_fail open DEV NAME --label L
 exp_fail open DEV NAME --subsystem S
 
 exp_fail luksFormat DEV -S-2
-# bug
-# exp_fail luksFormat DEV -S-1
+exp_fail luksFormat DEV -S-1
 
-# prob. many bug: accepts --[new-]keyfile-size w/o --[new-]key-file
+# --[new-]keyfile-size without --[new-]key-file limits passphrase read from stdin
+exp_pass luksFormat DEV --keyfile-size 42
+exp_pass luksAddKey DEV --new-keyfile-size 42
 exp_pass luksFormat DEV --keyfile-size 42 --key-file F
 exp_fail luksFormat DEV --keyfile-size -1 --key-file F
-# bug (is it? e.g. empty passphrase)
-# exp_fail luksFormat DEV --keyfile-size 0
+# zero size means no limit
+exp_pass luksFormat DEV --keyfile-size 0
+exp_pass luksFormat DEV --keyfile-size 0 --key-file F
 exp_pass luksAddKey DEV --keyfile-size 42 --key-file F --new-keyfile-size 42 NF
 exp_fail luksAddKey DEV --new-keyfile-size -42 NF
 exp_fail luksAddKey DEV --keyfile-size 42 --key-file F --new-keyfile-size -42 NF
-exp_fail luksFormat DEV --keyfile-size -1 --key-file F
-# bug (is it? e.g. empty passphrase)
-# exp_fail luksFormat DEV --keyfile-size 0
 
 exp_fail open DEV NAME --key-file F0 --key-file F1
 exp_pass open DEV NAME --key-file F0 --key-file F1 --type tcrypt
 
-# why? (luksAddKey fail)
+# RNG options are allowed only in luksFormat and reencrypt
 exp_fail luksAddKey DEV --use-random
 exp_fail luksAddKey DEV --use-urandom
 exp_fail luksAddKey DEV --use-urandom --use-random
@@ -194,8 +195,8 @@ exp_fail luksFormat DEV --align-payload 8192 --offset 8192
 
 exp_fail resize NAME --luks2-metadata-size 16k
 exp_fail resize NAME --luks2-keyslots-size 16m
-exp_pass luksFormat DEV --luks2-keyslots-size 16m
-exp_pass luksFormat DEV --luks2-metadata-size 16k
+exp_pass luksFormat DEV --luks2-keyslots-size 16m --type luks2
+exp_pass luksFormat DEV --luks2-metadata-size 16k --type luks2
 exp_pass reencrypt DEV --luks2-keyslots-size 16m
 exp_pass reencrypt DEV --luks2-metadata-size 16k
 
@@ -213,8 +214,11 @@ exp_pass open DEV NAME --offset 16384 --type loopaes
 exp_fail open DEV NAME --tcrypt-hidden
 exp_fail open DEV NAME --tcrypt-system
 exp_fail open DEV NAME --tcrypt-backup
-# bug
-# exp_fail open DEV NAME --tcrypt-hidden --tcrypt-system --tcrypt-backup --type tcrypt
+exp_fail open DEV NAME --tcrypt-hidden --tcrypt-system --tcrypt-backup --type tcrypt
+exp_fail open DEV NAME --tcrypt-system --tcrypt-backup --type tcrypt
+exp_fail tcryptDump DEV --tcrypt-system --tcrypt-backup
+exp_pass open DEV NAME --tcrypt-hidden --tcrypt-system --type tcrypt
+exp_pass open DEV NAME --tcrypt-hidden --tcrypt-backup --type tcrypt
 exp_pass open DEV NAME --tcrypt-hidden --type tcrypt
 exp_pass open DEV NAME --tcrypt-backup --type tcrypt
 exp_pass open DEV NAME --tcrypt-system --type tcrypt
@@ -223,8 +227,10 @@ exp_pass tcryptDump DEV NAME --tcrypt-backup --type tcrypt
 exp_pass tcryptDump DEV NAME --tcrypt-system --type tcrypt
 exp_fail tcryptDump DEV NAME --allow-discards --tcrypt-hidden --type tcrypt
 
-# bug
-# exp_fail close NAME --type tcrypt --veracrypt
+exp_fail close NAME --type tcrypt --veracrypt
+exp_fail tcryptClose NAME --veracrypt
+exp_fail luksFormat DEV --veracrypt
+exp_pass tcryptDump DEV --veracrypt
 exp_fail open DEV NAME --veracrypt
 exp_pass open DEV NAME --type tcrypt --veracrypt
 exp_pass open DEV NAME --type tcrypt --veracrypt --veracrypt-pim 1
@@ -235,16 +241,14 @@ exp_fail open DEV NAME --type tcrypt --disable-veracrypt --veracrypt-query-pim
 exp_fail open DEV NAME --type tcrypt --disable-veracrypt --veracrypt-query-pim --veracrypt-pim 1
 exp_fail open DEV NAME --disable-veracrypt --veracrypt-query-pim
 
-# bug
-# exp_fail open DEV NAME --priority normal
+exp_fail open DEV NAME --priority normal
 exp_fail config DEV --priority normal
 exp_fail config DEV -S1 --priority norma
 exp_pass config DEV -S1 --priority normal
 exp_pass config DEV -S1 --priority ignore
 exp_pass config DEV -S1 --priority prefer
 
-# bug
-# exp_fail open DEV NAME --pbkdf argon2i
+exp_fail open DEV NAME --pbkdf argon2i
 exp_fail luksFormat DEV --pbkdf blah
 exp_pass luksFormat DEV --pbkdf argon2i
 exp_pass luksFormat DEV --pbkdf pbkdf2
@@ -257,14 +261,13 @@ exp_pass open DEV NAME --type plain --sector-size 1024
 exp_pass open DEV NAME --type plain --sector-size 65536
 exp_fail open DEV NAME --type plain --sector-size 131072
 exp_fail open DEV NAME --type plain --sector-size 12288
-# bug
-# exp_fail luksFormat DEV --sector-size 0
+exp_fail luksFormat DEV --sector-size 0
 exp_fail luksFormat DEV --sector-size 511
 exp_fail luksFormat DEV --sector-size 8192
 exp_fail luksFormat DEV --sector-size 65536
 exp_fail reencrypt DEV --sector-size 8192
 exp_pass reencrypt DEV --sector-size 1024
-exp_pass luksFormat DEV --sector-size 1024
+exp_pass luksFormat DEV --sector-size 1024 --type luks2
 
 exp_fail luksFormat DEV --iv-large-sectors
 exp_fail open DEV --type tcrypt --iv-large-sectors
@@ -287,17 +290,25 @@ exp_pass open DEV NAME --refresh
 exp_pass refresh DEV NAME
 exp_fail refresh DEV NAME --test-passphrase
 
-# bug
-# exp_fail luksFormat DEV --reduce-device-size 64m
+exp_fail luksFormat DEV --reduce-device-size 64m
 exp_fail reencrypt DEV --reduce-device-size 2G # max 1g
 exp_fail reencrypt DEV --reduce-device-size $((64*1024*1024+1))
 exp_fail reencrypt DEV --reduce-device-size -64m
 exp_pass reencrypt DEV --reduce-device-size 64m
-# bugs
-# exp_fail open DEV --decrypt --header H
-# exp_fail open DEV --encrypt
-# exp_fail open DEV NAME --device-size 32m
-# exp_fail open DEV NAME --size 100
+exp_fail open DEV --decrypt --header H
+exp_fail open DEV --encrypt
+exp_fail open DEV --new
+exp_fail open DEV -N
+exp_fail luksFormat DEV --encrypt
+exp_fail luksFormat DEV --decrypt
+exp_fail resize NAME --decrypt
+exp_fail open DEV NAME --device-size 32m
+exp_fail open DEV NAME --size 100
+exp_fail open DEV NAME --type luks2 --device-size 32m
+exp_fail open DEV NAME --type loopaes --size 100
+exp_fail open DEV NAME --type tcrypt --size 100
+exp_fail open DEV NAME --type bitlk --device-size 32m
+exp_pass open DEV NAME --refresh --device-size 32m
 exp_pass open DEV NAME --device-size 32m --type plain
 exp_fail open DEV NAME --device-size $((32*1024*1024+1)) --type plain
 exp_pass open DEV NAME --size 100 --type plain
@@ -307,14 +318,953 @@ exp_pass reencrypt DEV --device-size 32m
 
 exp_fail luksFormat DEV NAME --keyslot-cipher ks
 exp_fail luksFormat DEV NAME --keyslot-key-size 32
-exp_pass luksFormat DEV NAME --keyslot-cipher ks --keyslot-key-size 32
-# bugs
-# exp_fail open DEV NAME --keyslot-cipher ks --keyslot-key-size 32
-# exp_fail luksFormat --type luks1 DEV NAME --keyslot-cipher ks --keyslot-key-size 32
+exp_pass luksFormat DEV NAME --keyslot-cipher ks --keyslot-key-size 32 --type luks2
+exp_fail open DEV NAME --keyslot-cipher ks --keyslot-key-size 32
+exp_fail luksFormat --type luks1 DEV NAME --keyslot-cipher ks --keyslot-key-size 32
 
 exp_pass open DEV NAME --test-passphrase --tries 1
 exp_fail open DEV NAME --test-passphrase --tries 0
 exp_fail open DEV NAME --test-passphrase --tries 4294967296
+
+echo "[2] Actions and aliases"
+exp_fail unknownAction DEV
+exp_fail luksopen DEV NAME
+exp_fail OPEN DEV NAME
+exp_pass create NAME DEV
+exp_pass create NAME DEV --shared
+exp_pass create NAME DEV --skip 8 --offset 8
+exp_fail create NAME DEV --test-passphrase
+# alias overrides --type
+exp_pass create NAME DEV --type luks --shared
+exp_pass plainOpen DEV NAME
+exp_pass plainOpen DEV NAME --shared
+exp_pass plainOpen DEV NAME --skip 8 --offset 8
+exp_pass plainOpen DEV NAME --sector-size 4096 --iv-large-sectors
+exp_fail plainOpen DEV NAME --test-passphrase
+exp_fail plainOpen DEV NAME --tcrypt-hidden
+exp_pass luksOpen DEV NAME
+exp_pass luksOpen DEV NAME --test-passphrase
+exp_pass luksOpen DEV NAME --test-passphrase --unbound
+exp_fail luksOpen DEV NAME --shared
+exp_fail luksOpen DEV NAME --type plain --shared
+exp_fail luksOpen DEV NAME --skip 8
+exp_fail luksOpen DEV NAME --offset 8
+exp_fail luksOpen DEV NAME --sector-size 4096
+exp_fail luksOpen DEV NAME --veracrypt
+exp_fail luksOpen DEV NAME --type tcrypt --key-file F0 --key-file F1
+exp_pass loopaesOpen DEV NAME
+exp_pass loopaesOpen DEV NAME --skip 8 --offset 8
+exp_fail loopaesOpen DEV NAME --test-passphrase
+exp_fail loopaesOpen DEV NAME --shared
+exp_fail loopaesOpen DEV NAME --sector-size 4096
+exp_pass tcryptOpen DEV NAME
+exp_pass tcryptOpen DEV NAME --test-passphrase
+exp_pass tcryptOpen DEV NAME --tcrypt-hidden --veracrypt-pim 1
+exp_pass tcryptOpen DEV NAME --key-file F0 --key-file F1
+exp_pass tcryptOpen DEV NAME --type luks2 --key-file F0 --key-file F1
+exp_fail tcryptOpen DEV NAME --skip 8
+exp_fail tcryptOpen DEV NAME --shared
+exp_fail tcryptOpen DEV NAME --test-passphrase --unbound
+exp_pass bitlkOpen DEV NAME
+exp_pass bitlkOpen DEV NAME --test-passphrase
+exp_fail bitlkOpen DEV NAME --tcrypt-hidden
+exp_fail bitlkOpen DEV NAME --veracrypt
+exp_fail bitlkOpen DEV NAME --offset 8
+exp_fail bitlkOpen DEV NAME --test-passphrase --unbound
+exp_fail bitlkOpen DEV NAME --key-file F0 --key-file F1
+exp_pass fvault2Open DEV NAME
+exp_pass fvault2Open DEV NAME --test-passphrase
+exp_fail fvault2Open DEV NAME --offset 8
+exp_fail fvault2Open DEV NAME --skip 8
+exp_fail fvault2Open DEV NAME --shared
+exp_pass open DEV NAME --test-passphrase --type fvault2
+exp_pass open DEV NAME --test-passphrase --type tcrypt
+exp_fail open DEV NAME --test-passphrase --type loopaes
+exp_pass remove NAME
+exp_pass remove NAME --deferred
+exp_pass plainClose NAME
+exp_pass luksClose NAME
+exp_pass luksClose NAME --cancel-deferred
+exp_pass loopaesClose NAME
+exp_pass tcryptClose NAME
+exp_pass bitlkClose NAME
+exp_pass fvault2Close NAME
+exp_fail luksClose NAME --allow-discards
+exp_fail remove NAME --test-passphrase
+exp_pass erase DEV
+exp_pass luksErase DEV
+exp_pass luksErase DEV --type luks1
+exp_pass luksConfig DEV --label L
+exp_pass luksConfig DEV -S1 --priority prefer
+exp_fail luksConfig DEV --priority prefer
+exp_pass refresh DEV NAME --allow-discards --persistent
+exp_pass refresh DEV NAME --type plain --shared
+exp_fail refresh DEV NAME --deferred
+exp_fail refresh DEV NAME --unbound
+exp_fail refresh DEV NAME --type plain --test-passphrase
+
+echo "[3] Required action arguments"
+exp_fail open
+exp_pass open DEV
+exp_fail luksOpen
+exp_fail create
+exp_fail refresh
+exp_fail close
+exp_fail remove
+exp_fail resize
+exp_fail status
+exp_pass status NAME
+exp_pass benchmark
+exp_fail repair
+exp_pass repair DEV
+exp_pass reencrypt
+exp_pass reencrypt DEV
+exp_fail erase
+exp_fail luksErase
+exp_fail convert
+exp_pass convert DEV --type luks2
+exp_fail config
+exp_fail luksConfig
+exp_fail luksFormat
+exp_pass luksFormat DEV F
+exp_fail luksAddKey
+exp_pass luksAddKey DEV NF
+exp_fail luksRemoveKey
+exp_pass luksRemoveKey DEV
+exp_pass luksRemoveKey DEV F
+exp_fail luksChangeKey
+exp_pass luksChangeKey DEV
+exp_pass luksChangeKey DEV F
+exp_fail luksConvertKey
+exp_pass luksConvertKey DEV
+exp_fail luksKillSlot
+exp_fail luksKillSlot DEV
+exp_pass luksKillSlot DEV 0
+exp_pass luksKillSlot DEV 1
+exp_pass luksKillSlot DEV 1 --key-file F
+exp_fail luksKillSlot DEV x
+exp_fail luksKillSlot DEV 1x
+exp_fail luksKillSlot DEV 0x1
+exp_fail luksKillSlot DEV 2147483648
+exp_fail luksKillSlot DEV 1 -S1
+exp_fail luksUUID
+exp_fail isLuks
+exp_pass isLuks DEV
+exp_fail luksDump
+exp_pass luksDump DEV
+exp_fail opaldump
+exp_pass opaldump DEV
+exp_fail tcryptDump
+exp_pass tcryptDump DEV
+exp_fail bitlkDump
+exp_pass bitlkDump DEV
+exp_fail fvault2Dump
+exp_pass fvault2Dump DEV
+exp_fail luksSuspend
+exp_pass luksSuspend NAME
+exp_fail luksResume
+exp_pass luksResume NAME
+exp_fail luksHeaderBackup
+exp_pass luksHeaderBackup DEV --header-backup-file F
+exp_fail luksHeaderRestore
+exp_pass luksHeaderRestore DEV --header-backup-file F
+exp_fail token
+exp_fail token add
+exp_fail token DEV
+exp_fail luksChangeHwKey
+exp_pass luksChangeHwKey DEV
+
+echo "[4] Numeric values"
+exp_fail luksFormat DEV --key-size abc
+exp_fail luksFormat DEV --key-size 256x
+exp_fail luksFormat DEV --key-size 0x100
+exp_fail luksFormat DEV --key-size 4294967296
+exp_pass luksFormat DEV --key-size 4294967288
+exp_pass luksFormat DEV -s 256
+exp_pass luksFormat DEV -s256
+exp_fail luksFormat DEV -s 255
+# zero key size is accepted for compatibility
+exp_pass luksFormat DEV --key-size 0
+exp_pass open DEV NAME --type plain --key-size 0
+exp_pass benchmark --key-size 0
+exp_pass reencrypt DEV --key-size 0
+exp_pass reencrypt DEV --key-size 256 --key-size 512
+exp_fail reencrypt DEV --key-size 256 --key-size 512 --key-size 256
+exp_pass open DEV NAME --key-size 256 --key-size 512
+exp_fail open DEV NAME --key-size 256 --key-size 512 --key-size 256
+exp_fail open DEV NAME --key-size 256 --key-size 511
+exp_pass reencrypt DEV --new-key-size 256
+exp_fail reencrypt DEV --new-key-size x
+exp_fail reencrypt DEV --new-key-size -8
+exp_fail reencrypt DEV --new-key-size 4294967296
+exp_fail reencrypt DEV --new-key-size 255
+exp_pass reencrypt DEV --new-key-size 0
+exp_pass luksFormat DEV --integrity-key-size 256
+exp_pass luksFormat DEV --integrity hmac-sha256 --integrity-key-size 256 --type luks2
+exp_fail luksFormat DEV --integrity-key-size 0
+exp_fail luksFormat DEV --integrity-key-size 7
+exp_fail luksFormat DEV --integrity-key-size 255
+exp_fail luksFormat DEV --integrity-key-size x
+exp_fail luksFormat DEV --integrity-key-size -8
+exp_fail luksFormat DEV --integrity-key-size 4294967296
+exp_pass luksFormat DEV --keyslot-cipher ks --keyslot-key-size 8 --type luks2
+exp_fail luksFormat DEV --keyslot-cipher ks --keyslot-key-size 0
+exp_fail luksFormat DEV --keyslot-cipher ks --keyslot-key-size 7
+exp_fail luksFormat DEV --keyslot-cipher ks --keyslot-key-size 255
+exp_fail luksFormat DEV --keyslot-cipher ks --keyslot-key-size x
+exp_fail luksFormat DEV --keyslot-cipher ks --keyslot-key-size -8
+exp_fail luksFormat DEV --keyslot-cipher ks --keyslot-key-size 4294967296
+exp_pass luksFormat DEV --iter-time 1000
+exp_pass luksFormat DEV -i 1000
+exp_pass luksFormat DEV --iter-time 4294967295
+exp_fail luksFormat DEV --iter-time 4294967296
+exp_fail luksFormat DEV --iter-time -1
+exp_fail luksFormat DEV --iter-time -18446744073709551615
+exp_fail luksFormat DEV --iter-time +1
+exp_fail luksFormat DEV --iter-time 1s
+exp_fail luksFormat DEV --iter-time x
+exp_pass luksFormat DEV --pbkdf-memory 32
+exp_fail luksFormat DEV --pbkdf-memory 1k
+exp_fail luksFormat DEV --pbkdf-memory -1
+exp_fail luksFormat DEV --pbkdf-memory 4294967296
+exp_pass luksFormat DEV --pbkdf-parallel 1
+exp_fail luksFormat DEV --pbkdf-parallel x
+exp_fail luksFormat DEV --pbkdf-parallel -1
+exp_fail luksFormat DEV --pbkdf-parallel 4294967296
+exp_pass luksFormat DEV --pbkdf-force-iterations 1000
+exp_fail luksFormat DEV --pbkdf-force-iterations x
+exp_fail luksFormat DEV --pbkdf-force-iterations -1
+exp_fail luksFormat DEV --pbkdf-force-iterations 4294967296
+exp_pass luksFormat DEV --pbkdf argon2id --pbkdf-force-iterations 4 --pbkdf-memory 32 --pbkdf-parallel 1
+exp_pass open DEV NAME --timeout 10
+exp_pass open DEV NAME -t 10
+exp_pass open DEV NAME --timeout 0
+exp_fail open DEV NAME --timeout -1
+exp_fail open DEV NAME --timeout x
+exp_fail open DEV NAME --timeout 4294967296
+exp_pass open DEV NAME -T 1
+exp_pass open DEV NAME --tries 4294967295
+exp_fail open DEV NAME -T 0
+exp_fail open DEV NAME --tries x
+exp_fail open DEV NAME --tries -1
+exp_pass reencrypt DEV --progress-frequency 1
+exp_fail reencrypt DEV --progress-frequency x
+exp_fail reencrypt DEV --progress-frequency -1
+exp_pass luksFormat DEV -l 42 -d F
+exp_pass luksFormat DEV --keyfile-size 4294967295 --key-file F
+exp_fail luksFormat DEV --keyfile-size 4294967296 --key-file F
+exp_fail luksFormat DEV --keyfile-size x --key-file F
+exp_fail luksFormat DEV --keyfile-size 1k --key-file F
+exp_fail luksAddKey DEV --new-keyfile-size x NF
+exp_fail luksAddKey DEV --new-keyfile-size 4294967296 NF
+exp_pass luksFormat DEV --keyfile-offset 8 --key-file F
+exp_fail luksFormat DEV --keyfile-offset x --key-file F
+exp_fail luksFormat DEV --keyfile-offset 1k --key-file F
+exp_fail luksFormat DEV --keyfile-offset 18446744073709551616 --key-file F
+exp_pass luksAddKey DEV --new-keyfile-offset 8 NF
+exp_fail luksAddKey DEV --new-keyfile-offset x NF
+exp_fail luksAddKey DEV --new-keyfile-offset 18446744073709551616 NF
+exp_fail luksFormat DEV --keyfile-offset -1 --key-file F
+exp_fail luksFormat DEV --keyfile-offset +1 --key-file F
+exp_fail luksAddKey DEV --new-keyfile-offset -1 NF
+exp_pass luksFormat DEV --align-payload 4294967295
+exp_fail luksFormat DEV --align-payload 4294967296
+exp_fail luksFormat DEV --align-payload x
+exp_fail luksFormat DEV --align-payload -1
+exp_pass open DEV NAME --type tcrypt --veracrypt-pim 4294967295
+exp_fail open DEV NAME --type tcrypt --veracrypt-pim 4294967296
+exp_fail open DEV NAME --type tcrypt --veracrypt-pim x
+exp_pass reencrypt DEV --block-size 4
+exp_pass reencrypt DEV -B 4
+exp_fail reencrypt DEV --block-size x
+exp_fail reencrypt DEV --block-size -1
+exp_pass luksFormat DEV -S0
+exp_pass luksFormat DEV -S 0
+exp_pass luksFormat DEV --key-slot 31
+exp_pass luksFormat DEV --key-slot 2147483647
+exp_fail luksFormat DEV --key-slot 2147483648
+exp_fail luksFormat DEV --key-slot -2147483649
+exp_fail luksFormat DEV --key-slot x
+exp_fail luksFormat DEV --key-slot 1x
+exp_fail luksFormat DEV -S-1
+exp_fail luksAddKey DEV -S-1
+exp_fail open DEV NAME -S-1
+exp_pass luksAddKey DEV --new-key-slot 1
+exp_fail luksAddKey DEV --new-key-slot x
+exp_fail luksAddKey DEV --new-key-slot 2147483648
+exp_fail luksAddKey DEV --new-key-slot -2147483649
+# -1 means any keyslot
+exp_pass luksAddKey DEV --new-key-slot -1
+exp_pass luksAddKey DEV --key-slot 1 --new-key-slot -1
+exp_fail luksAddKey DEV --new-key-slot -2
+exp_fail luksChangeHwKey DEV --new-key-slot -2
+exp_pass open DEV NAME --token-id 0
+exp_pass open DEV NAME --token-id 2147483647
+exp_fail open DEV NAME --token-id 2147483648
+exp_fail open DEV NAME --token-id -2147483649
+exp_fail open DEV NAME --token-id x
+exp_pass luksAddKey DEV --new-token-id 0
+exp_fail luksAddKey DEV --new-token-id x
+exp_fail luksAddKey DEV --new-token-id 2147483648
+exp_pass open DEV NAME --type plain --offset 0
+exp_pass open DEV NAME --type plain -o 8
+exp_pass open DEV NAME --type plain --offset 18446744073709551615
+exp_fail open DEV NAME --type plain --offset 18446744073709551616
+exp_fail open DEV NAME --type plain --offset x
+exp_fail open DEV NAME --type plain --offset 8s
+exp_fail open DEV NAME --type plain --offset 1k
+exp_pass open DEV NAME --type plain -p 8
+exp_fail open DEV NAME --type plain --skip x
+exp_fail open DEV NAME --type plain --skip 18446744073709551616
+exp_pass open DEV NAME --type plain -b 100
+exp_fail open DEV NAME --type plain --size x
+exp_fail open DEV NAME --type plain --size 1k
+exp_fail open DEV NAME --type plain --size 18446744073709551616
+exp_fail open DEV NAME --type plain --offset -1
+exp_fail open DEV NAME --type plain --offset -18446744073709551615
+exp_fail open DEV NAME --type plain --offset +1
+exp_fail open DEV NAME --type plain --skip -1
+exp_fail open DEV NAME --type plain --size -1
+exp_fail open DEV NAME --type plain --sector-size 0
+exp_fail open DEV NAME --type plain --sector-size 256
+exp_fail open DEV NAME --type plain --sector-size 4095
+exp_fail open DEV NAME --type plain --sector-size x
+exp_pass open DEV NAME --type plain --sector-size 512
+exp_pass open DEV NAME --type plain --sector-size 4096
+exp_fail luksFormat DEV --sector-size 0
+exp_fail luksFormat DEV --sector-size 256
+exp_fail luksFormat DEV --sector-size 4097
+exp_pass luksFormat DEV --sector-size 512
+exp_pass luksFormat DEV --sector-size 2048 --type luks2
+exp_pass luksFormat DEV --sector-size 4096 --type luks2
+exp_pass reencrypt DEV --sector-size 4096
+exp_fail reencrypt DEV --sector-size 65536
+exp_fail open DEV NAME --blah
+exp_fail open DEV NAME --key-size
+
+echo "[5] Sizes with units"
+exp_pass open DEV NAME --type plain --device-size 512
+exp_fail open DEV NAME --type plain --device-size 511
+exp_fail open DEV NAME --type plain --device-size 0
+exp_fail open DEV NAME --type plain --device-size 0s
+exp_pass open DEV NAME --type plain --device-size 1s
+exp_pass open DEV NAME --type plain --device-size 1S
+exp_pass open DEV NAME --type plain --device-size 1k
+exp_pass open DEV NAME --type plain --device-size 1K
+exp_pass open DEV NAME --type plain --device-size 1KiB
+exp_pass open DEV NAME --type plain --device-size 1kiB
+exp_pass open DEV NAME --type plain --device-size 64KB
+exp_pass open DEV NAME --type plain --device-size 1m
+exp_pass open DEV NAME --type plain --device-size 1M
+exp_pass open DEV NAME --type plain --device-size 1MiB
+exp_pass open DEV NAME --type plain --device-size 1g
+exp_pass open DEV NAME --type plain --device-size 1G
+exp_pass open DEV NAME --type plain --device-size 1GiB
+exp_pass open DEV NAME --type plain --device-size 1GB
+exp_pass open DEV NAME --type plain --device-size 1t
+exp_pass open DEV NAME --type plain --device-size 1T
+exp_pass open DEV NAME --type plain --device-size 1TiB
+exp_pass open DEV NAME --type plain --device-size 1TB
+exp_pass open DEV NAME --type plain --device-size 16777215T
+exp_pass open DEV NAME --type plain --device-size 18446744073709551104
+# decimal units, not a multiple of sector size
+exp_fail open DEV NAME --type plain --device-size 1KB
+exp_fail open DEV NAME --type plain --device-size 1MB
+exp_fail open DEV NAME --type plain --device-size 1b
+exp_fail open DEV NAME --type plain --device-size 512B
+exp_fail open DEV NAME --type plain --device-size 1p
+exp_fail open DEV NAME --type plain --device-size 1Kb
+exp_fail open DEV NAME --type plain --device-size 1Kib
+exp_fail open DEV NAME --type plain --device-size 1KIB
+exp_fail open DEV NAME --type plain --device-size 1Mi
+exp_fail open DEV NAME --type plain --device-size 1MiBx
+exp_fail open DEV NAME --type plain --device-size m
+exp_fail open DEV NAME --type plain --device-size -1m
+exp_fail open DEV NAME --type plain --device-size +1m
+exp_fail open DEV NAME --type plain --device-size 1.5m
+exp_fail open DEV NAME --type plain --device-size 0x200
+# overflow
+exp_fail open DEV NAME --type plain --device-size 16777216T
+exp_fail open DEV NAME --type plain --device-size 36028797018963968s
+exp_fail open DEV NAME --type plain --device-size 18446744073709551616
+exp_fail open DEV NAME --type plain --device-size 1sB
+exp_fail open DEV NAME --type plain --device-size 1siB
+exp_fail open DEV NAME --type plain --device-size 1SB
+exp_pass resize NAME --device-size 1m
+exp_fail resize NAME --device-size 0
+exp_fail resize NAME --device-size 511
+exp_fail resize NAME --device-size 1x
+exp_fail reencrypt DEV --device-size 0
+exp_fail reencrypt DEV --device-size 1x
+exp_pass reencrypt DEV --hotzone-size 1
+exp_pass reencrypt DEV --hotzone-size 1m
+exp_pass reencrypt DEV --hotzone-size 1GiB
+exp_fail reencrypt DEV --hotzone-size 0
+exp_fail reencrypt DEV --hotzone-size 0m
+exp_fail reencrypt DEV --hotzone-size x
+exp_fail reencrypt DEV --hotzone-size 1x
+exp_fail reencrypt DEV --hotzone-size -1m
+exp_fail luksFormat DEV --hotzone-size 1m
+exp_fail open DEV NAME --hotzone-size 1m
+exp_pass luksFormat DEV --luks2-metadata-size 16KiB --type luks2
+exp_pass luksFormat DEV --luks2-metadata-size 4M --type luks2
+exp_fail luksFormat DEV --luks2-metadata-size x
+exp_fail luksFormat DEV --luks2-metadata-size 16x
+exp_fail luksFormat DEV --luks2-metadata-size -16k
+exp_pass luksFormat DEV --luks2-keyslots-size 16MiB --type luks2
+exp_pass luksFormat DEV --luks2-keyslots-size 32768s --type luks2
+exp_fail luksFormat DEV --luks2-keyslots-size x
+exp_fail luksFormat DEV --luks2-keyslots-size 16x
+exp_fail luksFormat DEV --luks2-keyslots-size -16m
+exp_pass luksFormat DEV --luks2-metadata-size 16k --luks2-keyslots-size 16m --type luks2
+exp_fail open DEV NAME --luks2-metadata-size 16k
+exp_fail open DEV NAME --luks2-keyslots-size 16m
+exp_fail config DEV --luks2-metadata-size 16k
+exp_pass reencrypt DEV --reduce-device-size 512
+exp_pass reencrypt DEV --reduce-device-size 1s
+exp_pass reencrypt DEV --reduce-device-size 1G
+exp_pass reencrypt DEV --reduce-device-size 1GiB
+exp_pass reencrypt DEV --reduce-device-size 1024m
+exp_pass reencrypt DEV --reduce-device-size 1GB
+exp_pass reencrypt DEV --reduce-device-size 64MB
+exp_fail reencrypt DEV --reduce-device-size 511
+exp_fail reencrypt DEV --reduce-device-size 1MB
+exp_fail reencrypt DEV --reduce-device-size 1025m
+exp_fail reencrypt DEV --reduce-device-size 2097153s
+exp_fail reencrypt DEV --reduce-device-size 1T
+exp_fail reencrypt DEV --reduce-device-size x
+exp_fail reencrypt DEV --reduce-device-size 1x
+exp_pass reencrypt DEV --reduce-device-size 64m --device-size 32m
+exp_pass reencrypt DEV --encrypt --reduce-device-size 64m
+exp_fail resize NAME --reduce-device-size 64m
+exp_fail open DEV NAME --reduce-device-size 64m
+
+echo "[6] Options allowed only with specific actions"
+exp_pass close NAME --cancel-deferred
+exp_fail close NAME --deferred --cancel-deferred
+exp_fail open DEV NAME --cancel-deferred
+exp_fail status NAME --deferred
+exp_pass luksFormat DEV --disable-blkid
+exp_pass reencrypt DEV --disable-blkid
+exp_fail open DEV NAME --disable-blkid
+exp_fail repair DEV --disable-blkid
+exp_fail luksHeaderRestore DEV --header-backup-file F --disable-blkid
+exp_pass luksFormat DEV --hw-opal --type luks2
+exp_pass luksFormat DEV --hw-opal-only --type luks2
+exp_pass luksFormat DEV --hw-opal --disable-sum --type luks2
+exp_pass luksFormat DEV --hw-opal-only --disable-sum --type luks2
+exp_fail luksFormat DEV --disable-sum
+exp_fail open DEV NAME --hw-opal
+exp_fail reencrypt DEV --hw-opal
+exp_fail reencrypt DEV --hw-opal-only
+exp_fail opaldump DEV --hw-opal
+exp_fail open DEV NAME --disable-sum
+exp_fail reencrypt DEV --hw-opal --disable-sum
+exp_pass luksDump DEV --dump-hw-opal
+exp_fail opaldump DEV --dump-hw-opal
+exp_fail open DEV NAME --dump-hw-opal
+exp_fail luksFormat DEV --dump-hw-opal
+exp_pass erase DEV --hw-opal-factory-reset
+exp_pass luksErase DEV --hw-opal-factory-reset
+exp_fail open DEV NAME --hw-opal-factory-reset
+exp_fail luksFormat DEV --hw-opal-factory-reset
+exp_pass luksChangeHwKey DEV --volume-key-reset
+exp_fail luksFormat DEV --volume-key-reset
+exp_fail luksChangeKey DEV --volume-key-reset
+exp_pass luksChangeHwKey DEV --key-file F --new-keyfile NF
+exp_pass luksChangeHwKey DEV -S1 --new-key-slot 2
+exp_pass luksChangeHwKey DEV --token-id 0 --new-token-id 1
+exp_pass luksChangeHwKey DEV --key-description D --new-key-description ND
+exp_pass luksChangeHwKey DEV --pbkdf pbkdf2 --iter-time 100
+exp_pass luksChangeHwKey DEV --keyslot-cipher ks --keyslot-key-size 256
+exp_pass luksChangeHwKey DEV --external-tokens-path /P
+exp_fail luksChangeHwKey DEV --unbound
+exp_fail luksChangeHwKey DEV --use-random
+exp_pass resize NAME --external-tokens-path /P
+exp_pass open DEV NAME --external-tokens-path /P
+exp_pass luksAddKey DEV --external-tokens-path /P
+exp_pass luksDump DEV --external-tokens-path /P
+exp_pass luksResume NAME --external-tokens-path /P
+exp_pass token add DEV --key-description D --external-tokens-path /P
+exp_fail luksFormat DEV --external-tokens-path /P
+exp_fail reencrypt DEV --external-tokens-path /P
+exp_fail luksChangeKey DEV --external-tokens-path /P
+exp_fail close NAME --external-tokens-path /P
+exp_pass open DEV NAME --disable-external-tokens
+exp_pass reencrypt DEV --force-offline-reencrypt
+exp_pass reencrypt DEV --force-no-keyslots
+exp_fail open DEV NAME --force-offline-reencrypt
+exp_fail luksFormat DEV --force-no-keyslots
+exp_pass reencrypt DEV --progress-json
+exp_pass reencrypt DEV --progress-json --progress-frequency 5
+exp_pass luksFormat DEV --progress-json
+exp_fail open DEV NAME --progress-json
+exp_fail resize NAME --progress-json
+exp_pass luksFormat DEV -I hmac-sha256 --type luks2
+exp_pass luksFormat DEV --integrity hmac-sha256 --integrity-inline --type luks2
+exp_pass luksFormat DEV --integrity hmac-sha256 --integrity-inline --integrity-no-wipe --type luks2
+exp_pass luksFormat DEV --integrity hmac-sha256 --integrity-legacy-padding --type luks2
+exp_pass luksFormat DEV --integrity hmac-sha256 --integrity-no-journal --type luks2
+exp_fail luksFormat DEV --integrity-inline
+exp_fail luksFormat DEV --integrity-inline --integrity-no-wipe
+exp_fail open DEV NAME --integrity-inline
+exp_fail reencrypt DEV --integrity-inline
+exp_fail reencrypt DEV --integrity hmac-sha256
+exp_fail reencrypt DEV --integrity-no-wipe
+exp_pass benchmark --iter-time 100
+exp_pass luksAddKey DEV --iter-time 100
+exp_pass luksChangeKey DEV --iter-time 100
+exp_pass luksConvertKey DEV --iter-time 100
+exp_pass reencrypt DEV --iter-time 100
+exp_fail open DEV NAME --iter-time 100
+exp_fail luksRemoveKey DEV --iter-time 100
+exp_fail luksKillSlot DEV 1 --iter-time 100
+exp_fail luksResume NAME --iter-time 100
+exp_pass benchmark --pbkdf argon2id
+exp_pass benchmark --pbkdf pbkdf2 --hash sha256
+exp_pass benchmark --pbkdf argon2id --pbkdf-memory 32 --pbkdf-parallel 1 --iter-time 100
+exp_pass benchmark -c aes-xts-plain64 -s 512
+exp_fail benchmark --pbkdf blah
+exp_fail benchmark --pbkdf-force-iterations 4
+exp_fail benchmark --test-passphrase
+exp_fail benchmark -S 1
+exp_fail benchmark --offset 8
+exp_fail benchmark --sector-size 4096
+exp_fail benchmark --use-random
+exp_pass luksAddKey DEV --pbkdf argon2i
+exp_pass luksChangeKey DEV --pbkdf pbkdf2
+exp_pass luksConvertKey DEV --pbkdf argon2id
+exp_pass reencrypt DEV --pbkdf pbkdf2
+exp_fail luksAddKey DEV --pbkdf blah
+exp_fail luksFormat DEV --pbkdf argon2
+exp_fail luksFormat DEV --pbkdf argon2d
+exp_fail luksRemoveKey DEV --pbkdf pbkdf2
+exp_fail luksResume NAME --pbkdf pbkdf2
+exp_fail convert DEV --pbkdf pbkdf2
+exp_pass luksAddKey DEV --pbkdf-force-iterations 4
+exp_pass luksChangeKey DEV --pbkdf-force-iterations 4
+exp_pass luksConvertKey DEV --pbkdf-force-iterations 4
+exp_pass reencrypt DEV --pbkdf-force-iterations 4
+exp_fail open DEV NAME --pbkdf-force-iterations 4
+exp_fail luksKillSlot DEV 1 --pbkdf-force-iterations 4
+exp_fail luksRemoveKey DEV --pbkdf-force-iterations 4
+exp_fail luksFormat DEV --pbkdf-force-iterations 4 --iter-time 1000
+exp_fail luksAddKey DEV --pbkdf-force-iterations 4 --iter-time 1000
+exp_fail luksChangeKey DEV --pbkdf-force-iterations 4 --iter-time 1000
+exp_fail luksConvertKey DEV --pbkdf-force-iterations 4 --iter-time 1000
+exp_fail reencrypt DEV --pbkdf-force-iterations 4 --iter-time 1000
+exp_pass luksAddKey DEV --keyslot-cipher ks --keyslot-key-size 256
+exp_pass luksChangeKey DEV --keyslot-cipher ks --keyslot-key-size 256
+exp_pass luksConvertKey DEV --keyslot-cipher ks --keyslot-key-size 256
+exp_pass reencrypt DEV --keyslot-cipher ks --keyslot-key-size 256
+exp_fail luksAddKey DEV --keyslot-cipher ks
+exp_fail luksAddKey DEV --keyslot-key-size 256
+exp_fail luksChangeKey DEV --keyslot-cipher ks
+exp_fail luksConvertKey DEV --keyslot-key-size 256
+exp_fail reencrypt DEV --keyslot-cipher ks
+exp_fail reencrypt DEV --keyslot-key-size 256
+exp_fail open DEV NAME --keyslot-cipher ks --keyslot-key-size 256
+exp_fail luksRemoveKey DEV --keyslot-cipher ks --keyslot-key-size 256
+exp_pass open DEV NAME --test-passphrase --serialize-memory-hard-pbkdf
+exp_fail luksResume NAME --serialize-memory-hard-pbkdf
+exp_fail luksAddKey DEV --serialize-memory-hard-pbkdf
+exp_fail reencrypt DEV --serialize-memory-hard-pbkdf
+exp_pass resize NAME --size 100
+exp_pass resize NAME -b 100
+exp_fail resize NAME --size x
+exp_fail resize NAME --size 100 --device-size 1m
+exp_fail close NAME --size 100
+exp_fail luksFormat DEV --size 100
+exp_fail reencrypt DEV --size 100
+exp_fail luksFormat DEV --device-size 32m
+exp_fail close NAME --device-size 32m
+exp_fail resize NAME --offset 8
+exp_fail resize NAME --sector-size 4096
+exp_fail resize NAME --allow-discards
+exp_fail resize NAME --test-passphrase
+exp_fail resize NAME --key-size 256
+exp_fail resize NAME -S 1
+exp_fail luksAddKey DEV --offset 8
+exp_fail luksAddKey DEV --sector-size 4096
+exp_fail luksAddKey DEV --label L
+exp_fail luksAddKey DEV --uuid $TEST_UUID
+exp_fail luksAddKey DEV --priority prefer
+exp_fail luksAddKey DEV --align-payload 8
+exp_fail luksAddKey DEV --test-passphrase
+exp_fail luksAddKey DEV --allow-discards
+exp_fail luksRemoveKey DEV -S 1
+exp_fail luksRemoveKey DEV --key-size 256
+exp_fail luksRemoveKey DEV --unbound
+exp_pass luksChangeKey DEV -S 1
+exp_fail luksChangeKey DEV --key-size 256
+exp_fail luksChangeKey DEV --unbound
+exp_fail luksChangeKey DEV --use-random
+exp_pass luksConvertKey DEV -S 1 --pbkdf pbkdf2 --hash sha256 --iter-time 100
+exp_fail luksConvertKey DEV --key-size 256
+exp_fail luksConvertKey DEV --unbound
+exp_fail luksKillSlot DEV 1 --key-size 256
+exp_fail luksKillSlot DEV 1 --unbound
+exp_fail status NAME --key-size 256
+exp_fail status NAME --test-passphrase
+exp_pass isLuks DEV --type luks1
+exp_pass isLuks DEV -v
+exp_fail isLuks DEV --key-size 256
+exp_fail isLuks DEV -S 1
+exp_fail isLuks DEV --uuid $TEST_UUID
+exp_fail luksUUID DEV -S 1
+exp_fail luksUUID DEV --label L
+exp_pass config DEV --label L --subsystem S --priority prefer -S 1
+exp_fail config DEV --priority blah -S 1
+exp_fail config DEV --priority PREFER -S 1
+exp_fail config DEV --priority prefer -S -1
+exp_fail config DEV --uuid $TEST_UUID
+exp_fail config DEV --key-size 256
+exp_fail config DEV --test-passphrase
+exp_pass convert DEV --type luks1
+exp_fail convert DEV --key-size 256
+exp_fail convert DEV -S 1
+exp_fail convert DEV --label L
+exp_pass repair DEV --type luks1
+exp_fail repair DEV --key-size 256
+exp_fail repair DEV -S 1
+exp_pass erase DEV -q
+exp_fail erase DEV -S 1
+exp_fail erase DEV --key-size 256
+exp_fail erase DEV --test-passphrase
+exp_pass luksSuspend NAME --header H
+exp_fail luksSuspend NAME -S 1
+exp_fail luksSuspend NAME --deferred
+exp_fail luksSuspend NAME --key-size 256
+exp_pass luksResume NAME --key-file F --keyfile-size 8 --keyfile-offset 8
+exp_pass luksResume NAME -S 1
+exp_pass luksResume NAME --token-only --token-id 1 --token-type T
+exp_pass luksResume NAME --volume-key-file F
+exp_pass luksResume NAME --volume-key-keyring K
+exp_pass luksResume NAME --tries 1 --timeout 1
+exp_fail luksResume NAME --key-size 256
+exp_fail luksResume NAME --test-passphrase
+exp_fail luksResume NAME --unbound
+exp_fail luksResume NAME --allow-discards
+exp_fail luksHeaderBackup DEV --header-backup-file F -S 1
+exp_fail luksHeaderBackup DEV --header-backup-file F --key-size 256
+exp_fail luksHeaderBackup DEV --header-backup-file F --uuid $TEST_UUID
+exp_fail luksHeaderRestore DEV --header-backup-file F -S 1
+exp_fail luksHeaderRestore DEV --header-backup-file F --key-size 256
+exp_fail luksHeaderRestore DEV --header-backup-file F --test-passphrase
+exp_fail opaldump DEV --key-size 256
+exp_fail opaldump DEV -S 1
+exp_fail fvault2Dump DEV --test-passphrase
+exp_fail fvault2Dump DEV -S 1
+exp_fail bitlkDump DEV -S 1
+exp_fail bitlkDump DEV --unbound
+exp_fail bitlkDump DEV --key-size 256
+exp_fail bitlkDump DEV --tcrypt-hidden
+exp_fail bitlkDump DEV --veracrypt-pim 1
+exp_fail luksDump DEV --tcrypt-hidden
+exp_fail luksDump DEV --veracrypt-pim 1
+exp_fail luksDump DEV --test-passphrase
+exp_fail luksDump DEV --key-size 256
+exp_fail luksFormat DEV --test-passphrase
+exp_fail luksFormat DEV --allow-discards
+exp_fail luksFormat DEV --persistent
+exp_fail luksFormat DEV --refresh
+exp_fail luksFormat DEV --shared
+exp_fail luksFormat DEV --deferred
+exp_fail luksFormat DEV --unbound
+exp_fail luksFormat DEV --tcrypt-hidden
+exp_fail luksFormat DEV --veracrypt-pim 1
+exp_fail luksFormat DEV --priority prefer
+exp_fail luksFormat DEV --token-replace
+exp_fail luksFormat DEV --new-key-size 256
+exp_fail luksFormat DEV --new-key-slot 1
+exp_fail luksFormat DEV --new-keyfile NF
+exp_fail luksFormat DEV --sector-size 4096 --iv-large-sectors
+
+echo "[7] LUKS1 format options"
+exp_pass luksFormat DEV --type luks1
+exp_pass luksFormat DEV --type luks1 --sector-size 512
+exp_pass luksFormat DEV --type luks1 -c aes-xts-plain64 -s 512 -h sha256 --align-payload 8192
+exp_fail luksFormat DEV --type luks1 --sector-size 4096
+exp_fail luksFormat DEV --type luks1 -I hmac-sha256
+exp_fail luksFormat DEV --type luks1 --integrity hmac-sha256 --integrity-inline
+exp_fail luksFormat DEV --type luks1 --luks2-metadata-size 16k
+exp_fail luksFormat DEV --type luks1 --luks2-keyslots-size 16m
+exp_fail luksFormat DEV --type luks1 --hw-opal
+exp_fail luksFormat DEV --type luks1 --hw-opal-only
+
+echo "[8] Open options"
+exp_pass open DEV NAME -M plain -c aes-xts-plain64 -s 256 -h sha256
+exp_pass open DEV NAME --type plain --readonly
+exp_pass open DEV NAME -r
+exp_pass open DEV NAME --type plain --shared --offset 8 --size 8
+exp_fail open DEV NAME --type loopaes --shared
+exp_fail open DEV NAME --type tcrypt --shared
+exp_fail open DEV NAME --type bitlk --shared
+exp_fail open DEV NAME --type luks2 --skip 8
+exp_fail open DEV NAME --type tcrypt --skip 8
+exp_fail open DEV NAME --type fvault2 --skip 8
+exp_fail open DEV NAME --type bitlk --offset 8
+exp_fail open DEV NAME --type luks1 --offset 8
+exp_fail open DEV NAME --type luks2 --sector-size 4096
+exp_fail open DEV NAME --type loopaes --sector-size 4096
+exp_fail open DEV NAME --iv-large-sectors
+exp_fail open DEV NAME --type plain --iv-large-sectors
+exp_fail open DEV NAME --type loopaes --iv-large-sectors
+exp_fail open DEV NAME --type luks2 --iv-large-sectors --sector-size 4096
+exp_pass open DEV NAME --type plain --iv-large-sectors --sector-size 4096
+exp_fail open DEV NAME --type plain --device-size 1m --size 100
+exp_pass open DEV NAME --type luks2 --unbound --test-passphrase
+exp_pass open DEV NAME --type luks1 --unbound --test-passphrase
+exp_fail open DEV NAME --type luks2 --unbound
+exp_fail open DEV NAME --type plain --unbound --test-passphrase
+exp_fail open DEV NAME --type tcrypt --unbound --test-passphrase
+exp_fail open DEV NAME --type bitlk --unbound --test-passphrase
+exp_fail open DEV NAME --type fvault2 --unbound --test-passphrase
+exp_pass open DEV NAME --test-passphrase --allow-discards
+exp_pass open DEV NAME --persistent --allow-discards
+exp_pass open DEV NAME --perf-same_cpu_crypt
+exp_pass open DEV NAME --perf-submit_from_crypt_cpus
+exp_pass open DEV NAME --perf-no_read_workqueue
+exp_pass open DEV NAME --perf-no_write_workqueue
+exp_pass open DEV NAME --perf-high_priority
+exp_pass open DEV NAME --perf-same_cpu_crypt --perf-no_read_workqueue --perf-high_priority --persistent
+exp_fail open DEV NAME --perf-same-cpu-crypt
+exp_pass open DEV NAME --header H
+exp_pass open DEV NAME --token-only
+exp_pass open DEV NAME --token-only --token-type T --token-id 1
+exp_fail open DEV NAME --token-replace
+exp_fail open DEV NAME --new-token-id 0
+exp_fail open DEV NAME --new-key-slot 1
+exp_fail open DEV NAME --new-keyfile NF
+exp_fail open DEV NAME --new-key-size 256
+exp_pass open DEV NAME -q -v -y
+exp_pass open DEV NAME --batch-mode --verbose --verify-passphrase
+exp_pass open DEV NAME --debug
+exp_pass open DEV NAME --debug-json
+exp_pass open DEV NAME --disable-locks
+exp_pass open DEV NAME --refresh --type plain --shared
+exp_fail open DEV NAME --refresh --deferred
+exp_fail open DEV NAME --refresh --unbound
+exp_fail open DEV NAME --type tcrypt --tcrypt-hidden --allow-discards
+exp_pass open DEV NAME --type tcrypt --tcrypt-system --allow-discards
+exp_pass open DEV NAME --type tcrypt --tcrypt-hidden --tcrypt-backup
+exp_fail open DEV NAME --type luks2 --tcrypt-backup
+exp_fail open DEV NAME --type plain --tcrypt-system
+exp_fail open DEV NAME --type bitlk --tcrypt-hidden
+exp_fail open DEV NAME --type luks2 --disable-veracrypt
+exp_fail open DEV NAME --type plain --veracrypt
+exp_pass open DEV NAME --type tcrypt --disable-veracrypt
+exp_pass open DEV NAME --type tcrypt --veracrypt-query-pim
+exp_fail open DEV NAME --type tcrypt --veracrypt-pim 1 --veracrypt-query-pim
+exp_fail open DEV NAME --veracrypt-pim 1
+exp_fail open DEV NAME --veracrypt-query-pim
+exp_fail open DEV NAME --type luks2 --veracrypt-pim 1
+exp_fail open DEV NAME --type plain --veracrypt-query-pim
+exp_fail luksOpen DEV NAME --veracrypt-pim 1
+exp_pass tcryptOpen DEV NAME --veracrypt-query-pim
+exp_pass tcryptDump DEV --veracrypt
+exp_pass tcryptDump DEV --disable-veracrypt
+exp_pass tcryptDump DEV --veracrypt-pim 1
+exp_pass tcryptDump DEV --veracrypt-query-pim
+exp_pass tcryptDump DEV --tcrypt-hidden
+exp_pass tcryptDump DEV --tcrypt-system
+exp_pass tcryptDump DEV --tcrypt-backup
+exp_pass tcryptDump DEV --key-file F0 --key-file F1
+exp_fail tcryptDump DEV --veracrypt-pim 1 --veracrypt-query-pim
+exp_fail tcryptDump DEV --disable-veracrypt --veracrypt-pim 1
+exp_fail tcryptDump DEV --disable-veracrypt --veracrypt-query-pim
+exp_fail tcryptDump DEV --allow-discards
+exp_fail tcryptDump DEV --test-passphrase
+exp_fail tcryptDump DEV --skip 8
+exp_fail tcryptDump DEV --shared
+
+echo "[9] Key files and volume keys"
+exp_pass open DEV NAME --key-file F
+exp_pass open DEV NAME --key-file -
+exp_pass open DEV NAME --key-file F --keyfile-size 8 --keyfile-offset 8
+exp_fail open DEV NAME --key-file - --key-file -
+exp_fail open DEV NAME --key-file - --key-file F
+exp_fail open DEV NAME --key-file F --key-file -
+exp_pass open DEV NAME --type tcrypt --key-file - --key-file F
+exp_fail open DEV NAME --type luks2 --key-file F0 --key-file F1
+exp_fail open DEV NAME --type plain --key-file F0 --key-file F1
+exp_fail open DEV NAME --type bitlk --key-file F0 --key-file F1
+exp_fail luksFormat DEV --key-file F0 --key-file F1
+exp_fail luksAddKey DEV --key-file F0 --key-file F1
+exp_fail luksResume NAME --key-file F0 --key-file F1
+exp_pass luksFormat DEV F --key-file F2
+exp_pass luksRemoveKey DEV F --key-file F2
+exp_pass luksRemoveKey DEV --key-file F --keyfile-size 8 --keyfile-offset 8
+exp_pass luksChangeKey DEV --key-file F --keyfile-size 8 NF
+exp_pass luksAddKey DEV -d F -S 1
+exp_pass luksAddKey DEV NF --key-file F
+exp_pass luksAddKey DEV --new-keyfile NF
+exp_pass luksAddKey DEV --key-file F --new-keyfile NF
+exp_pass luksAddKey DEV --new-keyfile NF --new-keyfile-size 8 --new-keyfile-offset 8
+exp_fail luksChangeKey DEV --new-keyfile NF
+exp_fail luksConvertKey DEV --new-keyfile NF
+exp_pass luksAddKey DEV --key-slot 1 --new-key-slot 2
+exp_fail luksChangeKey DEV --new-key-slot 1
+exp_pass luksAddKey DEV --token-id 0 --new-token-id 1
+exp_pass luksAddKey DEV --token-only --token-id 1 --token-type T
+exp_fail luksChangeKey DEV --new-token-id 1
+exp_fail luksAddKey DEV --token-replace
+exp_pass luksAddKey DEV --unbound -s 256
+exp_pass luksAddKey DEV --unbound --key-size 256 --volume-key-file F
+exp_fail luksAddKey DEV --unbound --key-size 7
+exp_pass open DEV NAME --volume-key-file F
+exp_pass open DEV NAME --master-key-file F
+exp_pass open DEV NAME --volume-key-file F --volume-key-file F2 --key-size 256 --key-size 512
+exp_fail open DEV NAME --volume-key-file F --volume-key-file F2
+exp_fail open DEV NAME --volume-key-file F --volume-key-file F2 --key-size 256
+exp_fail open DEV NAME --volume-key-file F --volume-key-file F2 --volume-key-file F3
+exp_pass open DEV NAME --master-key-file F --master-key-file F2 --key-size 256 --key-size 512
+exp_fail open DEV NAME --master-key-file F --master-key-file F2
+exp_fail open DEV NAME --master-key-file F --master-key-file F2 --master-key-file F3
+exp_fail open DEV NAME --master-key-file F --volume-key-file F2 --master-key-file F3
+exp_pass luksFormat DEV --volume-key-file F
+exp_pass luksFormat DEV --master-key-file F
+exp_pass luksAddKey DEV --volume-key-file F
+exp_pass luksDump DEV --dump-volume-key
+exp_pass luksDump DEV --dump-master-key
+exp_pass luksDump DEV --dump-volume-key --volume-key-file F
+exp_pass luksDump DEV --dump-master-key --master-key-file F
+exp_pass luksDump DEV --dump-json-metadata
+exp_pass luksDump DEV --unbound -S 0
+exp_fail luksDump DEV --unbound --key-slot -1
+exp_pass bitlkDump DEV --dump-volume-key --volume-key-file F
+exp_pass fvault2Dump DEV --dump-volume-key
+exp_pass tcryptDump DEV --dump-volume-key
+exp_pass open DEV NAME --volume-key-keyring K
+exp_pass open DEV NAME --volume-key-keyring K --volume-key-keyring K2
+exp_fail open DEV NAME --volume-key-keyring K --volume-key-keyring K2 --volume-key-keyring K3
+exp_pass open DEV NAME --type plain --volume-key-keyring K
+exp_fail open DEV NAME --type plain --volume-key-keyring K --hash sha256
+exp_fail open DEV NAME --type plain --volume-key-keyring K --volume-key-file F
+exp_fail create NAME DEV --volume-key-keyring K --hash sha256
+exp_fail plainOpen DEV NAME --volume-key-keyring K -h sha256
+exp_pass open DEV NAME --type luks2 --volume-key-keyring K --volume-key-file F
+exp_pass open DEV NAME --link-vk-to-keyring @s::%user:N
+exp_pass luksResume NAME --link-vk-to-keyring @s::%user:N
+exp_pass open DEV NAME --link-vk-to-keyring @s::%user:N --link-vk-to-keyring @s::%user:N2
+exp_fail open DEV NAME --link-vk-to-keyring @s::%user:N --link-vk-to-keyring @s::%user:N2 --link-vk-to-keyring @s::%user:N3
+exp_fail luksFormat DEV --link-vk-to-keyring @s::%user:N
+exp_fail reencrypt DEV --link-vk-to-keyring @s::%user:N
+exp_fail close NAME --link-vk-to-keyring @s::%user:N
+exp_pass open DEV NAME --disable-keyring
+exp_pass open DEV NAME --disable-keyring --volume-key-keyring K
+exp_fail open DEV NAME --disable-keyring --link-vk-to-keyring @s::%user:N
+exp_fail luksResume NAME --disable-keyring --link-vk-to-keyring @s::%user:N
+exp_fail open DEV NAME --disable-keyring --key-description D
+exp_pass luksAddKey DEV --disable-keyring
+exp_fail luksAddKey DEV --disable-keyring --key-description D
+exp_fail luksAddKey DEV --disable-keyring --new-key-description ND
+exp_pass open DEV NAME --key-description D
+exp_pass resize NAME --key-description D
+exp_pass luksResume NAME --key-description D
+exp_pass luksDump DEV --key-description D
+exp_pass luksFormat DEV --key-description D
+exp_pass reencrypt DEV --key-description D
+exp_pass luksAddKey DEV --key-description D --new-key-description ND
+exp_fail luksChangeKey DEV --key-description D
+exp_fail luksRemoveKey DEV --key-description D
+exp_fail close NAME --key-description D
+exp_fail luksChangeKey DEV --new-key-description ND
+exp_fail open DEV NAME --new-key-description ND
+
+echo "[10] Token action"
+exp_fail token blah DEV
+exp_fail token ADD DEV --key-description D
+exp_fail token list DEV
+exp_fail token add DEV
+exp_pass token add DEV --key-description D
+exp_pass token add DEV --key-description D --token-id 1
+exp_pass token add DEV --key-description D -S 1
+exp_pass token add DEV --key-description D --unbound
+exp_fail token add DEV --key-description D --unbound -S 1
+exp_pass token add DEV --key-description D --token-replace --token-id 1
+exp_fail token add DEV --key-description D --disable-keyring
+exp_fail token remove DEV
+exp_fail token remove DEV --token-id -1
+exp_pass token remove DEV --token-id 1
+exp_fail token remove DEV --token-id 1 --unbound
+exp_pass token import DEV
+exp_pass token import DEV --token-id 1
+exp_pass token import DEV --json-file F
+exp_pass token import DEV --json-file F --token-replace --token-id 1
+exp_pass token import DEV -S 1
+exp_fail token import DEV --unbound
+exp_fail token export DEV
+exp_pass token export DEV --token-id 1
+exp_pass token export DEV --token-id 1 --json-file F
+exp_fail token export DEV --token-id 1 --unbound
+exp_fail token unassign DEV
+exp_fail token unassign DEV --token-id 1
+exp_fail token unassign DEV -S 1
+exp_pass token unassign DEV --token-id 1 -S 1
+exp_fail token unassign DEV --token-id 1 -S 1 --unbound
+exp_fail token add DEV --key-description D --test-passphrase
+exp_fail token add DEV --key-description D --key-size 256
+
+echo "[11] Reencrypt options"
+exp_pass reencrypt --active-name NAME
+exp_pass reencrypt DEV --active-name NAME
+exp_pass reencrypt DEV --active-name NAME --type luks2
+exp_fail reencrypt DEV --active-name NAME --type luks1
+exp_fail reencrypt DEV --active-name NAME --force-offline-reencrypt
+exp_pass reencrypt DEV --keep-key
+exp_pass reencrypt DEV --keep-key --volume-key-file F
+exp_pass reencrypt DEV --new-volume-key-file F
+exp_pass reencrypt DEV --new-volume-key-keyring K
+exp_pass reencrypt DEV --volume-key-file F --new-volume-key-file NF
+exp_pass reencrypt DEV --volume-key-keyring K --new-volume-key-keyring NK
+exp_fail reencrypt DEV --keep-key --new-volume-key-file F
+exp_fail reencrypt DEV --keep-key --new-volume-key-keyring K
+exp_fail open DEV NAME --keep-key
+exp_fail luksFormat DEV --keep-key
+exp_fail open DEV NAME --new-volume-key-file F
+exp_fail luksFormat DEV --new-volume-key-file F
+exp_fail open DEV NAME --new-volume-key-keyring K
+exp_fail luksAddKey DEV --new-volume-key-keyring K
+exp_pass reencrypt DEV --encrypt
+exp_pass reencrypt DEV --new
+exp_pass reencrypt DEV -N
+exp_pass reencrypt DEV --decrypt
+exp_pass reencrypt DEV --decrypt --header H
+exp_pass reencrypt DEV --encrypt --header H
+exp_pass reencrypt DEV --init-only
+exp_pass reencrypt DEV --resume-only
+exp_pass reencrypt DEV --resilience checksum --resilience-hash sha256
+exp_pass reencrypt DEV --resilience journal
+exp_pass reencrypt DEV --resilience none
+exp_pass reencrypt DEV --use-directio --use-fsync --write-log
+exp_pass reencrypt DEV --uuid $TEST_UUID
+exp_pass reencrypt DEV --label L --subsystem S
+exp_pass reencrypt DEV --align-payload 8192
+exp_pass reencrypt DEV --offset 8192
+exp_pass reencrypt DEV -S 1
+exp_pass reencrypt DEV --type luks1
+exp_pass reencrypt DEV --type luks2
+exp_fail reencrypt DEV --encrypt --decrypt
+exp_fail reencrypt DEV --new --decrypt
+exp_fail reencrypt DEV --init-only --resume-only
+exp_pass reencrypt DEV --encrypt --init-only
+exp_pass reencrypt DEV --decrypt --resume-only
+exp_fail reencrypt DEV --test-passphrase
+exp_fail reencrypt DEV --allow-discards
+exp_fail reencrypt DEV --persistent
+exp_fail reencrypt DEV --unbound
+exp_fail reencrypt DEV --refresh
+exp_fail reencrypt DEV --shared
+exp_fail reencrypt DEV --skip 8
+exp_fail reencrypt DEV --tcrypt-hidden
+exp_fail reencrypt DEV --veracrypt-pim 1
+exp_fail reencrypt DEV --priority prefer
+exp_fail reencrypt DEV --deferred
+exp_fail reencrypt DEV --sector-size 4096 --iv-large-sectors
+exp_fail reencrypt DEV --token-replace
+exp_fail reencrypt DEV --new-keyfile NF
+exp_fail reencrypt DEV --new-key-slot 1
 
 cleanup
 exit 0

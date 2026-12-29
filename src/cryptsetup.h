@@ -150,7 +150,7 @@ struct tools_arg {
 		uint32_t u32_value;
 		int32_t i32_value;
 		int64_t i64_value;
-		union {
+		struct {
 			unsigned id;
 			struct tools_arg *ptr;
 		} o;

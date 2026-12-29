@@ -325,7 +325,11 @@ int tools_string_to_size(const char *s, uint64_t *size)
 	mult = 1;
 	switch (endp[0]) {
 	case 's':
-	case 'S': mult = 512;
+	case 'S':
+		/* Sectors do not allow "B" and "iB" suffixes */
+		if (len != 1)
+			return -EINVAL;
+		mult = 512;
 		break;
 	case 't':
 	case 'T': mult *= mult_base;
