@@ -13,7 +13,8 @@ MAP="sshtest"
 USER="sshtest"
 PASSWD="sshtest1"
 PASSWD2="sshtest2"
-SSH_OPTIONS="-o StrictHostKeyChecking=no"
+# Store only a host key type known to libssh in known_hosts
+SSH_OPTIONS="-o StrictHostKeyChecking=no -o HostKeyAlgorithms=ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512,rsa-sha2-256"
 
 SSH_SERVER="localhost"
 SSH_PATH="/home/$USER/keyfile"
