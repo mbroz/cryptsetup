@@ -1989,6 +1989,10 @@ static int LUKS2_check_encryption_params(struct crypt_device *cd,
 				cipher, cipher_mode, volume_key_size * 8);
 	}
 
+	r = LUKS2_check_mode_key_size(cd, cipher, cipher_mode, volume_key_size, integrity_key_size);
+	if (r < 0)
+		return r;
+
 	if ((!integrity || integrity_key_size) && !crypt_cipher_wrapped_key(cipher, cipher_mode) &&
 	    !INTEGRITY_tag_size(NULL, cipher, cipher_mode)) {
 		r = crypt_check_cipher(cd, volume_key_size - integrity_key_size,

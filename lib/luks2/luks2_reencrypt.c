@@ -4072,6 +4072,9 @@ static int reencrypt_init_by_keyslot_context(struct crypt_device *cd,
 			log_err(cd, _("Unable to use cipher specification %s-%s for LUKS2."), cipher, cipher_mode);
 			return r;
 		}
+		r = LUKS2_check_mode_key_size(cd, cipher, cipher_mode, key_length, 0);
+		if (r < 0)
+			return r;
 	}
 
 	r = LUKS2_device_write_lock(cd, hdr, crypt_metadata_device(cd));

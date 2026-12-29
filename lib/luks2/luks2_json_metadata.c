@@ -2874,6 +2874,49 @@ static int _reload_custom_multi(struct crypt_device *cd,
 	return r;
 }
 
+/*
+ * Check that the volume key is large enough if the encryption mode (LRW)
+ * or IV (TCW) uses a part of it. This part is not available for the cipher.
+ */
+int LUKS2_check_mode_key_size(struct crypt_device *cd,
+	const char *cipher,
+	const char *cipher_mode,
+	size_t volume_key_size,
+	size_t integrity_key_size)
+{
+	char cipher_spec[2*MAX_CAPI_ONE_LEN], buf[2*MAX_CAPI_ONE_LEN], *word, *saveptr = NULL;
+	size_t mode_key_size;
+	int r, iv_size;
+
+	if (!cipher)
+		return -EINVAL;
+
+	if (cipher_mode && *cipher_mode != '\0')
+		r = snprintf(cipher_spec, sizeof(cipher_spec), "%s-%s", cipher, cipher_mode);
+	else
+		r = snprintf(cipher_spec, sizeof(cipher_spec), "%s", cipher);
+	if (r < 0 || (size_t)r >= sizeof(cipher_spec))
+		return -EINVAL;
+
+	/* In capi format, the cipher (and its block size) is one of the words in specification */
+	iv_size = crypt_cipher_ivsize(cipher, cipher_mode);
+	if (iv_size < 0 && !strncmp(cipher_spec, "capi:", 5)) {
+		memcpy(buf, cipher_spec, (size_t)r + 1);
+		for (word = strtok_r(buf, "-:(),", &saveptr); word && iv_size < 0;
+		     word = strtok_r(NULL, "-:(),", &saveptr))
+			iv_size = crypt_cipher_ivsize(word, NULL);
+	}
+
+	mode_key_size = crypt_cipher_mode_key_size(cipher_spec, iv_size > 0 ? iv_size : 0);
+	if (mode_key_size &&
+	    volume_key_size < integrity_key_size + mode_key_size + LUKS2_MIN_KEYSLOT_KEY_BYTES) {
+		log_err(cd, _("Volume key is too small for the encryption mode."));
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 int LUKS2_reload(struct crypt_device *cd,
 	const char *name,
 	struct volume_key *vks,
@@ -2934,7 +2977,7 @@ int LUKS2_activate(struct crypt_device *cd,
 		.uuid   = crypt_get_uuid(cd)
 	};
 	struct crypt_lock_handle *opal_lh = NULL;
-	size_t ki_bytes;
+	size_t ki_bytes = 0;
 
 	/* do not allow activation when particular requirements detected */
 	if ((r = LUKS2_unmet_requirements(cd, hdr,
@@ -2951,6 +2994,13 @@ int LUKS2_activate(struct crypt_device *cd,
 	    crypt_volume_key_length(crypt_key) < ki_bytes + LUKS2_MIN_KEYSLOT_KEY_BYTES) {
 		log_err(cd, _("Volume key is too small for encryption with integrity extensions."));
 		return -EINVAL;
+	}
+
+	if (crypt_key) {
+		r = LUKS2_check_mode_key_size(cd, crypt_get_cipher(cd), crypt_get_cipher_mode(cd),
+					      crypt_volume_key_length(crypt_key), ki_bytes);
+		if (r < 0)
+			return r;
 	}
 
 	if ((r = LUKS2_get_data_size(hdr, &device_length_bytes, &dynamic)))

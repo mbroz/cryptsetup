@@ -234,6 +234,51 @@ static int test_cipher_mode_unsupported(void)
 	return EXIT_SUCCESS;
 }
 
+/*
+ * Key part used by encryption mode or IV (not by the cipher)
+ */
+struct mode_key_test_vector {
+	const char *cipher;
+	size_t iv_size;
+	size_t key_size;
+};
+static struct mode_key_test_vector mode_key_test_vectors[] = {
+	{ "aes-xts-plain64", 16, 0 },
+	{ "aes-cbc-essiv:sha256", 16, 0 },
+	{ "capi:xts(aes)-plain64", 0, 0 },
+	{ "aes-lrw-benbi", 16, 16 },
+	{ "serpent-lrw-null", 16, 16 },
+	{ "capi:lrw(serpent)-null", 0, 16 },
+	{ "capi:lrw-serpent-avx2-null", 0, 16 },
+	{ "serpent-cbc-tcw", 16, 32 },
+	{ "serpent-cbc-tcw", 0, 32 },
+	{ "blowfish-cbc-tcw", 8, 24 },
+	{ "capi:cbc(serpent)-tcw", 0, 32 },
+	{ "serpent-lrw-tcw", 16, 48 },
+	{ "cipher_null-lrw-benbi", 16, 0 },
+	{ "aes-xts-plain64:tcwx", 16, 0 },
+	{ NULL, 16, 0 },
+};
+
+static int test_cipher_mode_key_size(void)
+{
+	unsigned int i;
+
+	printf("MODEKEYSIZE:");
+	for (i = 0; i < ARRAY_SIZE(mode_key_test_vectors); i++) {
+		printf("[%s]", mode_key_test_vectors[i].cipher ?: "NULL");
+		if (crypt_cipher_mode_key_size(mode_key_test_vectors[i].cipher,
+			mode_key_test_vectors[i].iv_size) !=
+			mode_key_test_vectors[i].key_size) {
+			printf("[FAILED]\n");
+			return EXIT_FAILURE;
+		}
+	}
+	printf("[OK]\n");
+
+	return EXIT_SUCCESS;
+}
+
 struct hex_test_vector {
 	const char *hex;
 	const char *bytes;
@@ -321,6 +366,9 @@ int main(__attribute__ ((unused)) int argc, __attribute__ ((unused))char *argv[]
 
 	if (test_cipher_mode_unsupported())
 		exit_test("CIPHER mode unsupported test failed.", EXIT_FAILURE);
+
+	if (test_cipher_mode_key_size())
+		exit_test("CIPHER mode key size test failed.", EXIT_FAILURE);
 
 	if (test_hex_conversion())
 		exit_test("HEX conversion test failed.", EXIT_FAILURE);
