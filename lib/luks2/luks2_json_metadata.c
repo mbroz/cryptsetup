@@ -594,13 +594,13 @@ static int hdr_validate_key_sizes(struct crypt_device *cd, json_object *hdr_jobj
 			continue;
 
 		key_size = 0;
-		json_object_object_foreach(jobj_digests, key, val) {
-			UNUSED(key);
-			if (!json_object_object_get_ex(val, "segments", &jarr_segs) ||
+		json_object_object_foreach(jobj_digests, key2, val2) {
+			UNUSED(key2);
+			if (!json_object_object_get_ex(val2, "segments", &jarr_segs) ||
 			    !LUKS2_array_jobj(jarr_segs, segment))
 				continue;
 
-			digest_key_size = digest_keyslots_key_size(jobj_keyslots, val, &consistent);
+			digest_key_size = digest_keyslots_key_size(jobj_keyslots, val2, &consistent);
 			if (!digest_key_size)
 				continue;
 
