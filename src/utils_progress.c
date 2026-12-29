@@ -211,10 +211,80 @@ static void tools_time_progress(uint64_t device_size, uint64_t bytes, struct too
 	fflush(stdout);
 }
 
+/* Return length of valid UTF-8 sequence (RFC 3629) at the start of string or 0. */
+static size_t utf8_sequence_len(const unsigned char *s)
+{
+	if (s[0] < 0x80)
+		return 1;
+
+	if (s[0] >= 0xc2 && s[0] <= 0xdf)
+		return (s[1] & 0xc0) == 0x80 ? 2 : 0;
+
+	if (s[0] >= 0xe0 && s[0] <= 0xef) {
+		if ((s[1] & 0xc0) != 0x80 || (s[2] & 0xc0) != 0x80)
+			return 0;
+		/* overlong encoding and UTF-16 surrogates */
+		if ((s[0] == 0xe0 && s[1] < 0xa0) || (s[0] == 0xed && s[1] > 0x9f))
+			return 0;
+		return 3;
+	}
+
+	if (s[0] >= 0xf0 && s[0] <= 0xf4) {
+		if ((s[1] & 0xc0) != 0x80 || (s[2] & 0xc0) != 0x80 || (s[3] & 0xc0) != 0x80)
+			return 0;
+		/* overlong encoding and code points above U+10FFFF */
+		if ((s[0] == 0xf0 && s[1] < 0x90) || (s[0] == 0xf4 && s[1] > 0x8f))
+			return 0;
+		return 4;
+	}
+
+	return 0;
+}
+
+/*
+ * Copy string to buffer as content of JSON string (RFC 8259).
+ * Quote, backslash and control characters are escaped, bytes that are
+ * not valid UTF-8 are replaced by the replacement character (U+FFFD).
+ * One input byte produces at most JSON_ESCAPE_MAX output bytes.
+ */
+#define JSON_ESCAPE_MAX 6
+static bool json_escape_string(const char *str, char *buf, size_t buf_size)
+{
+	const unsigned char *s = (const unsigned char *)str;
+	size_t seq_len, len = 0;
+
+	while (s && *s) {
+		if (buf_size - len <= JSON_ESCAPE_MAX)
+			return false;
+
+		seq_len = utf8_sequence_len(s);
+		if (!seq_len) {
+			len += snprintf(&buf[len], buf_size - len, "\\ufffd");
+			s++;
+		} else if (*s == '"' || *s == '\\') {
+			buf[len++] = '\\';
+			buf[len++] = *s++;
+		} else if (*s < 0x20) {
+			len += snprintf(&buf[len], buf_size - len, "\\u%04x", *s++);
+		} else {
+			memcpy(&buf[len], s, seq_len);
+			len += seq_len;
+			s += seq_len;
+		}
+	}
+	buf[len] = '\0';
+
+	return true;
+}
+
 static void log_progress_json(const char *device, uint64_t bytes, uint64_t device_size, uint64_t eta, uint64_t uib, uint64_t time_spent)
 {
 	int r;
-	char json[PATH_MAX+256];
+	char device_json[JSON_ESCAPE_MAX * PATH_MAX], json[sizeof(device_json) + 256];
+
+	/* The name may be a loop backing file name, which can contain any character. */
+	if (!json_escape_string(device, device_json, sizeof(device_json)))
+		return;
 
 	r = snprintf(json, sizeof(json) - 1,
 		     "{\"device\":\"%s\","
@@ -223,12 +293,13 @@ static void log_progress_json(const char *device, uint64_t bytes, uint64_t devic
 		     "\"speed\":\"%"		PRIu64 "\","	/* in bytes per second */
 		     "\"eta_ms\":\"%"		PRIu64 "\","	/* in milliseconds */
 		     "\"time_ms\":\"%"		PRIu64 "\"}\n",	/* in milliseconds */
-		     device, bytes, device_size, uib, eta, time_spent);
+		     device_json, bytes, device_size, uib, eta, time_spent);
 
 	if (r < 0 || (size_t)r >= sizeof(json) - 1)
 		return;
 
-	log_std("%s", json);
+	/* Do not use log_std() here, it drops lines longer than the log limit. */
+	crypt_log(NULL, CRYPT_LOG_NORMAL, json);
 }
 
 static void tools_time_progress_json(uint64_t device_size, uint64_t bytes, struct tools_progress_params *parms)

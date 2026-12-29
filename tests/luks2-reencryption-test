@@ -26,6 +26,7 @@ DEV_HOTZONE_BACKWARD="$DEV_NAME-hotzone-backward"
 DEV_OVERLAY=$DEV_NAME-overlay
 IMG=reenc-data
 IMG_HDR=$IMG.hdr
+IMG_SPEC=$'reenc-"data\\1\n2\xff'
 HEADER_LUKS2_PV=blkid-luks2-pv.img
 IMG_FS=xfs_512_block_size.img
 KEY1=key1
@@ -130,7 +131,7 @@ remove_mapping()
 	[ -b /dev/mapper/$OVRDEV-err ] && dmsetup remove --retry $OVRDEV-err 2>/dev/null
 	[ -n "$LOOPDEV" ] && losetup -d $LOOPDEV
 	unset LOOPDEV
-	rm -f $IMG $IMG_JSON $IMG_HDR $KEY1 $VKEY1 $VKEY2 $BACKUP_FILE $DEVBIG $DEV_LINK $HEADER_LUKS2_PV $IMG_FS >/dev/null 2>&1
+	rm -f $IMG $IMG_JSON $IMG_HDR "$IMG_SPEC" $KEY1 $VKEY1 $VKEY2 $BACKUP_FILE $DEVBIG $DEV_LINK $HEADER_LUKS2_PV $IMG_FS >/dev/null 2>&1
 	scsi_debug_teardown $SCSI_DEV
 	SCSI_DEV=""
 }
@@ -3250,6 +3251,15 @@ if [ -n "$DM_SECTOR_SIZE" ]; then
 	echo "ERR writes to sectors [$ERROFFSET,$(($ERROFFSET+$ERRLENGTH-1))] (last hotzone)"
 	reencrypt_recover_datashift 4096 4M $HASH5
 fi
+
+echo "[42] Device name in JSON progress output"
+rm -f $IMG_HDR
+truncate -s 32M "$IMG_SPEC" || fail
+# image name contains quote, backslash, newline and invalid UTF-8 byte
+JSON_OUT=$(echo $PWD1 | $CRYPTSETUP reencrypt --encrypt --header $IMG_HDR -q $FAST_PBKDF_ARGON --progress-json "$IMG_SPEC") || fail
+[ -n "$JSON_OUT" ] || fail
+# every line must contain the escaped name followed by the next member
+echo "$JSON_OUT" | grep -q -v -F '{"device":"reenc-\"data\\1\u000a2\ufffd","device_bytes":"' && fail
 
 remove_mapping
 cleanup_keyring
