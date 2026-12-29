@@ -1688,7 +1688,7 @@ echo $OPAL2_ADMIN_PIN | $CRYPTSETUP luksErase $OPAL2_DEV -q || fail
 
 # FIXME: Add partition based tests
 
-prepare "[52] OPAL2 luksChangeHwKey" wipe
+prepare "[55] OPAL2 luksChangeHwKey" wipe
 
 test_opal_change_pin_common "--hw-opal"
 test_opal_change_pin_common "--hw-opal-only"
