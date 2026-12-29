@@ -795,6 +795,13 @@ PBKDF memory cost mandates actual physical RAM allocation with intensive write o
 Any swap usage results in unacceptable performance degradation.
 Memory management often overcommits allocations beyond available physical memory, expecting most allocated memory to remain unused.
 In such situations, as PBKDF always uses all allocated memory, it frequently causes out-of-memory failures that abort cryptsetup operations.
+ifdef::ACTION_REENCRYPT[]
++
+For LUKS2 reencryption, new keyslots use the PBKDF parameters of the old keyslots by default.
+If any of the --pbkdf, --hash, --iter-time, --pbkdf-force-iterations, --pbkdf-memory or --pbkdf-parallel options is used, the PBKDF of all new keyslots is set only according to these options.
+Parameters not specified by an option are set to default values and measured by a benchmark, they are not copied from the old keyslot.
+These options are used only if new keyslots are created. They are ignored for decryption and for resuming an already initialized reencryption.
+endif::[]
 endif::[]
 
 ifdef::ACTION_LUKSFORMAT,ACTION_LUKSADDKEY,ACTION_LUKSCHANGEKEY,ACTION_LUKSCONVERTKEY,ACTION_REENCRYPT,ACTION_LUKSCHANGEHWKEY[]

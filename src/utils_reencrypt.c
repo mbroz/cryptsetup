@@ -56,12 +56,21 @@ static int set_keyslot_params(struct crypt_device *cd, int keyslot)
 		key_size = DEFAULT_LUKS2_KEYSLOT_KEYBITS / 8;
 	}
 
-	if (crypt_keyslot_set_encryption(cd, cipher, key_size))
+	/* keyslot encryption set by options replaces the one of the old keyslot */
+	if (ARG_SET(OPT_KEYSLOT_CIPHER_ID)) {
+		cipher = ARG_STR(OPT_KEYSLOT_CIPHER_ID);
+		key_size = ARG_UINT32(OPT_KEYSLOT_KEY_SIZE_ID) / 8;
+	}
+
+	if (crypt_keyslot_set_encryption(cd, cipher, key_size)) {
+		log_err(_("Keyslot encryption parameters are not compatible with LUKS2 keyslot encryption."));
 		return -EINVAL;
+	}
 
 	/* if requested any of those just reinitialize context pbkdf */
 	if (set_pbkdf || ARG_SET(OPT_HASH_ID) || ARG_SET(OPT_PBKDF_FORCE_ITERATIONS_ID) ||
-	    ARG_SET(OPT_ITER_TIME_ID))
+	    ARG_SET(OPT_ITER_TIME_ID) || ARG_SET(OPT_PBKDF_MEMORY_ID) ||
+	    ARG_SET(OPT_PBKDF_PARALLEL_ID))
 		return set_pbkdf_params(cd, CRYPT_LUKS2);
 
 	if (crypt_keyslot_get_pbkdf(cd, keyslot, &pbkdf))
@@ -76,6 +85,9 @@ static int set_keyslot_params(struct crypt_device *cd, int keyslot)
  * No new keyslot is created here, context PBKDF is used only for
  * the reencryption verification digest. Do not run PBKDF benchmark for it
  * (as in reencryption initialization, see set_keyslot_params).
+ *
+ * The digest always uses PBKDF2, so the memory and parallel cost options
+ * have no meaning here and are intentionally not in the list below.
  */
 static int set_digest_pbkdf_params(struct crypt_device *cd)
 {
@@ -1948,6 +1960,11 @@ static int reencrypt_luks2_init(struct crypt_device *cd, const char *data_device
 
 	if (!luks2_reencrypt_eligible(cd))
 		return -EINVAL;
+
+	if (ARG_SET(OPT_USE_RANDOM_ID))
+		crypt_set_rng_type(cd, CRYPT_RNG_RANDOM);
+	else if (ARG_SET(OPT_USE_URANDOM_ID))
+		crypt_set_rng_type(cd, CRYPT_RNG_URANDOM);
 
 	_set_reencryption_flags(&params.flags);
 
