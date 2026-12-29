@@ -229,6 +229,15 @@ echo "{\"type\":\"ssh\",\"keyslots\":[\"1\"],\"ssh_server\":\"$SSH_SERVER\",\"ss
 $CRYPTSETUP luksOpen $CUSTOM_TOKENS_PATH --token-only --test-passphrase $IMG -q 2>&1 <&- | grep -q "Invalid SSH user name" || fail "Invalid SSH user name was not refused"
 echo "[OK]"
 
+echo -n "Refusing unknown SSH server in token: "
+
+$CRYPTSETUP token remove --token-id 0 $IMG || fail "Failed to remove token"
+# The key file must not be opened for unknown server
+echo "{\"type\":\"ssh\",\"keyslots\":[\"1\"],\"ssh_server\":\"127.66.66.66\",\"ssh_user\":\"$USER\",\"ssh_path\":\"$SSH_PATH\",\"ssh_keypath\":\"$SSH_KEY_PATH.missing\"}" | \
+	$CRYPTSETUP token import $CUSTOM_TOKENS_PATH $IMG --token-id 0 || fail "Failed to import SSH token to $IMG"
+$CRYPTSETUP luksOpen $CUSTOM_TOKENS_PATH --token-only --test-passphrase $IMG -q 2>&1 <&- | grep -q "Server not known" || fail "Unknown SSH server was not refused"
+echo "[OK]"
+
 remove_mapping
 remove_user
 exit 0

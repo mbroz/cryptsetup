@@ -16,6 +16,7 @@
 int sshplugin_download_password(struct crypt_device *cd, ssh_session ssh,
 	const char *path, char **password, size_t *password_len);
 ssh_session sshplugin_session_init(struct crypt_device *cd, const char *host, const char *user);
+int sshplugin_session_connect(struct crypt_device *cd, ssh_session ssh);
 int sshplugin_public_key_auth(struct crypt_device *cd, ssh_session ssh, const ssh_key pkey);
 
 #endif /* SSH_UTILS_H */
