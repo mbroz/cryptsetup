@@ -22,6 +22,7 @@ git ls-tree -rz --name-only HEAD | grep -Evz -e '\.(pdf|xz)$' -e ^po/ | \
     grep -v "userA" | \
     grep -v "re-use" | \
     grep -v "fo ==" | \
+    grep -v "ND ==> AND" | \
     grep -v "docs/" | tee $DIR/spell2.txt
 
 
